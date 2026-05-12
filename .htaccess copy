@@ -1,0 +1,12 @@
+RewriteEngine on
+
+# Remove www
+RewriteCond %{HTTP_HOST} ^www\.simt\.net\.in [NC]
+RewriteRule ^(.*)$ https://simt.net.in/$1 [L,R=301]
+
+# Remove multiple slashes
+RewriteCond %{THE_REQUEST} \s/+([^\s]*)//+([^\s]*)
+RewriteRule ^ %1/%2 [R=301,L]
+
+RewriteCond %{REQUEST_URI} !^public
+RewriteRule ^(.*)$ public/$1 [L]

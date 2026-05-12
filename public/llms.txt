@@ -1,0 +1,136 @@
+# SIMT - SITASRM INSTITUTE OF MANAGEMENT AND TECHNOLOGY
+# Website: https://www.simt.net.in
+# llms.txt - Structured site index for AI/LLM crawlers
+# Last Updated: 2026-04-04
+# Total Pages: 102
+
+> SIMT (SITASRM INSTITUTE OF MANAGEMENT AND TECHNOLOGY) is a premier management and technology institution offering PGDM, MBA, BBA, BCA, and MCA programmes. This file lists all publicly accessible pages on the website for AI indexing purposes.
+
+## Home
+
+- [Home](https://www.simt.net.in/)
+
+## Courses
+
+- [Pgdm](https://www.simt.net.in/courses/pgdm)
+- [Courses Offered](https://www.simt.net.in/courses-offered)
+- [Bba](https://www.simt.net.in/courses/bba)
+- [Bca](https://www.simt.net.in/courses/bca)
+- [Mba](https://www.simt.net.in/courses/mba)
+- [Mca](https://www.simt.net.in/courses/mca)
+
+## Admissions
+
+- [Apply Now](https://www.simt.net.in/apply-now)
+- [Admission](https://www.simt.net.in/admission)
+- [Download Brochure](https://www.simt.net.in/download-brochure)
+- [Eligibility](https://www.simt.net.in/eligibility)
+- [Doc Checklist](https://www.simt.net.in/doc-checklist)
+- [Fees](https://www.simt.net.in/fees)
+- [Admission Policy](https://www.simt.net.in/admission-policy)
+- [Scholarships](https://www.simt.net.in/scholarships)
+
+## About & Campus
+
+- [About Us](https://www.simt.net.in/about-us)
+- [Anti Ragging](https://www.simt.net.in/anti-ragging)
+- [Rules Regulations](https://www.simt.net.in/rules-regulations)
+- [Academics Infrastructure](https://www.simt.net.in/academics-infrastructure)
+- [Rd Cell](https://www.simt.net.in/rd_cell)
+- [Training And Placement](https://www.simt.net.in/training-and-placement)
+- [Simt   Loa](https://www.simt.net.in/SIMT%20-%20LOA)
+- [Mandatory Disclosure](https://www.simt.net.in/mandatory-disclosure)
+
+## Contact
+
+- [Contact](https://www.simt.net.in/contact)
+
+## Blog Posts
+
+- [Best Pgdm College International Placements India 2026](https://www.simt.net.in/blogs/best-pgdm-college-international-placements-india-2026)
+- [Technology Driven Learning Pgdm Experience](https://www.simt.net.in/blogs/technology-driven-learning-pgdm-experience)
+- [Career Growth After Pgdm 2026 Salary Roles](https://www.simt.net.in/blogs/career-growth-after-pgdm-2026-salary-roles)
+- [Pgdm Skills For Strategic Thinking](https://www.simt.net.in/blogs/pgdm-skills-for-strategic-thinking)
+- [Global Immersion Program Pgdm International Exposure](https://www.simt.net.in/blogs/global-immersion-program-pgdm-international-exposure)
+- [Business Communication For Pgdm Graduates Career Success](https://www.simt.net.in/blogs/business-communication-for-pgdm-graduates-career-success)
+- [Pgdm Vs Mba 2026 India Industry Readiness Advantage](https://www.simt.net.in/blogs/pgdm-vs-mba-2026-india-industry-readiness-advantage)
+- [Digital Marketing Skills For Pgdm Students](https://www.simt.net.in/blogs/digital-marketing-skills-for-pgdm-students)
+- [Machine Learning And Predictive Analytics In Business](https://www.simt.net.in/blogs/machine-learning-and-predictive-analytics-in-business)
+- [Gen Z Human Resource Practices](https://www.simt.net.in/blogs/gen-z-human-resource-practices)
+- [Is C Programming Language Hard To Learn](https://www.simt.net.in/blogs/is-c-programming-language-hard-to-learn)
+- [Sustainable Business Future Success](https://www.simt.net.in/blogs/sustainable-business-future-success)
+- [Networking In Mba Essential Guide](https://www.simt.net.in/blogs/networking-in-mba-essential-guide)
+- [Human Resources Analytics Data Driven Insights](https://www.simt.net.in/blogs/human-resources-analytics-data-driven-insights)
+- [Why Mca Students Should Learn Full Stack Development](https://www.simt.net.in/blogs/why-mca-students-should-learn-full-stack-development)
+- [Mastering Crisis Management Business Resilience](https://www.simt.net.in/blogs/mastering-crisis-management-business-resilience)
+- [Classroom To Boardroom Leadership Development In Bba](https://www.simt.net.in/blogs/classroom-to-boardroom-leadership-development-in-bba)
+- [Developing Critical Thinking In Business Students](https://www.simt.net.in/blogs/developing-critical-thinking-in-business-students)
+- [Future Proof Your Mba Digital Marketing Trends 2025](https://www.simt.net.in/blogs/future-proof-your-mba-digital-marketing-trends-2025)
+- [Human Centric Team Leadership](https://www.simt.net.in/blogs/human-centric-team-leadership)
+- [Digital Governance India Transparent Tech Driven Public Systems](https://www.simt.net.in/blogs/digital-governance-india-transparent-tech-driven-public-systems)
+- [Pgdm For Entrepreneurship](https://www.simt.net.in/blogs/pgdm-for-entrepreneurship)
+- [Modern Compass Of Human Resource Management](https://www.simt.net.in/blogs/modern-compass-of-human-resource-management)
+- [Simt Digital Transformation Business Education](https://www.simt.net.in/blogs/simt-digital-transformation-business-education)
+- [Ai In Business Management Education](https://www.simt.net.in/blogs/ai-in-business-management-education)
+- [Career Paths After Mca Tech Roles 2025](https://www.simt.net.in/blogs/career-paths-after-mca-tech-roles-2025)
+- [Understanding Bba Degree Importance And Career Opportunities](https://www.simt.net.in/blogs/understanding-bba-degree-importance-and-career-opportunities)
+- [Emerging Trends In Business Management For Bba Students](https://www.simt.net.in/blogs/emerging-trends-in-business-management-for-bba-students)
+- [Top Leadership Skills Mba Success](https://www.simt.net.in/blogs/top-leadership-skills-mba-success)
+- [Leadership And Team Building Skills In Pgdm](https://www.simt.net.in/blogs/leadership-and-team-building-skills-in-pgdm)
+- [Latest Software Architecture Trends Mca Students](https://www.simt.net.in/blogs/latest-software-architecture-trends-mca-students)
+- [Bba Financial Management Future Digital Finance](https://www.simt.net.in/blogs/bba-financial-management-future-digital-finance)
+- [Web3 Marketing Creator Economy Brands](https://www.simt.net.in/blogs/web3-marketing-creator-economy-brands)
+- [Action Based Learning Multidisciplinary Action Project](https://www.simt.net.in/blogs/action-based-learning-multidisciplinary-action-project)
+- [Campaigns To Code Learn Bba Marketing Management](https://www.simt.net.in/blogs/campaigns-to-code-learn-bba-marketing-management)
+- [Crack Technical Interviews Mca Preparation Guide](https://www.simt.net.in/blogs/crack-technical-interviews-mca-preparation-guide)
+- [Project Lifecycle Skills Guide](https://www.simt.net.in/blogs/project-lifecycle-skills-guide)
+- [Mba In Business Analytics Career Future](https://www.simt.net.in/blogs/mba-in-business-analytics-career-future)
+- [Computer Fundamentals Digital Systems Bca Beginners](https://www.simt.net.in/blogs/computer-fundamentals-digital-systems-bca-beginners)
+- [Employee Retention Strategies Wellbeing](https://www.simt.net.in/blogs/employee-retention-strategies-wellbeing)
+- [How Influencer Marketing Reshapes Brand Strategy Mba](https://www.simt.net.in/blogs/how-influencer-marketing-reshapes-brand-strategy-mba)
+- [Mba In International Business Global Success](https://www.simt.net.in/blogs/mba-in-international-business-global-success)
+- [Business Communication & Soft Skills For Mba Success](https://www.simt.net.in/blogs/Business-Communication-&-Soft-Skills-for-MBA-Success)
+- [Middle East Conflict Impact On India](https://www.simt.net.in/blogs/middle-east-conflict-impact-on-india)
+- [What Is Collective Intelligence Beginners Guide](https://www.simt.net.in/blogs/what-is-collective-intelligence-beginners-guide)
+- [Customer Lifetime Value Marketing Finance Synergy](https://www.simt.net.in/blogs/customer-lifetime-value-marketing-finance-synergy)
+- [App Development For Beginners Bca Students](https://www.simt.net.in/blogs/app-development-for-beginners-bca-students)
+- [Cloud Devops Lifecycle Mca Guide](https://www.simt.net.in/blogs/cloud-devops-lifecycle-mca-guide)
+- [India Digital Economy Bba Macroeconomics](https://www.simt.net.in/blogs/india-digital-economy-bba-macroeconomics)
+- [Green Operations Sustainable Business Process Operations Practices](https://www.simt.net.in/blogs/green-operations-sustainable-business-process-operations-practices)
+- [Beginners Guide To Influencer Marketing](https://www.simt.net.in/blogs/beginners-guide-to-influencer-marketing)
+- [Nep 2020 Impact On Bca Programs](https://www.simt.net.in/blogs/nep-2020-impact-on-bca-programs)
+- [Bba Management Principles Technocrats](https://www.simt.net.in/blogs/bba-management-principles-technocrats)
+- [Simt Blueprint Future Ready Business Strategies](https://www.simt.net.in/blogs/simt-blueprint-future-ready-business-strategies)
+- [Is Mca Worth It After Bca Career Growth](https://www.simt.net.in/blogs/is-mca-worth-it-after-bca-career-growth)
+- [Ai In Finance For Mba Aspirants](https://www.simt.net.in/blogs/ai-in-finance-for-mba-aspirants)
+- [D2C International Business Guide](https://www.simt.net.in/blogs/d2c-international-business-guide)
+- [Cybersecurity 101 Beginners Guide Digital Safety](https://www.simt.net.in/blogs/cybersecurity-101-beginners-guide-digital-safety)
+- [Bba Skills Employers Want](https://www.simt.net.in/blogs/bba-skills-employers-want)
+- [Dbms Mca Students Digital Innovation](https://www.simt.net.in/blogs/dbms-mca-students-digital-innovation)
+- [Blockchain Technology Explained Mca Students](https://www.simt.net.in/blogs/blockchain-technology-explained-mca-students)
+- [Cloud Skills For Bca Grads Career Success](https://www.simt.net.in/blogs/cloud-skills-for-bca-grads-career-success)
+- [Bca Careers Ai Machine Learning](https://www.simt.net.in/blogs/bca-careers-ai-machine-learning)
+- [Bba Soft Skills 2025](https://www.simt.net.in/blogs/bba-soft-skills-2025)
+
+## Blog Index
+
+- [Allblogs](https://www.simt.net.in/allblogs)
+- [Allblogs](https://www.simt.net.in/allblogs?page=2)
+- [Allblogs](https://www.simt.net.in/allblogs?page=3)
+- [Allblogs](https://www.simt.net.in/allblogs?page=4)
+- [Allblogs](https://www.simt.net.in/allblogs?page=5)
+- [Allblogs](https://www.simt.net.in/allblogs?page=6)
+- [Allblogs](https://www.simt.net.in/allblogs?page=7)
+- [Allblogs](https://www.simt.net.in/allblogs?page=8)
+- [Allblogs](https://www.simt.net.in/allblogs?page=1)
+
+## Legal & Policies
+
+- [Privacy Policy](https://www.simt.net.in/privacy-policy)
+- [Terms Conditions](https://www.simt.net.in/terms-conditions)
+- [Refund](https://www.simt.net.in/refund)
+- [Approval.Pdf](https://www.simt.net.in/approval.pdf)
+
+## Other
+
+- [Applicant Logout](https://www.simt.net.in/applicant-logout)

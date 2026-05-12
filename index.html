@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SITSRM PGDM Admissions 2026-28</title>
+  <meta name="description"
+    content="Apply for PGDM Admissions 2026 at SITASRM Institute of Management and Technology, Greater Noida. Industry-oriented curriculum, modern campus, career-focused learning." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/x-icon" href="https://www.simt.net.in/uploads/settings/site_logo.webp">
+  <style>
+    :root {
+      --primary: #0b57d0;
+      --primary-dark: #073a8c;
+      --secondary: #eaf2ff;
+      --accent: #f59e0b;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --white: #ffffff;
+      --border: #dbe4f0;
+      --success: #0f9d58;
+      --shadow: 0 16px 40px rgba(12, 35, 64, 0.12);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --max: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: #f6f9ff;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: #062a63;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .topbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .topbar a {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(219, 228, 240, 0.8);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: .5px;
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #2f7dff);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(11, 87, 208, 0.24);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      padding: 42px 0 24px;
+      background:
+        radial-gradient(circle at top left, rgba(47, 125, 255, 0.17), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(245, 158, 11, 0.12), transparent 24%),
+        linear-gradient(180deg, #fafdff 0%, #eef5ff 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-form {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(219, 228, 240, 0.85);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: 38px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -40px auto;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: rgba(11, 87, 208, 0.07);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--secondary);
+      padding: 9px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-size: clamp(34px, 4.2vw, 56px);
+      line-height: 1.08;
+      margin: 0 0 16px;
+      letter-spacing: -1.4px;
+    }
+
+    .hero p.lead {
+      font-size: 17px;
+      color: #425466;
+      margin: 0 0 22px;
+      max-width: 62ch;
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 22px 0 28px;
+    }
+
+    .point {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-weight: 600;
+      color: #304255;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      color: var(--primary-dark);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .hero-form {
+      padding: 28px;
+      align-self: start;
+      position: relative;
+    }
+
+    .form-card-title {
+      font-size: 28px;
+      line-height: 1.15;
+      margin: 0 0 8px;
+    }
+
+    .form-card-subtitle {
+      color: var(--muted);
+      margin-bottom: 22px;
+      font-size: 15px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .trust-chip {
+      background: var(--secondary);
+      color: var(--primary-dark);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* ── Success Banner ── */
+    .success-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 14px;
+      background: linear-gradient(135deg, #e8f9f0, #d2f5e4);
+      border: 1.5px solid #4cba82;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      animation: slideDown 0.38s ease;
+    }
+
+    .success-banner.show {
+      display: flex;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .success-banner .sb-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #0f9d58;
+      display: grid;
+      place-items: center;
+    }
+
+    .success-banner .sb-icon svg {
+      display: block;
+    }
+
+    .success-banner .sb-text strong {
+      display: block;
+      font-size: 16px;
+      color: #0b5e35;
+      margin-bottom: 4px;
+    }
+
+    .success-banner .sb-text span {
+      font-size: 14px;
+      color: #1a7a4a;
+    }
+
+    /* ── Error alert ── */
+    .error-alert {
+      display: none;
+      background: #fff2f2;
+      border: 1.5px solid #f87171;
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      color: #b91c1c;
+      font-weight: 600;
+    }
+
+    .error-alert.show {
+      display: block;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 14px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font: inherit;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(11, 87, 208, 0.12);
+    }
+
+    input.is-invalid,
+    select.is-invalid,
+    textarea.is-invalid {
+      border-color: #f87171;
+    }
+
+    .submit-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: -4px;
+    }
+
+    /* spinner inside button */
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .65s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    section {
+      padding: 62px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 30px;
+    }
+
+    .section-head h3 {
+      font-size: clamp(28px, 3vw, 42px);
+      margin: 0 0 12px;
+      line-height: 1.12;
+      letter-spacing: -.8px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .cards-4,
+    .cards-3 {
+      display: grid;
+      gap: 18px;
+    }
+
+    .cards-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .cards-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(13, 35, 67, 0.06);
+      height: 100%;
+    }
+
+    .card .icon {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #edf4ff, #dce9ff);
+      color: var(--primary-dark);
+      font-size: 22px;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .card h4 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .card p,
+    .card li {
+      color: #526274;
+      font-size: 15px;
+    }
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .program-card ul {
+      margin: 14px 0 0;
+      padding-left: 18px;
+    }
+
+    .highlight-band {
+      background: linear-gradient(135deg, #0a3b91, #0b57d0);
+      color: #fff;
+      border-radius: 28px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .highlight-band h3 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 3vw, 40px);
+      line-height: 1.1;
+    }
+
+    .highlight-band p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 60ch;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .step {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 20px 22px;
+      box-shadow: 0 8px 24px rgba(13, 35, 67, 0.06);
+    }
+
+    .step-no {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), #2f7dff);
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .testimonial {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .testimonial .name {
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .cta-box {
+      text-align: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 38px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box h3 {
+      font-size: clamp(28px, 3vw, 42px);
+      line-height: 1.1;
+      margin: 0 0 10px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      margin: 0 auto 20px;
+      max-width: 720px;
+    }
+
+    footer {
+      background: #0c1e3b;
+      color: rgba(255, 255, 255, 0.86);
+      padding: 34px 0;
+      margin-top: 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .footer-grid a{
+      transition: all ease .3s;
+    }
+
+    .footer-grid a:hover{
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .footer-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .footer-meta {
+      display: grid;
+      gap: 8px;
+      font-size: 15px;
+    }
+
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .highlight-band,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cards-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cards-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+
+      .field-row,
+      .hero-points,
+      .stats,
+      .cards-4,
+      .cards-3,
+      .steps,
+      .program-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy,
+      .hero-form,
+      .card,
+      .step,
+      .cta-box {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .hero-copy {
+        padding-top: 26px;
+        padding-bottom: 26px;
+      }
+
+      .hero-form {
+        padding-top: 22px;
+        padding-bottom: 22px;
+      }
+
+      .brand h1 {
+        font-size: 14px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .nav-actions {
+        width: 100%;
+      }
+    }
+    
+    /* Table Container */
+    .custom-table {
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        width: 100%;
+
+        margin-bottom: 50px;
+    }
+
+    /* Header */
+    .custom-table thead {
+        background: linear-gradient(135deg, #0a3d96, #0b52c6);
+        color: #fff;
+    }
+
+    .custom-table th {
+        padding: 14px;
+        font-weight: 600;
+        border: none;
+    }
+
+    /* Body */
+    .custom-table td {
+        padding: 12px;
+        border-top: 1px solid #eee;
+        color: #444;
+    }
+
+    /* Row hover */
+    .custom-table tbody tr:hover {
+        background-color: #f8f5ff;
+        transition: 0.3s;
+    }
+
+    /* First column bold */
+    .custom-table tbody th {
+        background: #f9f9f9;
+        border-right: 1px solid #eee;
+    }
+
+    /* Responsive text wrap */
+    .custom-table td {
+        word-break: break-word;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div>Admissions Open 2026-28 | PGDM Admissions for Future-Ready Leaders</div>
+      <div><a href="tel:+9085-68-68-68">Call Admission Desk</a></div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-badge">
+          <img src="https://www.simt.net.in/uploads/settings/site_logo.webp" alt="SIMT Logo">
+        </div>
+        <div>
+          <h1>SITASRM Institute of Management And Technology</h1>
+          <span>A premier management institute in Delhi NCR</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="#why-simt">Why Choose Us</a>
+        <a class="btn btn-primary" href="#apply">Apply Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Admissions Open 2026-28</div>
+          <h2>Master the Future of Business with an AI-Integrated PGDM Program</h2>
+          <p class="lead">A 2-year, full-time flagship program at SITASRM Institute of Management and Technology
+            designed to transform ambitious graduates into industry-ready leaders.</p>
+
+          <div class="hero-points">
+            <div class="point">108 Total Credits </div>
+            <div class="point">6 Immersive-Learning Trimesters</div>
+            <div class="point">5+ Specialization Streams</div>
+            <div class="point">100% Experiential Pedagogy</div>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#apply" class="btn btn-primary">Get Admission Assistance</a>
+            <a href="#programs" class="btn btn-outline">Explore Programme</a>
+          </div>
+
+          <!-- <div class="stats">
+            <div class="stat">
+              <strong>2 Years</strong>
+              <span>Full-Time PGDM</span>
+            </div>
+            <div class="stat">
+              <strong>108</strong>
+              <span>Total Credits</span>
+            </div>
+            <div class="stat">
+              <strong>6</strong>
+              <span>Trimester Structure</span>
+            </div>
+          </div> -->
+        </div>
+
+        <!-- ══════════ ENQUIRY FORM ══════════ -->
+        <div class="hero-form" id="apply">
+          <h3 class="form-card-title">Apply for PGDM 2026</h3>
+          <div class="form-card-subtitle">Fill in your details and our admissions team will connect with you shortly.
+          </div>
+
+          <!-- <div class="trust-row">
+            <div class="trust-chip">Merit-Based Selection</div>
+            <div class="trust-chip">Final-Year Students Eligible</div>
+            <div class="trust-chip">Quick Response</div>
+          </div> -->
+
+          <!-- Success Banner (shown above form after submit) -->
+          <div class="success-banner" id="successBanner">
+            <div class="sb-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 10L8 14L16 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="sb-text">
+              <strong>Enquiry Submitted Successfully!</strong>
+              <span>Thank you! Our admissions team will call you within 24 hours.</span>
+            </div>
+          </div>
+
+          <!-- Error Alert -->
+          <div class="error-alert" id="errorAlert"></div>
+
+          <form id="leadForm" novalidate>
+            <div class="field-row">
+              <input type="text" name="name" id="name" placeholder="Full Name*" required>
+              <input type="tel" name="phone" id="phone" placeholder="Mobile Number*" required>
+            </div>
+            <div class="field-row">
+              <input type="email" name="email" id="email" placeholder="Email Address*" required>
+              <select name="course" id="course" required>
+                <option value="">Select Course*</option>
+                <option>PGDM</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <input type="text" name="city" id="city" placeholder="City*" required>
+              <select name="qualification" id="qualification" required>
+                <option value="">Qualification Status*</option>
+                <option>Graduate</option>
+                <option>Final Year Graduation</option>
+                <option>Working Professional</option>
+              </select>
+            </div>
+            <textarea name="message" id="message" rows="4"
+              placeholder="Any query about eligibility, fee, brochure, campus, or admission support?"></textarea>
+
+            <!-- check box  -->
+
+            <div class="" style="display: flex; justify-content: flex-start; align-items: center; gap:20px;">
+              <input type="checkbox" id="customControlAutosizing" name="checked"
+                style="margin: 0; width: 16px; height: 16px;" onchange="
+                      let btn = document.getElementById('submitBtn');
+                      btn.disabled = !this.checked;
+                      btn.classList.toggle('disabled', !this.checked);
+                  ">
+
+              <label for="customControlAutosizing"
+                style="margin-bottom: 0; font-size: 10px; user-select:none; cursor: pointer;">
+                I hereby authorize SITASRM Institute of Management and Technology to contact me via
+                email/SMS/WhatsApp/Social Media messages and Google Ads.
+                <br>
+                I agree that I have read and understood the Privacy Policy.
+                <br>
+                I agree that this consent will override my NDNC Registration.
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary" disabled id="submitBtn">Submit Enquiry</button>
+            <div class="submit-note">By submitting, you agree to be contacted by the admissions team.</div>
+          </form>
+        </div>
+        <!-- ══════════ /ENQUIRY FORM ══════════ -->
+      </div>
+    </section>
+
+    <section id="why-simt">
+      <div class="container">
+        <div class="section-head">
+          <h3>Why Students Choose Us</h3>
+          <p>A landing page built for paid campaigns should quickly establish trust, programme clarity, and an immediate
+            enquiry path. These blocks are optimized for that purpose.</p>
+        </div>
+        <div class="cards-4">
+          <div class="card">
+            <div class="icon">01</div>
+            <h4>Futuristic Curriculum</h4>
+            <p>Our syllabus is built for the 2026 economy, integrating high-demand modules such as AI for Managers,
+              Business Analytics, and Fintech into the core learning path</p>
+          </div>
+          <div class="card">
+            <div class="icon">02</div>
+            <h4>Major & Minor Flexibility</h4>
+            <p>Tailor your career trajectory by selecting a Major in Finance or Marketing and pairing it with a
+              specialized Minor in Business Analytics, HRM, or Strategy & Consulting.</p>
+          </div>
+          <div class="card">
+            <div class="icon">03</div>
+            <h4>Global Perspective</h4>
+            <p>We develop leaders who can navigate complex international markets through a curriculum focused on
+              strategic innovation, ethical leadership, and cross-cultural management.</p>
+          </div>
+          <div class="card">
+            <div class="icon">04</div>
+            <h4>Practical Exposure </h4>
+            <p>Bridge the gap between theory and practice with a mandatory 6-Credit Summer Internship and a final
+              6-Credit Multidisciplinary Action Project (MAP) for real-world problem-solving.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="architecture-table">
+      <div class="container">
+        <div class="section-head">
+          <h3>Specialization Architecture</h3>
+        </div>
+        <div class="table-responsive">
+          <table class="table custom-table text-center align-middle">
+
+            <thead>
+              <tr>
+                <th>Specialization Type</th>
+                <th>Requirement</th>
+                <th>Available Functional Areas</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <th class="fw-semibold text-primary">Major</th>
+                <td>24 Credits (8 Courses)</td>
+                <td>Finance, Marketing</td>
+              </tr>
+
+              <tr>
+                <th class="fw-semibold text-success">Minor</th>
+                <td>12 Credits (4 Courses)</td>
+                <td>
+                  Finance, Marketing, Business Analytics, HRM,
+                  Strategy & Consulting, Entrepreneurship
+                </td>
+              </tr>
+            </tbody>
+
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs" style="padding-top:0;">
+      <div class="container">
+        <div class="highlight-band">
+          <div>
+            <h3>Your Path to Future-Ready Business Leadership Starts Here</h3>
+            <p>A 108-credit, industry-aligned programme building executive leadership through an AI-integrated
+              curriculum and intensive dual specialization pathways.</p>
+          </div>
+          <div>
+            <a href="#apply" class="btn btn-primary"
+              style="background:#fff;color:var(--primary-dark);width:100%;">Request Brochure / Call Back</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h3>Programme Snapshot</h3>
+          <p>A specialized environment where academic rigor meets 12 credits of essential industry application.</p>
+        </div>
+        <div class="program-grid">
+          <div class="card program-card">
+            <h4>PGDM Programme Highlights</h4>
+            <ul>
+              <li>Two-year full-time postgraduate diploma (6 trimesters).</li>
+              <li>108-Credit rigorous academic framework.</li>
+              <li>AI-Integrated Curriculum (AI for Managers, Analytics, Fintech).</li>
+              <li>Dual Specialization: Major/Minor pathways for career focus.</li>
+              <li>12 Credits of Practice: Summer Internship & Action Projects.</li>
+            </ul>
+          </div>
+          <div class="card program-card">
+            <h4>Eligibility &amp; Admission</h4>
+            <ul>
+              <li>Bachelor’s degree in any discipline from a recognized university.</li>
+              <li>Final-year students awaiting results are eligible to apply.</li>
+              <li>Merit-based selection process for the 2026-28 cohort.</li>
+              <li>Direct support available for eligibility and fee queries.</li>
+              <li>Simple application flow optimized for rapid enrollment.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h3>Simple Admission Journey</h3>
+          <p>These steps help explain the process without overwhelming users. They are useful for search visitors
+            looking for what happens next.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-no">1</div>
+            <h4>Submit Enquiry</h4>
+            <p>Fill the form with your basic details so the admission team can contact you.</p>
+          </div>
+          <div class="step">
+            <div class="step-no">2</div>
+            <h4>Receive Counselling</h4>
+            <p>Get guidance on eligibility, course fit, fee details, and application support.</p>
+          </div>
+          <div class="step">
+            <div class="step-no">3</div>
+            <h4>Apply Online</h4>
+            <p>Complete the application with required academic and personal information.</p>
+          </div>
+          <div class="step">
+            <div class="step-no">4</div>
+            <h4>Proceed to Admission</h4>
+            <p>Move ahead with selection, document submission, and final admission process.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0; padding-bottom: 0;">
+      <div class="container">
+        <div class="section-head">
+          <h3>Why Ambitious Professionals Choose Us</h3>
+          <p>We bridge the gap between academic theory and corporate reality. Our curriculum is vetted by industry
+            experts to ensure you excel with the exact skills top recruiters are searching for in 2026.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <h3>Ready to Apply for Admissions 2026?</h3>
+          <p>Secure your future with a practical, career-focused PGDM. Apply now to join the next generation of business
+            leaders.</p>
+          <a href="#apply" class="btn btn-primary">Start Your Enquiry Now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-title">SITASRM Institute of Management And Technology</div>
+        <div class="footer-meta">
+          <div>SITASRM Institute of Management and Technology > Plot No. 25/1, Knowledge Park III,</div>
+          <!-- <div>Email: <a href="mailto:admissions@simt.net.in">admissions@simt.net.in</a> | <a href="mailto:info@simt.net.in">info@simt.net.in</a></div>
+          <div>Website: <a href="https://www.simt.net.in" target="_blank">www.simt.net.in</a></div> -->
+        </div>
+        <div class="badge-list">
+          <div class="badge">PGDM Admissions 2026</div>
+          <div class="badge">Greater Noida</div>
+          <div class="badge">Industry-Oriented Learning</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Contact Us</div>
+        <div class="footer-meta">
+          <div>Admision helpline: <a href="tel:+919085686868">9085-68-68-68</a></div>
+          <div>Email: <a href="mailto:admissions@simt.net.in">admissions@simt.net.in</a> | <a href="mailto:info@simt.net.in">info@simt.net.in</a></div>
+          <div>Website: <a href="https://www.simt.net.in" target="_blank">www.simt.net.in</a></div>
+
+          <!-- <p>
+            <a href="mailto: info@simt.net.in"> info@simt.net.in</a>
+          </p> -->
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════ AJAX FORM SCRIPT ══════════ -->
+  <script>
+    // ──────────────────────────────────────────────────────────
+    // CONFIG — update this URL to match your Laravel API base URL
+    // ──────────────────────────────────────────────────────────
+    const API_BASE_URL = 'https://www.simt.net.in/api'; // ← change if needed
+    // const API_BASE_URL = 'http://127.0.0.1:8000/api'; // ← change if needed
+
+    const form = document.getElementById('leadForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const successBanner = document.getElementById('successBanner');
+    const errorAlert = document.getElementById('errorAlert');
+
+    // ── Helpers ────────────────────────────────────────────────
+    function showSuccess() {
+      successBanner.classList.add('show');
+      // smooth scroll to banner
+      successBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function hideSuccess() {
+      successBanner.classList.remove('show');
+    }
+
+    function showError(msg) {
+      errorAlert.textContent = msg;
+      errorAlert.classList.add('show');
+    }
+
+    function hideError() {
+      errorAlert.classList.remove('show');
+      errorAlert.textContent = '';
+    }
+
+    function setLoading(loading) {
+      if (loading) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="spinner"></span> Submitting…';
+      } else {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Submit Enquiry';
+      }
+    }
+
+    function markInvalid(fields) {
+      // clear previous
+      form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+      // mark new
+      Object.keys(fields).forEach(name => {
+        const el = form.querySelector(`[name="${name}"]`);
+        if (el) el.classList.add('is-invalid');
+      });
+    }
+
+    // ── Submit Handler ─────────────────────────────────────────
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      hideError();
+      hideSuccess();
+      form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+
+      setLoading(true);
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/admission/apply`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          // ✅ Success
+          form.reset();
+          showSuccess();
+
+          // Auto-hide after 8 seconds
+          setTimeout(hideSuccess, 8000);
+
+        } else if (response.status === 422 && data.errors) {
+          // ❌ Validation errors from Laravel
+          markInvalid(data.errors);
+          const firstError = Object.values(data.errors)[0];
+          showError(Array.isArray(firstError) ? firstError[0] : firstError);
+
+        } else {
+          // ❌ Other server error
+          showError(data.message || 'Something went wrong. Please try again.');
+        }
+
+      } catch (err) {
+        console.error('Submission error:', err);
+        showError('Network error. Please check your connection and try again.');
+      } finally {
+        setLoading(false);
+      }
+    });
+  </script>
+
+</body>
+
+</html>
