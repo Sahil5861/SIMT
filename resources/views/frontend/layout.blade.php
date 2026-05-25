@@ -31,7 +31,7 @@
     <meta property="og:title" content="{{ $current_blog->meta_title ?? 'Default Title' }}">
     <meta property="og:description" content="{{ $current_blog->meta_description ?? 'Default Description' }}">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ isset($blog_image) ? asset($blog_image) : '' }}?v={{ time() }}">
+    <meta property="og:image" content="{{ isset($blog_image) ? asset($blog_image) : '' }}?v=2">
     <meta property="og:type" content="article">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 
@@ -42,7 +42,7 @@
     <meta property="twitter:url" content="{{ url()->current() }}">
     <meta name="twitter:title" content="{{ $current_blog->meta_title ?? 'Default Title' }}"/>
     <meta name="twitter:description" content="{{ $current_blog->meta_description ?? 'Default Description' }}">
-    <meta name="twitter:image" content="{{ isset($blog_image) ? asset($blog_image) : '' }}?v={{ time() }}">
+    <meta name="twitter:image" content="{{ isset($blog_image) ? asset($blog_image) : '' }}?v=2">
 
 
     <meta name="author" content="SITASRM" />
@@ -62,7 +62,7 @@
     @endif
 
     {{-- Favicon --}}
-    <link rel="icon" type="image/x-icon" href="{{ isset($blog_image) && $blog_image ? asset($blog_image) : asset($site_settings->site_logo) }}?v={{ time() }}">
+    <link rel="icon" type="image/x-icon" href="{{ asset($site_settings->site_logo) }}?v=2">
 
     {{-- Preconnect --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,68 +92,50 @@
     {{-- ========== ALL CSS ========== --}}
 
     {{-- Elementor Core CSS --}}
-    <link rel="stylesheet" href="{{ asset('css/video-overlay.css') }}?v={{ time() }}" media="all">
-    <link rel="stylesheet" id="elementor-frontend-css" href="{{ asset('css/frontend.min.css') }}?v={{ time() }}" media="all">
-    <link rel="stylesheet" id="elementor-post-32-css" href="{{ asset('css/post-32.css') }}?v={{ time() }}" media="all">
-    <link rel="stylesheet" id="elementor-post-312-css" href="{{ asset('css/post-312.css') }}?v={{ time() }}" media="all">
+    <link rel="stylesheet" id="elementor-frontend-css" href="{{ asset('css/frontend.min.css') }}?v=2" media="all">
+    <link rel="stylesheet" id="elementor-post-32-css" href="{{ asset('css/post-32.css') }}?v=2" media="all">
+    <link rel="stylesheet" id="elementor-post-312-css" href="{{ asset('css/post-312.css') }}?v=2" media="all">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>    
-
 
     {{-- Internal CSS --}}
     <link rel="stylesheet" href="{{ asset('css/global_style_inline_css.css') }}">
-    <link rel="stylesheet" id="template-kit-export-css" href="{{ asset('css/template-kit-export-public.css') }}" media="all">
-    {{-- <link rel="stylesheet" id="cute-alert-css" href="{{ asset('css/style.css') }}" media="all"> --}}
-    <link rel="stylesheet" id="text-editor-style-css" href="{{ asset('css/text-editor.css') }}" media="all">
-    {{-- <link rel="stylesheet" id="hello-elementor-css" href="{{ asset('css/all.min.css') }}?v={{ time() }}" media="all"> --}}
+    <link rel="stylesheet" id="template-kit-export-css" href="{{ asset('css/template-kit-export-public.css') }}" media="all">    
     <link rel="stylesheet" href="{{ asset('css/apple-webkit.min.css') }}" media="all">
     <link rel="stylesheet" href="{{ asset('css/e-animation-grow.min.css') }}" media="all">
     <link rel="stylesheet" href="{{ asset('css/style.min.css') }}" media="all">
     <link rel="stylesheet" id="hello-elementor-theme-style-css" href="{{ asset('css/theme.min.css') }}" media="all">
     <link rel="stylesheet" id="hello-elementor-header-footer-css" href="{{ asset('css/header-footer.min.css') }}" media="all">
     <link rel="stylesheet" id="elementor-post-6-css" href="{{ asset('css/post-6.css') }}" media="all">
-    <link rel="stylesheet" id="widget-heading-css" href="{{ asset('css/widget-heading.min.css') }}" media="all">
-    <link rel="stylesheet" id="widget-text-editor-css" href="{{ asset('css/widget-text-editor.min.css') }}" media="all">
+    <link rel="stylesheet" id="widget-heading-css" href="{{ asset('css/widget-heading.min.css') }}" media="all">    
     <link rel="stylesheet" id="e-animation-fadeIn-css" href="{{ asset('css/fadeIn.min.css') }}" media="all">
     <link rel="stylesheet" id="e-animation-fadeInLeft-css" href="{{ asset('css/fadeInLeft.min.css') }}" media="all">
     <link rel="stylesheet" id="e-animation-fadeInRight-css" href="{{ asset('css/fadeInRight.min.css') }}" media="all">
     <link rel="stylesheet" id="e-animation-fadeInUp-css" href="{{ asset('css/fadeInUp.min.css') }}" media="all">
     <link rel="stylesheet" id="e-animation-fadeInDown-css" href="{{ asset('css/fadeInDown.min.css') }}" media="all">
-    <link rel="stylesheet" href="{{ asset('css/v4-shims.min.css') }}" media="all">
-    <link rel="stylesheet" id="widget-image-css" href="{{ asset('css/widget-image.min.css') }}" media="all">
-    <link rel="stylesheet" id="widget-spacer-css" href="{{ asset('css/widget-spacer.min.css') }}" media="all">
-    <link rel="stylesheet" id="widget-counter-css" href="{{ asset('css/widget-counter.min.css') }}" media="all">
-    <link rel="stylesheet" id="widget-divider-css" href="{{ asset('css/widget-divider.min.css') }}" media="all">
-    <link rel="stylesheet" id="widget-testimonial-css" href="{{ asset('css/widget-testimonial.min.css') }}" media="all">
-    <link rel="stylesheet" id="widget-icon-box-css" href="{{ asset('css/widget-icon-box.min.css') }}" media="all">
-    <link rel="stylesheet" id="widget-icon-list-css" href="{{ asset('css/widget-icon-list.min.css') }}" media="all">
-    <link rel="stylesheet" id="mediaelement-css" href="{{ asset('css/mediaelementplayer-legacy.min.css') }}" media="all">
-    <link rel="stylesheet" id="wp-mediaelement-css" href="{{ asset('css/wp-mediaelement.min.css') }}" media="all">
     <link rel="stylesheet" id="elementor-post-304-css" href="{{ asset('css/post-304.css') }}" media="all">
-    <link rel="stylesheet" id="elementor-post-1184-css" href="{{ asset('css/post-1184.css') }}" media="all">
-    {{-- <link rel="stylesheet" id="elementor-post-2112-css" href="{{ asset('css/post-2112.css') }}" media="all">
-    <link rel="stylesheet" id="elementor-post-898-css" href="{{ asset('css/post-898.css') }}" media="all">
-    <link rel="stylesheet" id="elementor-post-436-css" href="{{ asset('css/post-436.css') }}" media="all"> --}}
-    {{-- <link rel="stylesheet" id="ekit-widget-styles-css" href="{{ asset('css/widget-styles.css') }}" media="all"> --}}
-    <link rel="stylesheet" id="ekit-widget-social-css" href="{{ asset('css/widget-social-icons.min.css') }}" media="all">
+    <link rel="stylesheet" id="elementor-post-1184-css" href="{{ asset('css/post-1184.css') }}?v=1.1" media="all">   
     <link rel="stylesheet" id="ekit-responsive-css" href="{{ asset('css/responsive.css') }}" media="all">
-    <link rel="stylesheet" id="google-fonts-1-css" href="{{ asset('css/css') }}" media="all">
-    {{-- <link rel="stylesheet" id="elementor-icons-ekiticons-css" href="{{ asset('css/ekiticons.css') }}" media="all"> --}}
-    <link rel="stylesheet" href="{{ asset('css/responsive2.css') }}" media="all">
+    <link rel="stylesheet" id="google-fonts-1-css" href="{{ asset('css/css') }}" media="all">        
+    
+    <link rel="preload"
+      href="{{ asset('css/broucher-popup.css') }}"
+      as="style"
+      onload="this.onload=null;this.rel='stylesheet'">
+
+    <noscript>
+    <link rel="stylesheet"
+        href="{{ asset('css/broucher-popup.css') }}">
+    </noscript>
+
+    @if (!session('applicant_logged_in'))
+    <link rel="stylesheet" href="{{ asset('css/custom-modal.css') }}?v=3">
+    @endif 
+
+    <link rel="stylesheet" href="{{ asset('css/layouts.min.css') }}?v=3"> 
     <link rel="stylesheet" href="{{ asset('css/banner.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/broucher-popup.css') }}" media="all">
-    <link rel="stylesheet" href="{{ asset('frontend/style.css') }}?v=2" media="all">
-    <link rel="stylesheet" href="{{ asset('frontend/animate.css') }}" media="all">
 
-    {{-- Owl Carousel CSS --}}
-    {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"> --}}
-
-    <link rel="stylesheet" href="{{ asset('css/common-style.css') }}?v={{ time() }}">
-    <link rel="stylesheet" href="{{ asset('css/header-style.css') }}?v={{ time() }}">
-    <link rel="stylesheet" href="{{ asset('css/footer-style.css') }}?v={{ time() }}">
     @yield('css')
 
     {{-- ========== INLINE STYLES ========== --}}
@@ -279,9 +261,6 @@
         fbq('init', '2495282210887486');
         fbq('track', 'PageView');
     </script>
-
-    
-
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
@@ -314,6 +293,8 @@
 
     <!-- Fixed Apply Now Button -->
     <div class="apply-btn" onclick="openPopup()">Enquiry</div>
+    {{-- Font Awesome (body ke baad, blocking nahi karega) --}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
 
     <div class="social-sidebar">
@@ -328,36 +309,29 @@
 
     @include('frontend.popup')
     @include('frontend.broucherpopup')
+    
+    @if (!session('applicant_logged_in'))
+    @include('frontend.custom-admission-modal')
+    @endif
+        
 
     {{-- ========== ALL JS (body ke end mein) ========== --}}
 
-    {{-- jQuery (sabse pehle) --}}    
-    <script src="{{ asset('js/jquery.min.js') }}"></script>
-    <script src="{{ asset('js/jquery-migrate.min.js') }}"></script>
-
     {{-- Elementor core scripts --}}
-    <script src="{{ asset('js/webpack.runtime.min.js') }}" id="elementor-webpack-runtime-js"></script>
-    {{-- <script src="{{ asset('js/frontend-modules.min.js') }}" id="elementor-frontend-modules-js"></script> --}}
+    <script src="{{ asset('js/webpack.runtime.min.js') }}" id="elementor-webpack-runtime-js"></script>   
     <script src="{{ asset('js/core.min.js') }}" id="core-js"></script>
     <script src="{{ asset('js/frontend.min.js') }}" id="frontend-script-js"></script>
 
-    {{-- Media --}}
-    {{-- <script src="{{ asset('js/mediaelement-and-player.min.js') }}"></script> --}}
-    {{-- <script src="{{ asset('js/mediaelement-migrate.min.js') }}"></script> --}}
-    {{-- <script src="{{ asset('js/wp-mediaelement.min.js') }}"></script> --}}
-
-    {{-- Misc WP --}}
-    <script src="{{ asset('js/wp-emoji-release.min.js') }}"></script>
     <script src="{{ asset('js/template-kit-export-public.js') }}"></script>
 
     {{-- Animation / icons --}}
     <script src="{{ asset('js/animate-circle.min.js') }}"></script>
-    <script src="{{ asset('js/v4-shims.min.js') }}"></script>
+    {{-- <script src="{{ asset('js/v4-shims.min.js') }}"></script> --}}
 
     {{-- Elementor plugin scripts --}}
-    <script src="{{ asset('js/elementor.js') }}" id="elementor-js"></script>
-    <script src="{{ asset('js/hello-frontend.min.js') }}" id="hello-theme-frontend-js"></script>
-    <script src="{{ asset('js/frontend-script.js') }}" id="elementskit-framework-js-frontend-js"></script>
+    <script defer src="{{ asset('js/elementor.js') }}" id="elementor-js"></script>
+    <script defer src="{{ asset('js/hello-frontend.min.js') }}" id="hello-theme-frontend-js"></script>
+    <script defer src="{{ asset('js/frontend-script.js') }}" id="elementskit-framework-js-frontend-js"></script>
 
     <script id="elementskit-framework-js-frontend-js-after">
         var elementskit = {
@@ -366,17 +340,10 @@
     </script>
 
     {{-- <script src="{{ asset('js/widget-scripts.js') }}" id="ekit-widget-scripts-js"></script> --}}
-    <script src="{{ asset('js/jquery-numerator.min.js') }}" id="jquery-numerator-js"></script>
-    
+    <script defer src="{{ asset('js/jquery-numerator.min.js') }}" id="jquery-numerator-js"></script>
     {{-- Popup / overlay scripts --}}
-    <script src="{{ asset('js/broucher-popup.js') }}?v={{ time() }}"></script>
-    <script src="{{ asset('js/cute-alert.js') }}?v={{ time() }}" id="cute-alert-js"></script>
-    <script src="{{ asset('js/common-script.js') }}?v={{ time() }}" id="common-script-js"></script>
-
-    {{-- Owl Carousel JS --}}
-    {{-- <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script> --}}
-
-    
+    <script defer src="{{ asset('js/broucher-popup.js') }}?v=2"></script>
+    <script defer src="{{ asset('js/common-script.js') }}?v=2" id="common-script-js"></script>
 
     <!--Start of Tawk.to Script-->
     {{-- <script type="text/javascript">
@@ -395,6 +362,7 @@
     </script> --}}
     <!--End of Tawk.to Script-->
 
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     @yield('target-x')
 
 </body>

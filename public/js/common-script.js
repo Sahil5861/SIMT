@@ -264,16 +264,34 @@ $('#select_program').on('change', function () {
 
 
 function openPopup() {
-    document.getElementById("popup").style.display = "flex";
-    document.getElementById("content").classList.add('blur');
-    document.getElementById("mobile-menus").style.display = 'none';
+    const popup = document.getElementById("popup");
+    const mobileMenus = document.getElementById("mobile-menus");
+
+    if (!popup) {
+        return;
+    }
+
+    popup.style.display = "flex";
+
+    if (mobileMenus) {
+        mobileMenus.style.display = 'none';
+    }
+
     document.body.style.overflow = "hidden"; // Disable scrolling
 }
 
 function closePopup() {
-    document.getElementById("popup").style.display = "none";
-    document.getElementById("content").classList.remove('blur');
-    document.getElementById("mobile-menus").style.display = '';
+    const popup = document.getElementById("popup");
+    const mobileMenus = document.getElementById("mobile-menus");
+
+    if (popup) {
+        popup.style.display = "none";
+    }
+
+    if (mobileMenus) {
+        mobileMenus.style.display = '';
+    }
+
     document.body.style.overflow = "auto"; // Enable scrolling
 }
 

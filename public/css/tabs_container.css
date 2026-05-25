@@ -15,8 +15,9 @@
 
  .tab-button {
     flex: 1;
-    padding: 10px;
+    padding: 2px;
     text-align: center;
+    white-space: nowrap;
     cursor: pointer;
     font-size: 16px;
     transition: background 0.3s ease;

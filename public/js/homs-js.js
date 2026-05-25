@@ -1,31 +1,31 @@
 
         
 
-document.addEventListener("DOMContentLoaded", function () {
+// document.addEventListener("DOMContentLoaded", function () {
 
-    const cards = document.querySelectorAll('.home-feature-card');
+//     const cards = document.querySelectorAll('.home-feature-card');
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
+//     const observer = new IntersectionObserver((entries) => {
+//         entries.forEach(entry => {
+//             if (entry.isIntersecting) {
 
-                const index = Array.from(cards).indexOf(entry.target);
+//                 const index = Array.from(cards).indexOf(entry.target);
 
-                // 🔥 stagger delay apply
-                entry.target.style.transitionDelay = (index * 0.3) + "s";
+//                 // 🔥 stagger delay apply
+//                 entry.target.style.transitionDelay = (index * 0.3) + "s";
 
-                entry.target.classList.add('show');
+//                 entry.target.classList.add('show');
 
-                observer.unobserve(entry.target); // run only once
-            }
-        });
-    }, {
-        threshold: 0.2
-    });
+//                 observer.unobserve(entry.target); // run only once
+//             }
+//         });
+//     }, {
+//         threshold: 0.2
+//     });
 
-    cards.forEach(card => observer.observe(card));
+//     cards.forEach(card => observer.observe(card));
 
-});
+// });
 
 
 

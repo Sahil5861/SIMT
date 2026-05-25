@@ -413,22 +413,22 @@
                 <div class="e-con-inner">
                     <div class="elementor-element elementor-element-3871437 e-con-full e-flex e-con e-child"
                         data-id="3871437" data-element_type="container">
-                        <div class="elementor-element elementor-element-72ef988 elementor-widget elementor-widget-heading animated fadeInDown"
+                        {{-- <div class="elementor-element elementor-element-72ef988 elementor-widget elementor-widget-heading animated fadeInDown"
                             data-id="72ef988" data-element_type="widget"
                             data-settings="{&quot;_animation&quot;:&quot;fadeInDown&quot;}"
                             data-widget_type="heading.default">
                             <div class="elementor-widget-container">
                                 <h1 class="elementor-heading-title elementor-size-default">About Campus</h1>
                             </div>
-                        </div>
+                        </div> --}}
                         <div class="elementor-element elementor-element-8765ec4 elementor-widget elementor-widget-heading animated fadeInLeft"
                             data-id="8765ec4" data-element_type="widget"
                             data-settings="{&quot;_animation&quot;:&quot;fadeInLeft&quot;}"
                             data-widget_type="heading.default">
                             <div class="elementor-widget-container">
-                                <h3 class="elementor-heading-title" style="font-size: 30px;">Welcome to</h3>
+                                <h3 class="elementor-heading-title text-white" style="font-size: 30px;">Welcome to</h3>
                                 <br>
-                                <h2 class="elementor-heading-title elementor-size-default">{{ ENV('COLLEGE_NAME') }}</h2>
+                                <h2 class="elementor-heading-title elementor-size-default text-white">{{ ENV('COLLEGE_NAME') }}</h2>
                             </div>
                         </div>
                         <div class="elementor-element elementor-element-18bcc94 e-flex e-con-boxed e-con e-child"
@@ -553,7 +553,7 @@
                             <div class="bg-box animate fade-up"></div>
 
                             <!-- Image -->
-                            <img src="{{ asset('images/about_image.jpeg') }}" 
+                            <img src="{{ asset('images/simt_pgdm-about.webp') }}" 
                                 alt="Students Learning" 
                                 class="img-fluid about-img">
                         </div>
@@ -762,7 +762,7 @@
 
                 <!-- Right Image -->
                 <div class="col-lg-6 col-12 image-box"
-                    style="background-image:url('{{ asset('images/campus_image1.jpeg') }}')">
+                    style="background-image:url('{{ asset('images/simt_academics-about.webp') }}')">
                     {{-- <img src="{{asset('images/campus_image1.jpeg')}}" alt=""> --}}
                 </div>
             </div>
@@ -821,7 +821,7 @@
 
                 <!-- Right Image -->
                 <div class="col-lg-6 col-12 image-box"
-                    style="background-image:url('{{ asset('images/campus_image3.jpeg') }}')">
+                    style="background-image:url('{{ asset('images/simt_global-about.webp') }}')">
                     {{-- <img src="image1.jpg" alt=""> --}}
                 </div>
             </div>
@@ -1007,7 +1007,7 @@
                         <div class="image-wrapper">
                             
                             <!-- Image -->
-                            <img src="{{ asset('images/home_student.jpg') }}"
+                            <img src="{{ asset('images/simt_philosophy-about.webp') }}"
                                 class="rounded shadow main-img"
                                 alt="Students">
 
@@ -1076,7 +1076,7 @@
                     <div class="container">
 
                         <h2 class="fw-bold mb-3 text-light text-center">
-                            Your Launchpad to Global Opportunities, Start with {{ env('COLLEGE_NAME_SHORT') }}!
+                            Your Launchpad to Global Opportunities, Start with SITASRM.
                         </h2>
 
                         <p class="mx-auto text-center text-light" style="max-width: 700px;">

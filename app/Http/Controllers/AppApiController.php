@@ -55,6 +55,29 @@ class AppApiController extends Controller
         ]);
 
 
+        // send to external API
+
+        $externalData = [
+            'email'               => $request->email,
+            'mobile'              => $request->phone, // ❗ phone nahi, mobile use karo
+            'contact_person'      => $request->name ?? 'Student',
+            'company_name'        => 'Admission Form',
+            'country'             => 'India',
+
+            'city'                => $request->city ?? 'Unknown',
+
+            'product_service'     => $request->course ?? 'General Inquiry',
+            'describe_requirement'=> 'New Enquiry Application',
+
+            'source'              => 'https://admissions.simt.net.in',
+            'description[]'       => '',
+            'description[]'       => '',
+        ];
+
+        $apiResponse = $this->sendToExternalAPI($externalData);
+
+
+
         // send SMS on number
         
         $name = $apply->username;
@@ -80,6 +103,7 @@ class AppApiController extends Controller
             'data'    => [
                 'id' => $apply->id,
             ],
+            'apiResponse' => $apiResponse
         ], 201);
     }
 

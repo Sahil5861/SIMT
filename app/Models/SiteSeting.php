@@ -10,6 +10,8 @@ class SiteSeting extends Model
     protected $fillable = [
         'site_logo',
         'email',
+        'marquee_text',
+        'show_marqueee',
         'address'
     ];
 }

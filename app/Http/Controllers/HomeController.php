@@ -123,8 +123,8 @@ class HomeController extends Controller
             'name' => 'required',
             'email' => 'required',
             'phone' => 'required|numeric|digits:10',
-            'program' => 'required',
-            'state' => 'required'
+            'program' => 'nullable',
+            'state' => 'nullable'
         ]);
 
         AdmissionApply::create([
@@ -132,8 +132,8 @@ class HomeController extends Controller
             'email' => $request->input('email'),
             'mobile_number' => $request->input('phone'),
             'discipline' => $request->input('program'),
-            'state' => $request->input('state'),
-            'city' => $request->input('city'),
+            'state' => $request->input('state') ?? null,
+            'city' => $request->input('city') ?? null,
             'approve_for_contact' => ($request->input('checked') == 'on') ? 1 : 0,
             'type' => 'Enquiry'
         ]);
@@ -187,8 +187,8 @@ class HomeController extends Controller
             'email' => 'required',
             'phone' => 'required',
             'program' => 'required',
-            'city' => 'required',
-            'state' => 'required'
+            'city' => 'nullable',
+            'state' => 'nullable'
         ]);
 
         AdmissionApply::create([
@@ -196,8 +196,8 @@ class HomeController extends Controller
             'email' => $request->input('email'),
             'mobile_number' => $request->input('phone'),
             'discipline' => $request->input('program'),
-            'state' => $request->input('state'),
-            'city' => $request->input('city'),
+            'state' => $request->input('state') ?? null,
+            'city' => $request->input('city') ?? null,
             'type' => 'Contact'
         ]);
 
@@ -511,34 +511,45 @@ class HomeController extends Controller
     public function checkAndAddUser($name, $email, $phone)
     {
         // Pehle email + phone se dhundho (existing logic)
-        $entry = AdmissionApply::where('email', $email)
-                ->orWhere('mobile_number', $phone)
-                ->first();
+        // Check duplicates once properly
+        $emailExists = AdmissionApply::where('email', $email)->exists();
+        $phoneExists = AdmissionApply::where('mobile_number', $phone)->exists();
 
-        if ($entry) {
+        if ($emailExists || $phoneExists) {
             // Duplicate milа — same entry reuse karo, is_duplicate flag true
-            return ['id' => $entry->id, 'is_duplicate' => true];
-        }
 
-        else{
-    
+            if ($emailExists && $phoneExists) {
+                $message = 'Email and Mobile number already exists';
+            } elseif ($phoneExists) {
+                $message = 'Mobile Number already exists';
+            } else {
+                $message = 'Email already exists';
+            }
+            $entry = AdmissionApply::where('email', $email)->where('mobile_number', $phone)->first();
+            return [
+                'id' => $entry->id ?? null,
+                'is_duplicate' => true,
+                'message' => $message
+            ];
+        } else {
+
             // Naya user banao
-            $entry = new AdmissionApply();
+            $entry = new AdmissionApply;
             $entry->username = $name;
-            $entry->email    = $email;
+            $entry->email = $email;
             $entry->mobile_number = $phone;
-            $entry->type     = 'Admission Apply';
-            $entry->status   = 1;
+            $entry->type = 'Admission Apply';
+            $entry->status = 1;
             $entry->save();
 
             $currentYear = date('Y');
             $currentMonth = date('m');
 
-            $prefix = $currentYear . $currentMonth;
+            $prefix = $currentYear.$currentMonth;
 
-            $lastStudent = Student::where('enrollment_number', 'LIKE', $prefix . '%')
-            ->orderBy('id', 'desc')
-            ->first();
+            $lastStudent = Student::where('enrollment_number', 'LIKE', $prefix.'%')
+                ->orderBy('id', 'desc')
+                ->first();
 
             if ($lastStudent) {
 
@@ -551,10 +562,9 @@ class HomeController extends Controller
                 $nextNumber = '0001';
             }
 
+            $enrollment_number = $prefix.$nextNumber;
 
-            $enrollment_number = $prefix . $nextNumber;
-
-            $student = new Student();
+            $student = new Student;
 
             $student->name = $name;
             $student->email = $email;
@@ -562,7 +572,7 @@ class HomeController extends Controller
             $student->enrollment_number = $enrollment_number;
             $student->application_id = $entry->id;
             $student->save();
-    
+
             return ['id' => $entry->id, 'is_duplicate' => false];
         }
     }
@@ -673,7 +683,7 @@ class HomeController extends Controller
                     'status'       => true,
                     'entry_id'     => $result['id'],
                     'is_duplicate' => true,
-                    'message'      => 'This email or phone number is already registered.'
+                    'message'      => $result['message']
                 ]);
             }
 
@@ -797,6 +807,29 @@ class HomeController extends Controller
     }
 
 
+    public function AdmissoinCancel(Request $request){
+        $applicationId = $request->id;
+
+        $application = AdmissionApply::where('id', $applicationId)->first();
+
+        if ($application) {
+            
+            $student = Student::where('application_id', $applicationId)->first();
+
+            if ($student) {
+                Student::where('application_id', $applicationId)->delete();
+            }
+
+            AdmissionApply::where('id', $applicationId)->delete();
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Application Deleted successfully !',
+            ]);
+        }
+    }
+
+
     public function AdmissoinApply(Request $request)
     {
         $request->validate([
@@ -873,6 +906,8 @@ class HomeController extends Controller
         }
 
 
+        
+        
         $externalData = [
             'email'               => $request->email,
             'mobile'              => $request->phone,
@@ -895,25 +930,38 @@ class HomeController extends Controller
         $apiResponse = $this->sendToExternalAPI($externalData);
 
 
-
-
         if (!$apiResponse['status']) {
             return response()->json([
                 'status' => false,
                 'message' => 'External API failed: ' . $apiResponse['message']
             ]);
         }
+       
 
+
+
+        session()->forget(['otp_verified']);
 
         $application->save();
 
 
-        session()->forget(['otp_verified']);
+        $token = $this->getPhonePeToken();
+        
+        if (empty($token)) {
+            return response()->json([
+                'status' => false,
+                'payment_status' => false,
+                'message' => 'Payment initialtion failed',
+                'application' => $application,
+                'token' => $token,
+            ]);
+        }
 
         return response()->json([
             'status'  => true,
             'message' => 'Application submitted successfully',
             'id'      => $application->id,
+
         ]);
     }
 
@@ -1007,134 +1055,261 @@ class HomeController extends Controller
 
     private function getPhonePeToken(): string
     {
-        return \Cache::remember('phonepe_access_token', now()->addMinutes(115), function () {
-            $env      = config('phonepe.env', 'production');
-            $oauthUrl = config("phonepe.urls.{$env}.oauth");
+        $cacheKey = 'phonepe_access_token';
 
-            $ch = curl_init();
-            curl_setopt_array($ch, [
-                CURLOPT_URL            => $oauthUrl,
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_POST           => true,
-                CURLOPT_HTTPHEADER     => ['Content-Type: application/x-www-form-urlencoded'],
-                CURLOPT_POSTFIELDS     => http_build_query([
-                    'client_id'      => config('phonepe.client_id'),
-                    'client_version' => config('phonepe.client_version', 1),
-                    'client_secret'  => config('phonepe.client_secret'),
-                    'grant_type'     => 'client_credentials',
-                ]),
-                CURLOPT_SSL_VERIFYPEER => true,
-                CURLOPT_TIMEOUT        => 30,
-            ]);
+        if ($cached = \Cache::get($cacheKey)) {
+            return $cached;
+        }
 
-            $response = curl_exec($ch);
-            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            curl_close($ch);
+        $env      = config('phonepe.env', 'production');
+        $oauthUrl = config("phonepe.urls.{$env}.oauth");
 
-            if ($httpCode !== 200) {
-                throw new \Exception('PhonePe OAuth failed: ' . $response);
-            }
+        $ch = curl_init();
+        curl_setopt_array($ch, [
+            CURLOPT_URL            => $oauthUrl,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_POST           => true,
+            CURLOPT_HTTPHEADER     => ['Content-Type: application/x-www-form-urlencoded'],
+            CURLOPT_POSTFIELDS     => http_build_query([
+                'client_id'      => config('phonepe.client_id'),
+                'client_version' => config('phonepe.client_version', 1),
+                'client_secret'  => config('phonepe.client_secret'),
+                'grant_type'     => 'client_credentials',
+            ]),
+            CURLOPT_SSL_VERIFYPEER => true,
+            CURLOPT_TIMEOUT        => 30,
+        ]);
 
-            $data = json_decode($response, true);
-            return $data['access_token'] ?? throw new \Exception('access_token not found in PhonePe response');
-        });
+        $response = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        if ($httpCode !== 200) {
+            throw new \Exception('PhonePe OAuth failed: ' . $response);
+        }
+
+        $data = json_decode($response, true);
+
+        $token = $data['access_token'] 
+            ?? throw new \Exception('access_token not found in PhonePe response');
+
+        // ✅ PhonePe ka actual expires_in use karo, 60 sec buffer ke saath
+        $expiresIn = isset($data['expires_in']) ? (int)$data['expires_in'] - 60 : 3540;
+
+        \Cache::put($cacheKey, $token, now()->addSeconds($expiresIn));
+
+        return $token;
     }
+
+    // public function initiatePayment(Request $request)
+    // {
+    //     // FEATURE 5 & 6: Login ke baad payment bhi allow karo
+    //     $applicationId = $request->application_id;
+
+
+    //     // Agar logged-in user hai toh session se bhi id le sakte hain
+    //     if (!$applicationId && session('applicant_logged_in')) {
+    //         $applicationId = session('applicant_id');
+    //     }
+
+    //     $application = AdmissionApply::where('id', $applicationId)->where('status', 1)->first();
+
+
+        
+    //     if (!$application) {
+    //         return response()->json(['status' => false, 'message' => 'Application not found']);
+    //     }
+
+    //     // dd($request->all(), $application);exit;
+
+    //     try {
+    //         $token = $this->getPhonePeToken();
+
+    //         if (empty($token)) {
+    //             return response()->json([
+    //                 'status' => false,
+    //                 'payment_status' => false,
+    //                 'message' => 'Payment initialtion failed',
+    //                 'application' => $application,
+    //                 'token' => $token,
+    //             ]);
+    //         }
+
+    //         // dd($token);exit;
+
+    //         $env        = config('phonepe.env', 'production');
+    //         $paymentUrl = config("phonepe.urls.{$env}.pg");
+
+    //         $merchantOrderId = 'ORDER_' . strtoupper(uniqid()) . rand(10, 99);
+    //         $amount          = $application->fees_amount * 100; // paise
+    //         // $amount          = 1 * 100; // paise
+
+    //         $payload = [
+    //             "merchantOrderId"  => $merchantOrderId,
+    //             "amount"           => $amount,
+    //             "expireAfter"      => 1200,
+    //             "metaInfo"         => [
+    //                 "udf1" => (string) $application->id,
+    //             ],
+    //             "paymentFlow"      => [
+    //                 "type"        => "PG_CHECKOUT",
+    //                 "message"     => 'Admission Fee for ' . ($application->username ?? $application->name ?? 'Student'),
+    //                 "merchantUrls" => [
+    //                     "redirectUrl" => route('payment.success') . '?merchantOrderId=' . $merchantOrderId,
+    //                     // "redirectUrl" => route('apply_now') . '?merchantOrderId=' . $merchantOrderId,
+    //                 ],
+    //             ],
+    //         ];
+
+    //         // dd($request->all(), $payload);exit;
+
+    //         $ch = curl_init();
+    //         curl_setopt_array($ch, [
+    //             CURLOPT_URL            => $paymentUrl . '/checkout/v2/pay',
+    //             CURLOPT_RETURNTRANSFER => true,
+    //             CURLOPT_POST           => true,
+    //             CURLOPT_HTTPHEADER     => [
+    //                 'Content-Type: application/json',
+    //                 'Authorization: O-Bearer ' . $token,
+    //             ],
+    //             CURLOPT_POSTFIELDS     => json_encode($payload),
+    //             CURLOPT_SSL_VERIFYPEER => true,
+    //             CURLOPT_TIMEOUT        => 30,
+    //         ]);
+
+    //         $response = curl_exec($ch);
+    //         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    //         curl_close($ch);
+            
+    //         $res = json_decode($response, true);
+            
+    //         if ($httpCode === 200 && isset($res['redirectUrl'])) {
+    //             $application->transaction_id   = $merchantOrderId;
+    //             // $application->payment_status   = 'COMPLETED';
+    //             $application->save();
+
+    //             return response()->json([
+    //                 'status'      => true,
+    //                 'payment_url' => $res['redirectUrl'],
+    //                 'order_id'    => $merchantOrderId,
+    //                 'res' => $res,
+    //             ]);
+    //         }
+
+    //         return response()->json([
+    //             'status'  => false,
+    //             'message' => 'Failed to initiate payment',
+    //             'debug'   => $res,
+    //             'token' => $token,
+    //             'application' => $application,
+    //             'paymentUrl' => $paymentUrl,
+    //         ]);
+    //     } catch (\Exception $e) {
+    //         \Log::error('Payment initiation error: ' . $e->getMessage());
+    //         return response()->json(['status' => false, 'message' => $e->getMessage()]);
+    //     }
+    // }
 
     public function initiatePayment(Request $request)
     {
-        // FEATURE 5 & 6: Login ke baad payment bhi allow karo
         $applicationId = $request->application_id;
 
-
-        // Agar logged-in user hai toh session se bhi id le sakte hain
         if (!$applicationId && session('applicant_logged_in')) {
             $applicationId = session('applicant_id');
         }
 
         $application = AdmissionApply::where('id', $applicationId)->where('status', 1)->first();
 
-
-        
         if (!$application) {
             return response()->json(['status' => false, 'message' => 'Application not found']);
         }
 
-        // dd($request->all(), $application);exit;
-
         try {
             $token = $this->getPhonePeToken();
 
-            // dd($token);exit;
+            if (empty($token)) {
+                return response()->json(['status' => false, 'message' => 'Token fetch failed']);
+            }
 
-            $env        = config('phonepe.env', 'production');
-            $paymentUrl = config("phonepe.urls.{$env}.pg");
-
+            // ✅ Pehle payload aur paymentUrl define karo
+            $env             = config('phonepe.env', 'production');
+            $paymentUrl      = config("phonepe.urls.{$env}.pg");
             $merchantOrderId = 'ORDER_' . strtoupper(uniqid()) . rand(10, 99);
-            $amount          = $application->fees_amount * 100; // paise
-            // $amount          = 1 * 100; // paise
+            $amount          = $application->fees_amount * 100;
 
             $payload = [
-                "merchantOrderId"  => $merchantOrderId,
-                "amount"           => $amount,
-                "expireAfter"      => 1200,
-                "metaInfo"         => [
+                "merchantOrderId" => $merchantOrderId,
+                "amount"          => $amount,
+                "expireAfter"     => 1200,
+                "metaInfo"        => [
                     "udf1" => (string) $application->id,
                 ],
-                "paymentFlow"      => [
-                    "type"        => "PG_CHECKOUT",
-                    "message"     => 'Admission Fee for ' . ($application->username ?? $application->name ?? 'Student'),
+                "paymentFlow"     => [
+                    "type"         => "PG_CHECKOUT",
+                    "message"      => 'Admission Fee for ' . ($application->username ?? $application->name ?? 'Student'),
                     "merchantUrls" => [
                         "redirectUrl" => route('payment.success') . '?merchantOrderId=' . $merchantOrderId,
-                        // "redirectUrl" => route('apply_now') . '?merchantOrderId=' . $merchantOrderId,
                     ],
                 ],
             ];
 
-            // dd($request->all(), $payload);exit;
+            // ✅ Ab call karo
+            $res = $this->callPhonePeCheckout($token, $payload, $paymentUrl);
 
-            $ch = curl_init();
-            curl_setopt_array($ch, [
-                CURLOPT_URL            => $paymentUrl . '/checkout/v2/pay',
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_POST           => true,
-                CURLOPT_HTTPHEADER     => [
-                    'Content-Type: application/json',
-                    'Authorization: O-Bearer ' . $token,
-                ],
-                CURLOPT_POSTFIELDS     => json_encode($payload),
-                CURLOPT_SSL_VERIFYPEER => true,
-                CURLOPT_TIMEOUT        => 30,
-            ]);
+            // ✅ AUTHORIZATION_FAILED pe retry with fresh token
+            if (isset($res['code']) && $res['code'] === 'AUTHORIZATION_FAILED') {
+                \Cache::forget('phonepe_access_token');
+                $token = $this->getPhonePeToken();
+                $res   = $this->callPhonePeCheckout($token, $payload, $paymentUrl);
+            }
 
-            $response = curl_exec($ch);
-            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            curl_close($ch);
-
-            $res = json_decode($response, true);
-            
-
-            if ($httpCode === 200 && isset($res['redirectUrl'])) {
-                $application->transaction_id   = $merchantOrderId;
-                // $application->payment_status   = 'COMPLETED';
+            // ✅ httpCode ab response se check karo, curl se nahi
+            if (isset($res['redirectUrl'])) {
+                $application->transaction_id = $merchantOrderId;
                 $application->save();
 
                 return response()->json([
                     'status'      => true,
                     'payment_url' => $res['redirectUrl'],
                     'order_id'    => $merchantOrderId,
-                    'res' => $res,
+                    'res'         => $res,
                 ]);
             }
 
             return response()->json([
-                'status'  => false,
-                'message' => 'Failed to initiate payment',
-                'debug'   => $res,
+                'status'     => false,
+                'message'    => 'Failed to initiate payment',
+                'debug'      => $res,
+                'paymentUrl' => $paymentUrl,
             ]);
+
         } catch (\Exception $e) {
             \Log::error('Payment initiation error: ' . $e->getMessage());
             return response()->json(['status' => false, 'message' => $e->getMessage()]);
         }
+    }
+
+    // ✅ HTTP code bhi return karo agar chahiye
+    private function callPhonePeCheckout(string $token, array $payload, string $paymentUrl): array
+    {
+        $ch = curl_init();
+        curl_setopt_array($ch, [
+            CURLOPT_URL            => $paymentUrl . '/checkout/v2/pay',
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_POST           => true,
+            CURLOPT_HTTPHEADER     => [
+                'Content-Type: application/json',
+                'Authorization: O-Bearer ' . $token,
+            ],
+            CURLOPT_POSTFIELDS     => json_encode($payload),
+            CURLOPT_SSL_VERIFYPEER => true,
+            CURLOPT_TIMEOUT        => 30,
+        ]);
+
+        $response = curl_exec($ch);
+        curl_close($ch);
+
+        return json_decode($response, true) ?? [];
     }
 
 
@@ -1201,11 +1376,7 @@ class HomeController extends Controller
                 $statusData  = json_decode($response, true);
                 $status      = $statusData['state'] ?? 'UNKNOWN';
 
-               
-
                 $application = AdmissionApply::where('transaction_id', $merchantOrderId)->first();
-
-             
 
                 if ($application) {
                        
@@ -1228,7 +1399,7 @@ class HomeController extends Controller
 
                         $application->receipt_date = now();
 
-                        $application->application_no = 'APP-' . date('Y') . '-' . str_pad($application->id, 4, '0', STR_PAD_LEFT);
+                        $application->application_no = 'REG-' . date('Y') . '-' . str_pad($application->id, 4, '0', STR_PAD_LEFT);
                  
                         $application->payment_status = 'COMPLETED';
                         // $application->payment_status = 'pending';
@@ -1252,13 +1423,9 @@ class HomeController extends Controller
                         // dd('stop !!', $response);exit;
                         
                         $res = json_decode($response);
-                        
-
-                        
+                                                
                         Mail::to($application->email)->send(new AdmissionApplicationMail($application->username, $application->email, $application->mobile_number));
-                        
-
-                       
+                                            
                         if (session('applicant_logged_in')) {
                           
                             // Session already hai — sirf entry update karo (id match zaruri nahi)
@@ -1295,7 +1462,7 @@ class HomeController extends Controller
                             'amount_words' => $course->amount_in_words,
                             'transaction_id' => $application->transaction_id,
                             'tx_status' => 'Payment Successfull',
-                            'tx_mode' => 'PhonePay',
+                            'tx_mode' => 'Online Payment',
                         ];
 
                         // dd($data);exit;

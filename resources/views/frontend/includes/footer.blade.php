@@ -46,7 +46,7 @@
     </a>    
     <a class="floating-btn-2" href="{{ $whatsapp }}" target="_blank">
         <span>Chat with Expert</span>
-        <img src="{{ asset('images/whatsapp.png') }}" alt="whatsapp logo">
+        <img src="{{ asset('images/whatsapp.webp') }}" alt="whatsapp logo"  width="24" height="24">
     </a>
 </div>
 @if (!request()->is('apply-now'))
@@ -147,6 +147,6 @@
 <!-- Copyright Section -->
 <div class="bg-dark text-white py-2 px-3 d-flex justify-content-center">
     <small class="text-center">
-        Copyright © SITASRM Institute of Management and Technology. All rights reserved.
+        Copyright © SITASRM Institute of Management And Technology. All rights reserved.
     </small>
 </div>

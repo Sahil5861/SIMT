@@ -42,8 +42,8 @@
 
             <?php
             $courses = \App\Models\Course::all();
-            $states = \App\Models\State::all();
-            $cities = \App\Models\City::all();
+            // $states = \App\Models\State::all();
+            // $cities = \App\Models\City::all();
             ?>
 
             <div class="mb-3">
@@ -77,7 +77,7 @@
 
             
 
-            <div class="form-group">
+            {{-- <div class="form-group">
                 <select name="state" id="state" style="border-color:#dbdbdb" onchange="getCities(this);">
                     <option>Select your State</option>
                     @foreach ($states as $state)
@@ -85,12 +85,11 @@
                     @endforeach
                 </select>
             </div>
-            <div class="form-group">
-                {{-- <input type="text" name="city" id="city" class="form-control" required placeholder="Enter Your City" autocomplete="new-password"> --}}
+            <div class="form-group">            
                 <select name="city" id="city" style="border-color:#dbdbdb" class="city">
                     <option>Select your City</option>
                 </select>
-            </div>
+            </div> --}}
             <div class="box" style="width: 100%; display: flex; align-items: center; gap: 10px;padding: 10px;">
     
 
@@ -108,12 +107,12 @@
             "
         >
     
-        <label for="customControlAutosizing" style="margin-bottom: 0; font-size: 10px; user-select:none; cursor: pointer; text-transform:none">
-            I hereby authorize SITASRM Institute of Management and Technology to contact me via email/SMS/WhatsApp/Social Media messages and Google Ads. 
-            <br>
-            I agree that I have read and understood the Privacy Policy.
-            <br>
-            I agree that this consent will override my NDNC Registration.
+        @php
+            $enquiryCheckboxFallback = 'I hereby authorize {{CHECKBOX_NAME}} to contact me via email, sms and WhatsApp and I confirm that I have read and understood the <a class="fw-bold" href="{{PRIVACY_POLICY_URL}}">privacy policy</a> and agree that this consent overrides my NDNC registration. I know that registration cum processing charges are ₹1000.';
+            $enquiryCheckboxContent = \App\Models\CheckboxContent::getContent('enquiry', $enquiryCheckboxFallback);
+        @endphp
+        <label for="customControlAutosizing" style="margin-bottom: 0; font-size: 9px; user-select:none; cursor: pointer;">
+            {!! $enquiryCheckboxContent !!}
         </label>
     </div>
 

@@ -1,65 +1,117 @@
 @extends('frontend.layout')
 @section('title', "India's Best PGDM College in Delhi-NCR |")
-@section('css') 
-<link rel="stylesheet" href="{{ asset('css/blog-cards.css') }}?v={{ time() }}">
-<link rel="stylesheet" href="{{ asset('css/home-styles.css') }}?v=2">
-<link rel="stylesheet" href="{{ asset('css/home-styles2.css') }}?v=2">
-<link rel="stylesheet" href="{{ asset('css/video-player.css') }}">
-<link rel="stylesheet" href="{{ asset('css/home-responsive.css') }}?v=2">
-
-<link rel="stylesheet" href="{{ asset('css/accordion.css') }}">
-
-<style>
-
-    .choice-text{
-        font-size: 16px;
-        margin-bottom: 0;
-        margin-top: 20px;
-
-    }
-    .custom-yellow{
-        background: #ffd400 !important;
-        color: #333 !important;        
-    }
-    .custom-btn-wrapper{
-        display: flex;
-        justify-content: flex-start;
-        gap: 10px;
-    }
-    @media screen and (max-width:550px){
-
-        #fullscreenCarousel{
-            height: 23vh;
-        }
-
-        .carousel-inner{
-            height: 90%;
-        }
-
-        .carousel-inner .crausel-content{
-            top: 25%;
+@section('css')
+    <link rel="stylesheet" href="{{ asset('css/blog-cards.css') }}?v=4.1">
+    <link rel="stylesheet" href="{{ asset('css/home-styles.css') }}?v=4.1">
+    <link rel="stylesheet" href="{{ asset('css/home-styles2.css') }}?v=4.1">
+    <link rel="stylesheet" href="{{ asset('css/video-player.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/home-responsive.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('css/new-home-styles.css') }}?v=5">
+    <style>
+        .banner-img {
             width: 100%;
+            height: 75vh;
+            object-fit: cover;
+            object-position: center;
+            display: block;
         }
 
-        .carousel-inner .crausel-content i{
-            white-space: unset
+        .home-about-section {
+            display: flex;
+            align-items: flex-start;
+
+            flex-direction: row;
         }
 
-        .feature-section{
-            display: none;
+        .custom-info-card {
+            display: flex;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 220px;
+            /* SMALL CARD HEIGHT */
         }
 
-        #stats_section{
-            display: none;
+        /* IMAGE */
+        .custom-info-image {
+            width: 50%;
+            flex-shrink: 0;
         }
-    }
-</style>
 
+        .custom-info-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* CONTENT */
+        .custom-info-content {
+            width: 50%;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .custom-info-content h5 {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 10px;
+        }
+
+        .custom-info-content p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #555;
+            margin: 0;
+        }
+
+        .content-side {
+            padding-left: 40px;
+        }
+
+        /* Mobile */
+
+        @media(max-width:768px) {
+
+            .banner-img {
+                height: auto;
+                object-fit: contain;
+            }
+
+            .home-about-section {
+                flex-direction: column-reverse;
+            }
+
+            .custom-info-card {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .custom-info-image {
+                width: 100%;
+                height: 200px;
+            }
+
+            .custom-info-content {
+                width: 100%;
+            }
+
+            .content-side {
+                padding-left: 12px;
+            }
+
+        }
+    </style>
 @endsection
 
 @section('main_content')
-    <div data-elementor-type="wp-post" data-elementor-id="304" class="elementor elementor-304" style="background-color: #fff;">
-        <div id="fullscreenCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+    <div data-elementor-type="wp-post" data-elementor-id="304" class="elementor elementor-304"
+        style="background-color: #fff;">
+        {{-- <div id="fullscreenCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
 
             <!-- Slides -->
             <div class="carousel-inner">
@@ -80,6 +132,88 @@
                 </div>
 
             </div>
+        </div> --}}
+
+        <div id="fullscreenCarousel" class="carousel slide carousel-fade home-hero-carousel" data-bs-ride="carousel"
+            data-bs-interval="5000">
+
+            <!-- Slides -->
+            <div class="carousel-inner">
+                @forelse(($homeBannerSlides ?? collect()) as $index => $slide)
+                    <div class="carousel-item {{ $index === 0 ? 'active' : '' }} home-hero-slide is-{{ $slide->media_type }}"
+                        style="height: max-content; max-height:75vh;">
+                        @if ($slide->media_type === 'video')
+                            @php
+                                $videoExtension = strtolower(pathinfo($slide->media_path, PATHINFO_EXTENSION));
+                                $videoMimeType = in_array($videoExtension, ['webm', 'ogg'])
+                                    ? 'video/' . $videoExtension
+                                    : 'video/mp4';
+                            @endphp
+                            <video autoplay loop muted playsinline>
+                                <source src="{{ asset($slide->media_path) }}" type="{{ $videoMimeType }}">
+                            </video>
+                        @else
+                            {{-- <img src="{{ asset($slide->media_path) }}" alt="{{ $slide->title ?: 'Home Banner' }}"> --}}
+
+                            <div style="height: 100%; width:100%; background:red;"></div>
+                        @endif
+
+                        @if ($slide->title || $slide->subtitle || $slide->description || ($slide->button_text && $slide->button_url))
+                            <div class="crausel-content">
+                                @if ($slide->subtitle)
+                                    <span class="home-hero-subtitle">{{ $slide->subtitle }}</span>
+                                @endif
+                                @if ($slide->title)
+                                    <h2>{{ $slide->title }}</h2>
+                                @endif
+                                @if ($slide->description)
+                                    <i>{{ $slide->description }}</i>
+                                @endif
+                                @if ($slide->button_text && $slide->button_url)
+                                    <div class="mt-3">
+                                        <a href="{{ $slide->button_url }}"
+                                            class="btn btn-primary_2">{{ $slide->button_text }}</a>
+                                    </div>
+                                @endif
+                            </div>
+                        @endif
+                    </div>
+                    {{-- @empty
+                    <div class="carousel-item active home-hero-slide is-image simt-banner">
+
+                        <div class="banner-bg" style="background-image: url('{{ asset('images/simt_banner2.webp') }}');">
+                        </div>
+
+                    </div>
+                @endforelse --}}
+                @empty
+                    <div class="carousel-item active home-hero-slide is-image">
+
+                        <img src="{{ asset('images/simt_banner2.webp') }}" alt="SIMT Banner" class="banner-img"
+                            fetchpriority="high" width="100%" height="100%">
+
+                    </div>
+                @endforelse
+            </div>
+
+            @php
+                $slidesCount = ($homeBannerSlides ?? collect())->count();
+                $showControls = $slidesCount > 1 || $slidesCount == 0;
+
+            @endphp
+
+            @if ($showControls)
+                <!-- Controls -->
+                <button class="crausel-btn carousel-control-prev" type="button" data-bs-target="#fullscreenCarousel"
+                    data-bs-slide="prev" style="background: none;">
+                    <span class="carousel-control-prev-icon"
+                        style="color: #000 !important; background-color:transparent !important;"></span>
+                </button>
+                <button class="crausel-btn carousel-control-next" type="button" data-bs-target="#fullscreenCarousel"
+                    data-bs-slide="next" style="background: none;">
+                    <span class="carousel-control-next-icon" style="color: #000 !important;"></span>
+                </button>
+            @endif
         </div>
 
         @php
@@ -101,7 +235,8 @@
                         <div class="home-feature-card light">
                             <h4>Lead with Purpose</h4>
                             <p>
-                                Master the art of leadership. Our PGDM sharpens your critical thinking and professional values, giving you the poise to navigate complex business landscapes with integrity.
+                                Sharpen your critical thinking and values with our leading PGDM programme to navigate
+                                complex business landscapes with integrity.
                             </p>
                         </div>
                     </div>
@@ -111,7 +246,8 @@
                         <div class="home-feature-card">
                             <h4>Learn by Doing</h4>
                             <p>
-                                Step outside the textbook. From internships to collaborative case studies, our experiential approach ensures you gain the practical grit required for real-world corporate success.
+                                From internships to collaborative case studies, our experiential approach ensures you gain
+                                the practical grit required for real-world corporate success.
                             </p>
                         </div>
                     </div>
@@ -121,7 +257,8 @@
                         <div class="home-feature-card dark">
                             <h4 class="text-light">Innovate at Scale</h4>
                             <p>
-                                Bridge the gap between business and technology. By embedding AI and modern analytics into your learning, we prepare you to make a meaningful, tech-driven impact from day one.
+                                Integrating AI and advanced analytics into your education equips you to create a
+                                significant, technology-focused impact from the very first day of your journey.
                             </p>
                         </div>
                     </div>
@@ -129,11 +266,11 @@
                 </div>
             </div>
         </section>
-        
 
-        <section class="about-hero py-2">
+
+        <section class="about-hero">
             <div class="container">
-                <div class="row align-items-star">
+                <div class="row align-items-star home-about-section">
 
                     <!-- LEFT IMAGE -->
                     <div class="col-lg-6 mb-4 mb-lg-0">
@@ -143,11 +280,9 @@
                             <div class="img-bg-box animate fade-up"></div>
 
                             <!-- Image -->
-                            <img src="{{ asset('images/home_welcome_new.webp') }}"
-                                alt="Students welcoming"
-                                width="900"
-                                fetchpriority="high"
-                                loading="eager"
+                            <img src="{{ asset('images/simt_about-home.webp') }}"
+                                srcset=" {{ asset('images/simt_about-home.webp') }} 600w, {{ asset('images/simt_about-home.webp') }} 1200w"
+                                alt="Students welcoming" width="1200" height="675" fetchpriority="high" loading="eager"
                                 class="img-fluid rounded shadow main-img">
                         </div>
                     </div>
@@ -159,19 +294,21 @@
 
                         <h5 class="fw-bold mb-2 animate fade-up">About Us</h5>
 
-                        <h2 class="fw-bold mb-3 animate fade-up">
+                        <h2 class="fw-bold mb-3">
                             Shaping Future Business Leaders with Industry-Driven PGDM Education
                         </h2>
 
-                        <p class="text-muted animate fade-up" style="line-height:1.6">
-                            {{ env('COLLEGE_NAME') }} (SHRI KRISHNA EDUCATIONAL SOCIETY) connects academic theory with corporate
+                        <p class="text-muted animate" style="line-height:1.6">
+                            {{ env('COLLEGE_NAME') }} (SHRI KRISHNA EDUCATIONAL SOCIETY) connects academic theory with
+                            corporate
                             practice. The industry-relevant PGDM programme combines hands-on experience, use of
                             technology and analytics to develop leaders who embody both ethics and innovation.
 
                             <br><br>
 
                             Through in-depth case analysis and direct engagement with industry professionals,
-                            {{ env('COLLEGE_NAME') }} (SHRI KRISHNA EDUCATIONAL SOCIETY) prepares students to become strategic thinkers.
+                            {{ env('COLLEGE_NAME') }} (SHRI KRISHNA EDUCATIONAL SOCIETY) prepares students to become
+                            strategic thinkers.
                             By joining a dynamic group of students where creativity and innovation are the norm,
                             you will be equipped to confidently lead the future of international business.
                         </p>
@@ -179,9 +316,10 @@
 
                         <!-- Buttons -->
                         <div class="custom-btn-wrapper">
-                            <a class="elementor-button elementor-button-link elementor-size-sm mb-2 custom-yellow" href="{{ route('apply_now') }}">
+                            <a class="elementor-button elementor-button-link elementor-size-sm mb-2 custom-yellow"
+                                href="{{ route('apply_now') }}">
                                 <span class="elementor-button-content-wrapper">
-                                    <span class="elementor-button-text fw-bold">Admissions Open</span>
+                                    <span class="elementor-button-text fw-bold text-black">Admissions Open</span>
                                 </span>
                             </a>
 
@@ -233,8 +371,7 @@
         </section>
 
         <div class="elementor-element elementor-element-6aec9e8 e-flex e-con-boxed e-con e-parent e-lazyloaded"
-            style="background-image: url('images/library_new.webp');"
-            data-id="6aec9e8" data-element_type="container"
+            style="background-image: url('images/simt_elon-home.webp');" data-id="6aec9e8" data-element_type="container"
             data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
             <div class="e-con-inner">
                 <div class="elementor-element elementor-element-2003ee3 e-flex e-con-boxed e-con e-child"
@@ -266,19 +403,21 @@
 
             <!-- Programme Focus -->
 
-            <div class="row pgdm-section align-items-center">
+            <div class="row pgdm-section align-items-start">
 
                 <!-- Left Image -->
-                <div class="col-lg-6 image-side"
-                    style="background-image: url('images/smart_girl_new.webp')"
-                ></div>
-                <div class="col-lg-1"></div>
+                <div class="col-lg-6 image-side">
+                    <img src="{{ asset('images/simt_pgdm_home2.webp') }}" alt="SIMT PGDM" width="1000" height="700"
+                        loading="eager" fetchpriority="high">
+                </div>
+                {{-- <div class="col-lg-1"></div> --}}
 
                 <!-- Right Content -->
-                <div class="col-lg-5 content-side mb-3">
+                <div class="col-lg-6 content-side mb-3">
 
                     <p class="text-muted">
-                        The two-year full-time PGDM programme at {{ env('COLLEGE_NAME') }} is designed to develop managerial
+                        The two-year full-time PGDM programme at {{ env('COLLEGE_NAME') }} is designed to develop
+                        managerial
                         competence across multiple functional domains while providing flexibility for
                         specialisation based on career goals.
                     </p>
@@ -304,7 +443,7 @@
 
 
 
-            <section class="eligibility-section py-5">
+            <section class="eligibility-section py-4">
                 <div class="container">
 
                     <!-- Heading -->
@@ -320,11 +459,11 @@
                         <!-- Eligibility -->
                         <div class="col-lg-6">
                             <div class="info-box d-flex animate fade-up">
-                                <div class="icon-circle me-4">
+                                <div class="icon-circle">
                                     <i class="bi bi-mortarboard-fill"></i>
                                 </div>
                                 <div>
-                                    <ul style="text-align: left">
+                                    <ul style="text-align: left;">
                                         <li>Industry-relevant curriculum with modern business tools</li>
                                         <li>Specialisations aligned with emerging career opportunities</li>
                                         <li>Case studies, simulations, and experiential learning</li>
@@ -337,11 +476,11 @@
                         <!-- Duration -->
                         <div class="col-lg-6">
                             <div class="info-box d-flex animate fade-up">
-                                <div class="icon-circle me-4">
+                                <div class="icon-circle">
                                     <i class="bi bi-mortarboard-fill"></i>
                                 </div>
                                 <div>
-                                    <ul style="text-align: left">
+                                    <ul style="text-align: left;">
                                         <li>Multidisciplinary Action Project (MAP)</li>
                                         <li>Focus on analytics, AI, and the digital business environment</li>
                                         <li>Leadership and personality development training</li>
@@ -354,17 +493,17 @@
                     </div>
                 </div>
             </section>
-
         </section>
 
         <section class="learning-section">
-            <div class="container-fluid p-0">
+            <div class="container-fluid p-0 py-3">
                 <div class="row g-0 align-items-center">
 
                     <!-- Left Image -->
                     <div class="col-lg-6">
                         <div class="learning-image">
-                            <img src="{{ asset('images/learning_approach.webp') }}" alt="student" class="img-fluid w-100">
+                            <img src="{{ asset('images/simt_learning-home.webp') }}" alt="SIMt Learning Approach"
+                                class="img-fluid w-100">
                         </div>
                     </div>
 
@@ -389,11 +528,13 @@
                             </ul>
 
                             <p class="desc">
-                                This approach helps students develop problem-solving skills, decision-making abilities, and leadership qualities.
+                                This approach helps students develop problem-solving skills, decision-making abilities, and
+                                leadership qualities.
                             </p>
 
                             <div class="btn-group-custom">
-                                <a class="elementor-button elementor-button-link elementor-size-sm mb-2" href="javascript:void(0)">
+                                <a class="elementor-button elementor-button-link elementor-size-sm mb-2"
+                                    href="javascript:void(0)">
                                     <span class="elementor-button-content-wrapper">
                                         <span class="elementor-button-text">Know More</span>
                                     </span>
@@ -477,8 +618,8 @@
 
 
                         <div style="position:relative; background:#000; border-radius:0 0 12px 12px; overflow:hidden;">
-                            <video id="zoomVideo" playsinline style="width:100%; display:block; max-height:90vh;">                              
-                                <source id="zoomSource" src="" type="video/mp4">                              
+                            <video id="zoomVideo" playsinline style="width:100%; display:block; max-height:90vh;">
+                                <source id="zoomSource" src="" type="video/mp4">
                             </video>
 
                             <!-- Zoom Modal Controls -->
@@ -696,7 +837,21 @@
 
                 <!-- RIGHT IMAGE -->
                 <div class="mv-right">
-                    <img src="{{ asset('images/student_group.webp') }}" alt="Students">
+                    <picture>
+
+                        <!-- MOBILE -->
+                        <source media="(max-width: 768px)"
+                            srcset="{{ asset('images/simt_designing-home_resized.webp') }}">
+
+                        <!-- TABLET -->
+                        <source media="(max-width: 1200px)"
+                            srcset="{{ asset('images/simt_designing-home_resized.webp') }}">
+
+                        <!-- DESKTOP -->
+                        <img src="{{ asset('images/simt_designing-home.webp') }}" alt="Students" width="560"
+                            height="560" class="img-fluid">
+
+                    </picture>
 
                     <div class="mv-quote animate fade-up">
                         “College is the meeting point where the river of your dreams meets the river of your realities.”
@@ -707,7 +862,7 @@
         </section>
 
 
-        <section class="campus-section">
+        {{-- <section class="campus-section">
             <div class="container px-3">
                 <div class="row align-items-center">
 
@@ -736,160 +891,301 @@
 
                 </div>
             </div>
-        </section>
-        <div class="elementor-element elementor-element-a81fe31 e-flex e-con-boxed e-con e-parent" data-id="a81fe31"
-            data-element_type="container">
-            {{-- <div class="elementor-element elementor-element-2772079 elementor-widget elementor-widget-heading animated fadeInUp"
-                style="padding-top: 30px;">
-                <div class="elementor-widget-container">
-                    <h3 class="elementor-heading-title elementor-size-default">Why {{ env('COLLEGE_NAME') }}<br> is the
-                        Best Choice?</h3>
-                </div>
-            </div> --}}
+        </section> --}}
 
-            <h3 class="choice-text text-center"  >Why SITASRM Institute of Management And Technology is the Best Choice?</h3>
+
+        <section class="campus-life-section">
+
+            <!-- OVERLAY -->
+            <div class="campus-overlay"></div>
+
+            <div class="container position-relative">
+
+                <div class="row align-items-center">
+
+                    <!-- LEFT SIDE -->
+                    <div class="col-lg-3">
+
+                        <div class="campus-side-heading">
+
+                            <span class="mini-title">
+                                Life Beyond Classrooms
+                            </span>
+
+                            <h2 classs="text-white">
+                                <span class="text-white fw-bold">Campus</span> <br>
+                                <strong>Life</strong>
+                            </h2>
+
+                            <div class="heading-line"></div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT CONTENT -->
+                    <div class="col-lg-9">
+
+                        <div class="campus-content">
+
+                            <p class="campus-text">
+                                The campus life at SITASRM Institute of Management And Technology is vibrant and useful in
+                                molding the day-to-day experience of students. Some of these are:
+                            </p>
+
+                            <ul class="campus-list">
+                                <li class="animate fade-up">Tech-powered campus with smart labs.</li>
+                                <li class="animate fade-up">Vibrant community with clubs and events.</li>
+                                <li class="animate fade-up">Comfortable living: safe accommodation, premium dining.</li>
+                                <li class="animate fade-up">Wi-Fi across the 6.81-acre campus.</li>
+                                <li class="animate fade-up">Counseling and health services for your well-being.</li>
+                                <li class="animate fade-up">Build connections in a thriving student community.</li>
+                                <li class="animate fade-up">Convenient transport facilities.</li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        {{-- <div class="container py-4 mt-4">
+            <h3 class="choice-text text-center">Why SITASRM Institute of Management And Technology is the Best Choice?</h3>
 
             <div class="container my-1 mb-5">
                 <div class="row g-4 p-2 align-items-center">
-                    <div class="col-md-6" data-aos="fade-right">                      
-                        <div class="card flex-md-row mb-4 shadow-sm h-md-250">
-                            <img src="{{ asset('images/courses_by_industries.webp') }}" alt="Student Writing" style="width:300px; height:230px;"
-                                width="300" height="400" alt="Industry-Integrated Learning">
-                            <div class="card-body d-flex flex-column align-items-start">                                
-                                <strong class="mb-0">
-                                    Industry-Integrated Learning
-                                </strong>                                
-                                <p class="card-text mb-auto">Master the modern market with analytics, AI tools, and real-world
-                                    projects for immediate global impact.</p>                                
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-md-6" data-aos="fade-left">                     
-                        <div class="card flex-md-row mb-4 shadow-sm h-md-250">
-                            <img src="{{ asset('images/expert_faculty2.webp') }}" alt="Student Writing" style="width:300px; height:230px;"
-                                width="300"  height="400" alt="Expert Faculty">
-                            <div class="card-body d-flex flex-column align-items-start">                                
-                                <strong class="mb-0">
-                                    Expert Faculty
-                                </strong>                                
-                                <p class="card-text mb-auto">Benefit from the Industry Professionals and best educators around a
-                                    country away.</p>                                
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row g-4 p-2 align-items-center">
                     <div class="col-md-6" data-aos="fade-right">
-                        {{-- <div class="d-flex custom-card">
-                            <img src="{{ asset('images/map.webp') }}" alt="Student Writing" class="img-fluid"
-                                alt="Multidisciplinary Action Projects">
-                            <div class="card-body">
-                                <h5 class="card-title">Multidisciplinary Action Projects (MAP)</h5>
-                                <p class="card-text">Engage in high-impact projects designed to integrate knowledge across
-                                    diverse domains to solve real-world business challenges.</p>
-                            </div>
-                        </div> --}}
-                        <div class="card flex-md-row mb-4 shadow-sm h-md-250">
-                            <img src="{{ asset('images/map.webp') }}" alt="Student Writing" style="width:300px; height:230px;"
-                                width="300"  height="400" alt="Multidisciplinary Action Projects (MAP)">
-                            <div class="card-body d-flex flex-column align-items-start">                                
-                                <strong class="mb-0">
-                                    Multidisciplinary Action Projects (MAP)
-                                </strong>                                
-                                <p class="card-text mb-auto">Engage in high-impact projects designed to integrate knowledge across
-                                    diverse domains to solve real-world business challenges.</p>                                
+                        <div class="card flex-md-row mb-4 shadow-sm h-md-250" style="overflow: hidden;">
+                            <img src="{{ asset('images/img_1.webp') }}" alt="Student Writing"
+                                style="width:100%; min-width:320px; max-width:320px; height:250px;" width="300" height="400"
+                                alt="Industry-Integrated Learning">
+                            <div class="card-body d-flex flex-column align-items-start">
+                                <strong class="mb-0 fw-bold">
+                                    Industry-Integrated Learning
+                                </strong>
+                                <p class="card-text mb-auto">Master the modern market with analytics, AI tools, and
+                                    real-world
+                                    projects for immediate global impact.</p>
                             </div>
                         </div>
                     </div>
 
                     <div class="col-md-6" data-aos="fade-left">
-                        {{-- <div class="d-flex custom-card">
-                            <img src="{{ asset('images/global_perspective.webp') }}" alt="Expert Faculty"
-                                class="img-fluid" alt="Global Perspective">
-                            <div class="card-body">
-                                <h5 class="card-title">Global Perspective </h5>
-                                <p class="card-text">Participate in collaborative international activities to develop the
-                                    cross-cultural sensitivity required for a globalised economy.</p>
+                        <div class="card flex-md-row mb-4 shadow-sm h-md-250" style="overflow: hidden;">
+                            <img src="{{ asset('images/img_2.webp') }}" alt="Student Writing"
+                                style="width:100%; min-width:320px; max-width:320px; height:250px;" width="300" height="400" alt="Expert Faculty">
+                            <div class="card-body d-flex flex-column align-items-start">
+                                <strong class="mb-0 fw-bold">
+                                    Expert Faculty
+                                </strong>
+                                <p class="card-text mb-auto">Benefit from the Industry Professionals and best educators
+                                    around a
+                                    country away.</p>
                             </div>
-                        </div> --}}
-                        <div class="card flex-md-row mb-4 shadow-sm h-md-250">
-                            <img src="{{ asset('images/global_perspective.webp') }}" alt="Student Writing" style="width:300px; height:230px;"
-                                width="300"  height="400" alt="Global Perspective">
-                            <div class="card-body d-flex flex-column align-items-start">                                
-                                <strong class="mb-0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 p-2 align-items-center">
+                    <div class="col-md-6" data-aos="fade-right">                       
+                        <div class="card flex-md-row mb-4 shadow-sm h-md-250" style="overflow: hidden;">
+                            <img src="{{ asset('images/img_3.webp') }}" alt="Student Writing"
+                                style="width:100%; min-width:320px; max-width:320px; height:250px;" width="300" height="400"
+                                alt="Multidisciplinary Action Projects (MAP)">
+                            <div class="card-body d-flex flex-column align-items-start">
+                                <strong class="mb-0 fw-bold">
+                                    Multidisciplinary Action Projects (MAP)
+                                </strong>
+                                <p class="card-text mb-auto">Engage in high-impact projects designed to integrate knowledge
+                                    across
+                                    diverse domains to solve real-world business challenges.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6" data-aos="fade-left">                        
+                        <div class="card flex-md-row mb-4 shadow-sm h-md-250" style="overflow: hidden;">
+                            <img src="{{ asset('images/global_perspective.webp') }}" alt="Student Writing"
+                                style="width:100%; min-width:320px; max-width:320px; height:250px;" width="300" height="400"
+                                alt="Global Perspective">
+                            <div class="card-body d-flex flex-column align-items-start">
+                                <strong class="mb-0 fw-bold">
                                     Global Perspective
-                                </strong>                                
-                                <p class="card-text mb-auto">Participate in collaborative international activities to develop the
-                                    cross-cultural sensitivity required for a globalised economy.</p>                                
+                                </strong>
+                                <p class="card-text mb-auto">Participate in collaborative international activities to
+                                    develop the
+                                    cross-cultural sensitivity required for a globalised economy.</p>
                             </div>
                         </div>
                     </div>
 
                 </div>
             </div>
+        </div> --}}
+
+        <div class="container my-4 mb-5">
+
+            <div class="row g-4">
+
+                <!-- CARD -->
+                <div class="col-lg-6">
+                    <div class="custom-info-card">
+
+                        <div class="custom-info-image">
+                            <img src="{{ asset('images/img_1.webp') }}" alt="Industry-Integrated Learning">
+                        </div>
+
+                        <div class="custom-info-content">
+                            <h5>Industry-Integrated Learning</h5>
+
+                            <p>
+                                Master the modern market with analytics,
+                                AI tools, and real-world projects for
+                                immediate global impact.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CARD -->
+                <div class="col-lg-6">
+                    <div class="custom-info-card">
+
+                        <div class="custom-info-image">
+                            <img src="{{ asset('images/img_2.webp') }}" alt="Expert Faculty">
+                        </div>
+
+                        <div class="custom-info-content">
+                            <h5>Expert Faculty</h5>
+
+                            <p>
+                                Benefit from the Industry Professionals
+                                and best educators around a country away.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CARD -->
+                <div class="col-lg-6">
+                    <div class="custom-info-card">
+
+                        <div class="custom-info-image">
+                            <img src="{{ asset('images/img_3.webp') }}" alt="MAP">
+                        </div>
+
+                        <div class="custom-info-content">
+                            <h5>
+                                Multidisciplinary Action Projects (MAP)
+                            </h5>
+
+                            <p>
+                                Engage in high-impact projects designed
+                                to integrate knowledge across diverse
+                                domains to solve real-world business
+                                challenges.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CARD -->
+                <div class="col-lg-6">
+                    <div class="custom-info-card">
+
+                        <div class="custom-info-image">
+                            <img src="{{ asset('images/global_perspective.webp') }}" alt="Global Perspective">
+                        </div>
+
+                        <div class="custom-info-content">
+                            <h5>Global Perspective</h5>
+
+                            <p>
+                                Participate in collaborative international
+                                activities to develop the cross-cultural
+                                sensitivity required for a globalised economy.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
         </div>
         <!--Blogs-->
 
-        @if (isset($latest_blogs) && count($latest_blogs) > 0)                  
-        <section class="container mb-2">
-            <div>
-                <h2>Latest Articles</h2>
-            </div>
+        @if (isset($latest_blogs) && count($latest_blogs) > 0)
+            <section class="container mb-2">
+                <div>
+                    <h2>Latest Articles</h2>
+                </div>
 
-            <div class="row">                
-                @foreach ($latest_blogs as $blog)
-                    <div class="col-lg-4 p-2">
-                        <a href="{{ route('blogs.details', $blog->seo_url) }}" class="text-decoration-none">
+                <div class="row">
+                    @foreach ($latest_blogs as $blog)
+                        <div class="col-lg-4 p-2">
+                            <a href="{{ route('blogs.details', $blog->seo_url) }}" class="text-decoration-none">
 
-                            <div class="card blog-card border-0" style="border-radius: 0; box-shadow:.1rem .1rem 8px rgba(0, 0, 0, 0.5)">
+                                <div class="card blog-card border-0"
+                                    style="border-radius: 0; box-shadow:.1rem .1rem 8px rgba(0, 0, 0, 0.5)">
 
-                                <div class="card-body">
+                                    <div class="card-body">
 
-                                    <!-- Date Badge (Optional - Top Right) -->
-                                    <div class="blog-date-badge">
-                                        {{ $blog->created_at->format('d') }}
-                                        <span>{{ $blog->created_at->format('M Y') }}</span>
+                                        <!-- Date Badge (Optional - Top Right) -->
+                                        <div class="blog-date-badge">
+                                            {{ $blog->created_at->format('d') }}
+                                            <span>{{ $blog->created_at->format('M Y') }}</span>
+                                        </div>
+
+                                        <div style="padding-right: 100px">
+                                            <h4 class="blog-title">
+                                                {{ $blog->blog_title }}
+                                            </h4>
+                                        </div>
+
+                                        <a href="{{ route('blogs.details', $blog->seo_url) }}" class="color-primary">Read
+                                            More <i class="bi bi-arrow-right"></i></a href="">
+
                                     </div>
 
-                                    <div style="padding-right: 100px">
-                                        <h4 class="blog-title">
-                                            {{ $blog->blog_title }}
-                                        </h4>
+                                    <!-- Image Section -->
+                                    <div class="blog-image-wrapper">
+                                        <img src="{{ $blog->image }}" alt="blog image" width="600px" height="338px">
                                     </div>
-
-                                    <a href="{{ route('blogs.details', $blog->seo_url) }}" class="color-primary">Read More <i class="bi bi-arrow-right"></i></a href="">
 
                                 </div>
 
-                                <!-- Image Section -->
-                                <div class="blog-image-wrapper">
-                                    <img src="{{ $blog->image }}" alt="blog image" width="600px" height="338px">
-                                </div>
-
-                            </div>
-
-                        </a>
-                    </div>
-                @endforeach
-            </div>
-        </section>
+                            </a>
+                        </div>
+                    @endforeach
+                </div>
+            </section>
         @endif
         <section class="hero-section d-flex align-items-center">
-    
+
             <div class="parallax-bg"></div>
 
             <div class="container">
                 <div class="row justify-content-end">
                     <div class="col-lg-8 col-md-9">
-                        
+
                         <h2 class="hero-title text-light animate fade-up">
                             Cultivate Creativity Via Academic Flexibility
                         </h2>
 
                         <p class="hero-subtitle animate fade-up">
-                            Innovation requires the freedom to explore diverse domains. Our structure allows you to tailor your expertise to your unique career goals:
+                            Innovation requires the freedom to explore diverse domains. Our structure allows you to tailor
+                            your expertise to your unique career goals:
                         </p>
 
                         <ul class="hero-list animate fade-up">
@@ -902,7 +1198,8 @@
                             DON’T MISS OUT – CONNECT WITH US TODAY →
                         </a> --}}
 
-                        <a class="elementor-button elementor-button-link elementor-size-sm mb-2 animate fade-up" href="{{ route('contact') }}">
+                        <a class="elementor-button elementor-button-link elementor-size-sm mb-2 animate fade-up"
+                            href="{{ route('contact') }}">
                             <span class="elementor-button-content-wrapper">
                                 <span class="elementor-button-text">DON’T MISS OUT – CONNECT WITH US TODAY →</span>
                             </span>
@@ -912,20 +1209,16 @@
                 </div>
             </div>
         </section>
-       
-        
-    @if (!session('applicant_logged_in'))
-    @include('frontend.custom-admission-modal')
-    @endif
-        
+
+
     </div>
-    
 
-@section('target-x')
-    {{-- <script id="targetx-enquiry-script" data-context="SIMT" data-heading="Admissions Open 2025" data-bgcolor="black" src="https://enquirywidget.targetx.in/assets/7/targetx_widget.js" defer></script> --}}
-@endsection
 
-{{-- <script>
+    @section('target-x')
+        {{-- <script id="targetx-enquiry-script" data-context="SIMT" data-heading="Admissions Open 2025" data-bgcolor="black" src="https://enquirywidget.targetx.in/assets/7/targetx_widget.js" defer></script> --}}
+    @endsection
+
+    {{-- <script>
     window.addEventListener("scroll", function () {
         const bg = document.querySelector(".parallax-bg");
 
@@ -939,7 +1232,7 @@
 </script> --}}
 
 
-<script src="{{ asset('js/homs-js.js') }}"></script>
-<script src="{{ asset('js/video-popup.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/homs-js.js') }}?v=4.1"></script>
+    <script src="{{ asset('js/video-popup.js') }}?v=4.1"></script>
 
 @endsection

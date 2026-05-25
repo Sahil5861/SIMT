@@ -26,7 +26,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 
-
 Route::get('/payment-success', [HomeController::class, 'pdfView']);
 Route::post('/send-sms', [HomeController::class, 'sendSMS']);
 
@@ -84,9 +83,9 @@ Route::get('/admin/logout', [AuthController::class, 'logout'])->name('admin.logo
 
 
 Route::get('allblogs', function (){
-    return redirect('/blog');
+    return redirect('/all-blogs');
 });
-Route::get('/blog', [HomeController::class, 'blogs'])->name('simt_blogs');
+Route::get('/all-blogs', [HomeController::class, 'blogs'])->name('simt_blogs');
 Route::get('blog/{url}', [HomeController::class, 'blogsdetails'])->name('blogs.details');
 
 Route::get('admission', [HomeController::class, 'showAdmissinPage'])->name('admissions');
@@ -113,10 +112,16 @@ Route::get('rd_cell', function (){
 });
 Route::get('rd-cell', [HomeController::class, 'view_r_d'])->name('view-rd');
 
-Route::get('rules-regulations', [HomeController::class, 'viewRules'])->name('view-rules');
+Route::get('rules-regulations', function (){
+    return redirect('/rules-and-regulations');
+});
+Route::get('rules-and-regulations', [HomeController::class, 'viewRules'])->name('view-rules');
 Route::get('eligibility', [HomeController::class, 'showEligibility'])->name('eligibility');
 Route::get('doc-checklist', [HomeController::class, 'viewchecklist'])->name('doc-checklist');
-Route::get('anti-ragging', [HomeController::class, 'antiRagging'])->name('anti-ragging');
+Route::get('anti-ragging', function (){
+    return redirect('/anti-ragging-policy');
+});
+Route::get('anti-ragging-policy', [HomeController::class, 'antiRagging'])->name('anti-ragging');
 
 Route::post('send-apply-otp', [HomeController::class, 'sendApplyOTP'])->name('send-apply-otp');
 Route::post('send-apply-otp-new', [HomeController::class, 'sendApplyOTPNew'])->name('send-apply-otp-new');
@@ -125,6 +130,8 @@ Route::post('/submit-admission', [HomeController::class,'submitAdmission'])->nam
 
 
 Route::post('admission-apply', [HomeController::class, 'AdmissoinApply'])->name('admission-apply');
+Route::post('admission-cancel', [HomeController::class, 'AdmissoinCancel'])->name('application-cancel');
+
 Route::post('submit-contact', [HomeController::class, 'submitContact'])->name('submit-contact');
 
 Route::post('/auto-login-applicant', [HomeController::class, 'autoLoginApplicant'])->name('auto-login-applicant');
@@ -295,6 +302,10 @@ Route::middleware('auth')->group(function () {
 
 
         Route::prefix('pages')->name('pages.')->group(function () {
+            Route::get('/home', [PagesController::class, 'index_home'])->name('home');                        
+            Route::post('/home-save', [PagesController::class, 'homesave'])->name('home-save'); 
+
+
             Route::get('/fee-structure', [PagesController::class, 'index_fee'])->name('feestructure');                        
             Route::post('/fee-save', [PagesController::class, 'feesave'])->name('fee-save');    
             
@@ -303,6 +314,18 @@ Route::middleware('auth')->group(function () {
             
             Route::get('/apply-now', [PagesController::class, 'index_apply'])->name('applynow');                        
             Route::post('/apply-now-save', [PagesController::class, 'applynowsave'])->name('applynow-save');  
+
+            Route::get('/terms-and-conditions', [PagesController::class, 'index_terms'])->name('terms');                        
+            Route::post('/terms-and-conditions-save', [PagesController::class, 'termssave'])->name('terms-save'); 
+
+            Route::get('/privacy-policy', [PagesController::class, 'index_privacy'])->name('privacy');                        
+            Route::post('/privacy-policy-save', [PagesController::class, 'privacysave'])->name('privacy-save'); 
+
+            Route::get('/checkboxes', [PagesController::class, 'index_checkbox'])->name('checkboxes');                        
+            Route::post('/checkboxes-save', [PagesController::class, 'checkboxsave'])->name('checkboxes-save'); 
+
+            Route::get('/refund-policy', [PagesController::class, 'index_refund'])->name('refund');                        
+            Route::post('/refund-policy-save', [PagesController::class, 'refundsave'])->name('refund-save'); 
         });
 
         Route::prefix('apply-brochures')->name('apply-brochures.')->group(function () {

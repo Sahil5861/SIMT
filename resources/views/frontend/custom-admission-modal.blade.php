@@ -1,414 +1,3 @@
-<!-- =========================
-ADMISSION POPUP MODAL
-========================= -->
-<style>
-    /* =========================
-       MODAL
-    ========================= */
-
-    .custom-admission-modal {
-
-        position: fixed;
-
-        inset: 0;
-
-        z-index: 99999;
-
-        display: flex;
-
-        align-items: center;
-
-        justify-content: center;
-
-        padding: 20px;
-
-    }
-
-    .custom-admission-overlay {
-
-        position: absolute;
-
-        inset: 0;
-
-        background: rgba(0, 0, 0, 0.65);
-
-        backdrop-filter: blur(3px);
-
-    }
-
-    /* =========================
-       BOX
-    ========================= */
-
-    .custom-admission-box {
-
-        position: relative;
-
-        max-height: 100vh;
-        overflow: auto;
-
-        width: 100%;
-
-        max-width: 700px;
-
-        background: #ffffff;
-
-        border-radius: 10px;
-
-        padding: 16px 40px;
-
-        z-index: 2;
-
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
-
-        animation: popupFade .4s ease;
-
-    }
-
-    @keyframes popupFade {
-
-        from {
-            opacity: 0;
-            transform: translateY(20px) scale(.96);
-        }
-
-        to {
-            opacity: 1;
-            transform: none;
-        }
-
-    }
-
-    /* =========================
-       CLOSE
-    ========================= */
-
-    .popup-close-btn {
-        position: absolute;
-        top: 8px;
-        right: 8px;
-        width: 24px;
-        height: 24;
-        border: none;
-        border-radius: 50%;
-        /* background: #f5f5f5; */
-        font-size: 20px;
-        color: #555;
-        cursor: pointer;
-        transition: .3s;
-        background: transparent;
-        font-size: 16px !important;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .popup-close-btn:hover {
-
-        background: #e9e9e9;
-
-    }
-
-    /* =========================
-       HEADER
-    ========================= */
-
-    .popup-header {
-
-        text-align: center;
-
-        margin-bottom: 30px;
-
-    }
-
-    .popup-header h2 {
-
-        font-size: 42px;
-
-        font-weight: 800;
-
-        color: #102c67;
-
-        margin-bottom: 8px;
-
-    }
-
-    .popup-header p {
-
-        font-size: 22px;
-
-        color: #777;
-
-        margin: 0;
-
-    }
-
-    /* =========================
-       INPUT GROUP
-    ========================= */
-
-    .popup-input-group {
-
-        display: flex;
-
-        align-items: center;
-
-        border: 1px solid #e2e2e2;
-
-        border-radius: 14px;
-
-        overflow: hidden;
-
-        margin-bottom: 8px;
-
-        background: #fff;
-
-    }
-
-    .popup-icon {
-
-        width: 70px;
-
-        min-width: 70px;
-
-        display: flex;
-
-        align-items: center;
-
-        justify-content: center;
-
-        color: #d90429;
-
-        font-size: 20px;
-
-        border-right: 1px solid #ececec;
-
-    }
-
-    .popup-input-group input,
-    .popup-input-group select {
-
-        width: 100%;
-
-        border: none;
-
-        outline: none;
-
-        height: 50px;
-
-        padding: 0 18px;
-
-        font-size: 18px;
-
-        background: transparent;
-
-        color: #333;
-
-    }
-
-    /* =========================
-       OTP BTN
-    ========================= */
-
-    .popup-otp-btn {
-
-        width: 100%;
-
-        height: 50px;
-
-        border: none;
-
-        border-radius: 14px;
-
-        background: var(--e-global-color-accent);
-
-        color: #fff;
-
-        font-size: 17px;
-
-        font-weight: 700;
-
-        cursor: pointer;
-
-        transition: .3s;
-
-    }
-
-    .popup-otp-btn:hover {
-
-        transform: translateY(-2px);
-
-    }
-
-    /* =========================
-       CHECKBOX
-    ========================= */
-
-    .popup-checkbox-wrap {
-
-        display: flex;
-
-        align-items: flex-start;
-
-        gap: 12px;
-
-        margin-top: 10px;
-
-        margin-bottom: 24px;
-
-    }
-
-    .popup-checkbox-wrap input {
-
-        margin-top: 4px;
-
-    }
-
-    .popup-checkbox-wrap label {
-
-        font-size: 14px;
-
-        line-height: 1.2;
-
-        color: #444;
-
-    }
-
-    .popup-checkbox-wrap a {
-
-        color: #d90429;
-
-        font-weight: 700;
-
-        text-decoration: none;
-
-    }
-
-    /* =========================
-       SUBMIT BTN
-    ========================= */
-
-    .popup-submit-btn {
-
-        width: 100%;
-
-        border: none;
-
-        height: 50px;
-
-        border-radius: 14px;
-
-        background: var(--e-global-color-accent);
-
-        color: #fff;
-
-        font-size: 22px;
-
-        font-weight: 700;
-
-        letter-spacing: .5px;
-
-        cursor: pointer;
-
-        transition: .3s;
-
-    }
-
-    .popup-submit-btn.disabled {
-        cursor: not-allowed;
-        outline: 1px solid var(--e-global-color-accent);
-        background: #fff;
-        color: #d90429;
-    }
-
-    .popup-submit-btn.disabled:hover {
-        background: #fff !important;
-        color: var(--e-global-color-accent) !important;
-    }
-
-
-
-    .popup-submit-btn:hover {
-
-        transform: translateY(-2px);
-
-    }
-
-    /* =========================
-       MOBILE
-    ========================= */
-
-    @media(max-width:768px) {
-
-        .custom-admission-box {
-
-            padding: 6px;
-
-            border-radius: 8px;
-
-        }
-
-        .popup-header {
-            margin-bottom: 0;
-        }
-
-        .popup-header h2 {
-
-            font-size: 20px;
-
-        }
-
-        .popup-header p {
-
-            font-size: 17px;
-
-        }
-
-        .popup-input-group input,
-        .popup-input-group select {
-
-            height: 54px;
-
-            font-size: 15px;
-
-        }
-
-        .popup-icon {
-
-            width: 54px;
-            min-width: 54px;
-
-            font-size: 17px;
-
-        }
-
-        .popup-otp-btn {
-
-            height: 54px;
-
-            font-size: 9px !important;
-
-        }
-
-        .popup-submit-btn {
-
-            height: 58px;
-
-            font-size: 16px;
-
-        }
-
-        .popup-checkbox-wrap label {
-
-            font-size: 11px;
-
-            line-height: 1.6;
-
-        }
-
-    }
-</style>
-
 <div class="custom-admission-modal" id="admissionPopup">
 
     <div class="custom-admission-overlay"></div>
@@ -423,7 +12,7 @@ ADMISSION POPUP MODAL
         <!-- HEADER -->
         <div class="popup-header">
 
-            <h2>ADMISSIONS 2026–27</h2>
+            <h2>ADMISSIONS OPEN 2026-27</h2>
 
             <p class="popup-sub-text">Please register yourself</p>
             <small class="text-danger popup-otp-error text-center"></small>
@@ -440,7 +29,21 @@ ADMISSION POPUP MODAL
                     <i class="bi bi-person-fill"></i>
                 </div>
 
-                <input type="text" placeholder="Name*" required id="popupName" autocomplete="new-password">
+                <input type="text" placeholder="Name*" required id="popupName" autocomplete="new-password"
+                    oninput="
+                        let value = $(this).val();
+
+                        // Remove everything except alphabets and spaces
+                        value = value.replace(/[^a-zA-Z\s]/g, '');
+
+                        // Prevent multiple spaces
+                        value = value.replace(/\s+/g, ' ');
+
+                        // Prevent starting space
+                        value = value.replace(/^\s/, '');
+
+                        $(this).val(value);
+                    ">
 
             </div>
 
@@ -462,7 +65,7 @@ ADMISSION POPUP MODAL
             <small class="text-danger popup-phone-error"></small>
             <div class="row g-2 mb-3">
 
-                <div class="col-8">
+                <div class="col-12">
 
                     <div class="popup-input-group mb-0">
 
@@ -471,25 +74,233 @@ ADMISSION POPUP MODAL
                         </div>
 
                         <input type="tel" placeholder="Mobile Number*" required id="popupPhone"
-                            autocomplete="new-password"
-                            oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);">
-
+                            autocomplete="new-password" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10">
                     </div>
 
                 </div>
 
+                <script>
+                    function isPopupNameValid(name) {
+                        const value = name ?? (document.getElementById('popupName')?.value || '');
 
-                <div class="col-4">
+                        return String(value).trim().length > 0;
+                    }
 
-                    <button type="button" id="popupSendOtpBtn" class="popup-otp-btn" onclick="sendPopupOtp()">
+                    function isPopupEmailValid(email) {
+                        const value = email ?? (document.getElementById('popupEmail')?.value || '');
+
+                        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value).trim());
+                    }
+
+                    function isPopupPhoneValid(phone) {
+                        const value = phone ?? (document.getElementById('popupPhone')?.value || '');
+
+                        return /^[6-9][0-9]{9}$/.test(String(value).trim());
+                    }
+
+                    function setPopupFieldError(fieldId, message = '') {
+                        const field = document.getElementById(fieldId);
+                        const errorClass = {
+                            popupName: 'popup-name-error',
+                            popupEmail: 'popup-email-error',
+                            popupPhone: 'popup-phone-error'
+                        } [fieldId];
+
+                        if (!field || !errorClass) {
+                            return;
+                        }
+
+                        const group = field.closest('.popup-input-group');
+                        const errorNode = document.querySelector(`.${errorClass}`);
+
+                        group?.classList.toggle('has-error', Boolean(message));
+
+                        if (errorNode) {
+                            errorNode.textContent = message;
+                        }
+                    }
+
+                    function scrollAndFocusPopupField(fieldId) {
+                        const field = document.getElementById(fieldId);
+
+                        if (!field) {
+                            return;
+                        }
+
+                        const target = field.closest('.popup-input-group') || field;
+
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'center'
+                        });
+
+                        setTimeout(() => field.focus({
+                            preventScroll: true
+                        }), 250);
+                    }
+
+                    function getPopupFieldError(fieldId, {
+                        showRequired = true
+                    } = {}) {
+                        const value = document.getElementById(fieldId)?.value.trim() || '';
+
+                        if (fieldId === 'popupName' && !isPopupNameValid(value)) {
+                            return showRequired ? 'Name is required' : '';
+                        }
+
+                        if (fieldId === 'popupEmail') {
+                            if (!value) {
+                                return showRequired ? 'Email is required' : '';
+                            }
+
+                            if (!isPopupEmailValid(value)) {
+                                return 'Enter valid email address';
+                            }
+                        }
+
+                        if (fieldId === 'popupPhone') {
+                            if (!value) {
+                                return showRequired ? 'Mobile number is required' : '';
+                            }
+
+                            if (!isPopupPhoneValid(value)) {
+                                return 'Enter valid 10 digit mobile number';
+                            }
+                        }
+
+                        return '';
+                    }
+
+                    function validatePopupContactFields({
+                        showErrors = false,
+                        focusInvalid = false,
+                        showRequired = true
+                    } = {}) {
+                        const errors = {};
+
+                        ['popupName', 'popupEmail', 'popupPhone'].forEach((fieldId) => {
+                            const error = getPopupFieldError(fieldId, {
+                                showRequired
+                            });
+
+                            if (error) {
+                                errors[fieldId] = error;
+                            }
+                        });
+
+                        if (showErrors) {
+                            ['popupName', 'popupEmail', 'popupPhone'].forEach((fieldId) => {
+                                setPopupFieldError(fieldId, errors[fieldId] || '');
+                            });
+                        }
+
+                        const firstInvalidField = Object.keys(errors)[0];
+
+                        if (focusInvalid && firstInvalidField) {
+                            scrollAndFocusPopupField(firstInvalidField);
+                        }
+
+                        return {
+                            isValid: !firstInvalidField,
+                            firstInvalidField,
+                            errors
+                        };
+                    }
+
+                    function updatePopupSendOtpButtonState() {
+                        const isPhoneValid = isPopupPhoneValid();
+                        const sendOtpBtn = document.getElementById('popupSendOtpBtn');
+
+                        if (!sendOtpBtn) {
+                            return;
+                        }
+
+                        sendOtpBtn.disabled = !isPhoneValid;
+                        sendOtpBtn.classList.toggle('disabled-2', !isPhoneValid);
+                    }
+
+                    const customPhoneInput = document.getElementById('popupPhone');
+
+                    customPhoneInput.addEventListener('input', function() {
+
+                        // Only numbers allowed
+                        let value = this.value.replace(/\D/g, '');
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | Remove leading 0 if autofill adds it
+                        |--------------------------------------------------------------------------
+                        |
+                        | Example:
+                        | 09315907212 -> 9315907212
+                        |
+                        */
+
+                        while (value.length > 0 && value[0] === '0') {
+                            value = value.substring(1);
+                        }
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | First digit must be 6-9
+                        |--------------------------------------------------------------------------
+                        */
+
+                        if (value.length > 0) {
+
+                            let firstDigit = parseInt(value.charAt(0));
+
+                            if (firstDigit >= 0 && firstDigit <= 5) {
+
+                                value = value.substring(1);
+                            }
+                        }
+
+                        // Max 10 digits
+                        value = value.slice(0, 10);
+
+                        this.value = value;
+
+                        updatePopupSendOtpButtonState();
+                    });
+
+                    ['popupName', 'popupEmail'].forEach((fieldId) => {
+                        document.getElementById(fieldId)?.addEventListener('input', updatePopupSendOtpButtonState);
+                    });
+
+                    ['popupName', 'popupEmail', 'popupPhone'].forEach((fieldId) => {
+                        const field = document.getElementById(fieldId);
+
+                        field?.addEventListener('input', function() {
+                            setPopupFieldError(fieldId, '');
+                            updatePopupSendOtpButtonState();
+                        });
+
+                        field?.addEventListener('blur', function() {
+                            setPopupFieldError(fieldId, getPopupFieldError(fieldId, {
+                                showRequired: false
+                            }));
+                            updatePopupSendOtpButtonState();
+                        });
+                    });
+
+                    document.addEventListener('DOMContentLoaded', updatePopupSendOtpButtonState);
+                </script>
+
+
+                {{-- <div class="col-4">
+
+                    <button type="button" id="popupSendOtpBtn" class="popup-otp-btn disabled-2"
+                        onclick="sendPopupOtp()" disabled>
                         SEND OTP
                     </button>
-                    
-                    <button type="button" id="popupResendOtpBtn" class="popup-otp-btn" style="display:none;" onclick="reSendPopupOtp()">
+
+                    <button type="button" id="popupResendOtpBtn" class="popup-otp-btn disabled" style="display:none;"
+                        onclick="reSendPopupOtp()">
                         RESEND OTP
                     </button>
 
-                </div>
+                </div> --}}
             </div>
 
 
@@ -538,17 +349,16 @@ ADMISSION POPUP MODAL
             ========================= -->
 
             <?php
-                $states = \App\Models\State::all();
-                $cities = \App\Models\City::all();
-                $courses = \App\Models\Course::all();
-                ?>
+            // $states = \App\Models\State::all();
+            // $cities = \App\Models\City::all();
+            $courses = \App\Models\Course::orderBy('order_number', 'asc')->get();
+            ?>
             {{-- <div class="popup-input-group">
 
                 <div class="popup-icon">
                     <i class="bi bi-map-fill"></i>
                 </div>
-                
-
+            
                 <select id="popupState" disabled required onchange="getCitiesPopup(this)">
 
                     <option value="">Select State*</option>
@@ -559,7 +369,6 @@ ADMISSION POPUP MODAL
                     @endforeach
 
                 </select>
-
             </div> --}}
 
             <!-- =========================
@@ -590,55 +399,67 @@ ADMISSION POPUP MODAL
                     <i class="bi bi-book-half"></i>
                 </div>
 
-                <select id="popupCourse" disabled required>
+                <select id="popupCourse" required>
 
-                    {{-- <option value="">--Select Programme--</option> --}}
+                    <option value="">Select Programme</option>
                     @foreach ($courses as $course)
-                        <option value="{{ $course->short_name }}" selected data-fullname="{{ $course->name }}"
+                        <option value="{{ $course->short_name }}" data-fullname="{{ $course->name }}"
                             data-tagline="with Dual Specializations"
                             data-specs="Finance, Marketing, HRM, Business Analytics, Strategy & Consulting Areas">
                             {{ $course->name }}</option>
                     @endforeach
-
                 </select>
-
             </div>
 
             <!-- CHECKBOX -->
             <div class="popup-checkbox-wrap">
-
-                <input type="checkbox" id="popupConsent"
-                    onchange="
-                        let btn = document.getElementById('popup-submit-btn');
-                        btn.disabled = !this.checked;
-                        btn.classList.toggle('disabled', !this.checked);
-                    ">
-
-                <label for="popupConsent" style="font-size:10px;">
-
-                    I Hereby Authorize SITASRM Institute Of Management And Technology
-                    To Contact Me Via Email, SMS And WhatsApp And I Confirm
-                    That I Have Read And Understood The
-
-                    <a href="{{ route('privacy-policy') }}">
-                        Privacy Policy
-                    </a>
-
-                    And Agree That This Consent Overrides My NDNC Registration.
-
+                <input type="checkbox" id="popupConsent">
+                @php
+                    $applyCheckboxFallback =
+                        'I hereby authorize {{ CHECKBOX_NAME }} to contact me via email, sms and WhatsApp and I confirm that I have read and understood the <a href="{{ PRIVACY_POLICY_URL }}">privacy policy</a> and agree that this consent overrides my NDNC registration. I know that registration cum processing charges are ₹1000.';
+                    $applyCheckboxContent = \App\Models\CheckboxContent::getContent(
+                        'apply_page',
+                        $applyCheckboxFallback,
+                    );
+                @endphp
+                <label for="popupConsent" style="font-size:9px; text-transform:unset;">
+                    {!! $applyCheckboxContent !!}
                 </label>
-
             </div>
 
             <!-- SUBMIT -->
             <button type="submit" id="popup-submit-btn" class="popup-submit-btn disabled" disabled>
 
-                SUBMIT APPLICATION
+                Register Now
 
             </button>
 
+            {{-- <p class="text-center text-dark"><small class=" text-dark" style="font-size:9px;">ðŸ”’ No spam. Your information is 100% confidential.</small></p> --}}
         </form>
 
+    </div>
+
+</div>
+
+<div class="custom-admission-error-modal" id="admissionErrorPopup">
+
+    <div class="custom-admission-error-overlay"></div>
+
+    <div class="custom-admission-error-box">
+
+        <!-- CLOSE -->
+        <button class="popup-close-btn" onclick="closeAdmissionPopup()">
+            &times;
+        </button>
+
+        <!-- HEADER -->
+        <div class="popup-header">
+            <h2>PAYMENT INITIATION ERROR</h2>
+        </div>
+
+        <div class="content">
+
+        </div>
     </div>
 
 </div>
@@ -663,6 +484,98 @@ ADMISSION POPUP MODAL
         }
 
     };
+
+    function updatePopupSubmitButton() {
+
+        let checkboxes = $('#admissionPopup form input[type="checkbox"]:enabled');
+
+        let allChecked = true;
+
+        /*
+        |--------------------------------------------------------------------------
+        | IF NO ENABLED CHECKBOXES
+        |--------------------------------------------------------------------------
+        */
+
+        if (checkboxes.length === 0) {
+
+            allChecked = false;
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | CHECK ALL ENABLED CHECKBOXES
+        |--------------------------------------------------------------------------
+        */
+
+        checkboxes.each(function() {
+
+            if (!$(this).is(':checked')) {
+
+                allChecked = false;
+            }
+        });
+
+        let btn = $('#popup-submit-btn');
+
+        btn.prop('disabled', !allChecked);
+
+        btn.toggleClass('disabled', !allChecked);
+    }
+
+    // ON CHECKBOX CHANGE
+    $(document).on(
+        'change',
+        '#admissionPopup form input[type="checkbox"]',
+        function() {
+            updatePopupSubmitButton();
+        }
+    );
+
+    // INITIAL CALL
+    updatePopupSubmitButton();
+
+    function resetPopupOtpVerification() {
+
+        popupOtpVerified = false;
+
+        // stop timer
+        clearInterval(popupOtpTimer);
+
+        // hide otp section
+        $("#popupOtpSection").hide();
+
+        // reset otp input
+        $("#popupOtp").val('');
+
+        // reset resend btn
+        $("#popupResendOtpBtn")
+            .hide()
+            .prop("disabled", true)
+            .html("RESEND OTP");
+
+        // show send btn again
+        $("#popupSendOtpBtn")
+            .show()
+            .removeClass("disabled")
+            .html("SEND OTP");
+
+        updatePopupSendOtpButtonState();
+
+        // disable course again
+        $("#popupCourse").prop("disabled", true);
+
+        // clear messages
+        $(".popup-otp-error").html('');
+    }
+
+    // $("#popupName, #popupEmail, #popupPhone").on(
+    //     "input",
+    //     function() {
+
+    //         resetPopupOtpVerification();
+    //     }
+    // );
 
     /* =========================
        CLOSE POPUP
@@ -732,7 +645,7 @@ ADMISSION POPUP MODAL
 
                 clearInterval(popupOtpTimer);
 
-                reendBtn.prop("disabled", false);
+                reendBtn.prop("disabled", false).removeClass('disabled');
 
                 reendBtn.html(`RESEND OTP`);
             }
@@ -756,8 +669,19 @@ ADMISSION POPUP MODAL
 
         sendPopupOtp(true);
 
-        startOtpTimer();
+        startPopupOtpTimer();
     }
+
+    function clearErrorMessage(fieldId) {
+        setPopupFieldError(fieldId, getPopupFieldError(fieldId, {
+            showRequired: false
+        }));
+        updatePopupSendOtpButtonState();
+    }
+
+    $('#popupName, #popupEmail, #popupPhone').on('blur', function() {
+        clearErrorMessage(this.id);
+    });
 
     function sendPopupOtp(resend = false) {
 
@@ -766,51 +690,19 @@ ADMISSION POPUP MODAL
         let phone = $("#popupPhone").val().trim();
 
         // RESET ERRORS
-        $('.popup-name-error').text('');
-        $('.popup-email-error').text('');
-        $('.popup-phone-error').text('');
         $('.popup-otp-error').text('');
 
         /* =========================
         VALIDATION
         ========================= */
 
-        if (name == '') {
+        const contactValidation = validatePopupContactFields({
+            showErrors: true,
+            focusInvalid: true
+        });
 
-            $('.popup-name-error').text('This field is required');
-
-            return;
-        }
-
-        if (email == '') {
-
-            $('.popup-email-error').text('This field is required');
-
-            return;
-        }
-
-        // EMAIL VALIDATION
-        let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (!emailPattern.test(email)) {
-
-            $('.popup-email-error').text('Enter valid email address');
-
-            return;
-        }
-
-        if (phone == '') {
-
-            $('.popup-phone-error').text('This field is required');
-
-            return;
-        }
-
-        // VALID INDIAN MOBILE NUMBER
-        if (!/^[7-9][0-9]{9}$/.test(phone)) {
-
-            $('.popup-phone-error').text('Enter valid phone number');
-
+        if (!contactValidation.isValid) {
+            updatePopupSendOtpButtonState();
             return;
         }
 
@@ -856,8 +748,8 @@ ADMISSION POPUP MODAL
                 ========================= */
 
                 if (response.is_duplicate == true) {
-                    btn.prop("disabled", false);
                     btn.html("SEND OTP");
+                    updatePopupSendOtpButtonState();
                     $('.popup-otp-error').html(`
                         <div class="alert alert-danger py-2 px-3 mt-2 mb-0">
                             ${response.message}
@@ -876,11 +768,11 @@ ADMISSION POPUP MODAL
                     $("#popupOtpSection").slideDown();
 
                     // LOCK FIELDS
-                    $("#popupPhone").prop("readonly", true);
+                    // $("#popupPhone").prop("readonly", true);
 
-                    $("#popupName").prop("readonly", true);
+                    // $("#popupName").prop("readonly", true);
 
-                    $("#popupEmail").prop("readonly", true);
+                    // $("#popupEmail").prop("readonly", true);
 
                     // SUCCESS MESSAGE
                     $('.popup-otp-error').html(`
@@ -893,24 +785,35 @@ ADMISSION POPUP MODAL
 
                     `);
 
+                    // REMOVE AFTER 3 SECONDS
+                    setTimeout(function() {
+
+                        $('.popup-otp-error').html('');
+
+                    }, 3000);
+
                     // START COUNTDOWN
                     startPopupOtpTimer();
 
                 } else {
 
-                    btn.prop("disabled", false);
-
                     btn.html("SEND OTP");
+                    updatePopupSendOtpButtonState();
 
                     $('.popup-otp-error').html(`
 
-                    <div class="alert alert-danger py-2 px-3 mt-2 mb-0">
+                        <div class="alert alert-danger py-2 px-3 mt-2 mb-0">
 
-                        ${response.message}
+                            ${response.message}
 
-                    </div>
+                        </div>
+                    `);
 
-                `);
+                    setTimeout(function() {
+
+                        $('.popup-otp-error').html('');
+
+                    }, 3000);
 
                 }
 
@@ -918,9 +821,8 @@ ADMISSION POPUP MODAL
 
             error: function(xhr) {
 
-                btn.prop("disabled", false);
-
                 btn.html("SEND OTP");
+                updatePopupSendOtpButtonState();
 
                 $('.popup-otp-error').html(`
 
@@ -1019,18 +921,21 @@ ADMISSION POPUP MODAL
 
                     // $("#popupCity").prop("disabled", false);
 
-                    $("#popupCourse").prop("disabled", false);
+                    // $("#popupCourse").prop("disabled", false);
+
 
                     // SUCCESS
                     $(".popup-otp-error").html(`
 
-                    <div class="alert alert-success mt-2">
+                        <div class="alert alert-success mt-2">
 
-                        OTP Verified Successfully.
+                            OTP Verified Successfully.
 
-                    </div>
+                        </div>
 
-                `);
+                    `);
+
+                    updatePopupCheckboxState();
 
                     // HIDE OTP BOX
                     $("#popupOtpSection").slideUp(300);
@@ -1135,6 +1040,42 @@ ADMISSION POPUP MODAL
 
     });
 
+    $("#admissionPopup form").on("submit", function(e) {
+
+        e.preventDefault();
+
+        submitPopupAdmission();
+
+    });
+
+
+    // =========================================
+    // RETRY APPLICATION
+    // =========================================
+
+    function retryPopupApplication() {
+
+        let btn = $("#retryApplicationBtn");
+
+        btn.prop("disabled", true);
+
+        btn.html(`
+
+            <span class="spinner-border spinner-border-sm"></span>
+
+            Retrying...
+
+        `);
+
+        /*
+        |---------------------------------------------------
+        | TRY AGAIN
+        |---------------------------------------------------
+        */
+
+        submitPopupAdmission();
+    }
+
     function submitPopupAdmission() {
 
         let name = $("#popupName").val().trim();
@@ -1146,72 +1087,42 @@ ADMISSION POPUP MODAL
         let consent = $("#popupConsent").is(":checked");
 
         // RESET ERRORS
-        $('.popup-name-error').text('');
-        $('.popup-email-error').text('');
-        $('.popup-phone-error').text('');
         $('.popup-otp-error').html('');
-
-        /* =========================================
-           OTP VERIFIED CHECK
-        ========================================= */
-
-        if (!popupOtpVerified) {
-
-            $('.popup-otp-error').html(`
-            <div class="alert alert-danger py-2 px-3 mt-2 mb-0">
-                Please verify your OTP first before submitting the application.
-            </div>
-        `);
-
-            $('html, body').animate({
-                scrollTop: $('#popupOtpSection').offset().top - 100
-            }, 400);
-
-            return;
-        }
 
         /* =========================================
            VALIDATIONS
         ========================================= */
 
-        if (name == '') {
+        const contactValidation = validatePopupContactFields({
+            showErrors: true,
+            focusInvalid: true
+        });
 
-            $('.popup-name-error').text('This field is required');
-
+        if (!contactValidation.isValid) {
+            updatePopupSendOtpButtonState();
             return;
         }
 
-        if (email == '') {
+        /* =========================================
+           OTP VERIFIED CHECK
+        ========================================= */
 
-            $('.popup-email-error').text('This field is required');
+        // if (!popupOtpVerified) {
 
-            return;
-        }
+        //     $('.popup-otp-error').html(`
+        //         <div class="alert alert-danger py-2 px-3 mt-2 mb-0">
+        //             Please verify your OTP first before submitting the application.
+        //         </div>
+        //     `);
 
-        // EMAIL VALIDATION
-        let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        //     scrollAndFocusPopupField('popupPhone');
 
-        if (!emailPattern.test(email)) {
+        //     return;
+        // }
 
-            $('.popup-email-error').text('Enter valid email address');
-
-            return;
-        }
-
-        if (phone == '') {
-
-            $('.popup-phone-error').text('This field is required');
-
-            return;
-        }
-
-        // INDIAN MOBILE VALIDATION
-        if (!/^[7-9][0-9]{9}$/.test(phone)) {
-
-            $('.popup-phone-error').text('Enter valid phone number');
-
-            return;
-        }
+        /* =========================================
+           VALIDATIONS
+        ========================================= */
 
         // if (state == '') {
 
@@ -1297,36 +1208,110 @@ ADMISSION POPUP MODAL
 
             success: function(res) {
 
-                btn.prop("disabled", false);
+                btn.prop("disabled", true);
 
-                btn.html("SUBMIT APPLICATION");
+                // btn.html("SUBMIT APPLICATION");
 
+
+                if (res.payment_status === false) {
+
+                    let application_id = res.application.id;
+
+                    $(".custom-admission-error-box .content").html(`
+
+                        <div class="text-center py-3">
+
+                            <div style="
+                                width:80px;
+                                height:80px;
+                                margin:auto;
+                                border-radius:50%;
+                                background:#fee2e2;
+                                display:flex;
+                                align-items:center;
+                                justify-content:center;
+                                font-size:40px;
+                                color:#dc2626;
+                            ">
+                                <i class="bi bi-x-circle-fill"></i>
+                            </div>
+
+                            <h3 class="mt-4 mb-2 fw-bold text-danger">
+                                Payment Failed
+                            </h3>
+
+                            <p class="text-muted mb-4" style="font-size:14px; line-height:1.6;">
+                                Unable to initiate payment gateway at the moment.
+                                Please try again after some time.
+                            </p>
+
+                            <button
+                                type="button"
+                                id="retryApplicationBtn"
+                                class="popup-submit-btn"
+                                onclick="retryPopupApplication()"
+                                style="
+                                    max-width:220px;
+                                    margin:10px auto;
+                                "
+                            >
+                                Retry Application
+                            </button>
+
+                            <button
+                                type="button"
+                                id="cancelBtn"
+                                class="popup-submit-btn danger"
+                                onclick="cancelApplication(${application_id})"
+                                style="
+                                    max-width:220px;
+                                    margin:10px auto;
+                                "
+                            >
+                                Pay Later
+                            </button>
+
+                        </div>
+
+                    `);
+
+                    $("#admissionPopup").fadeOut(200, function() {
+
+                        $("#admissionErrorPopup")
+                            .hide()
+                            .css("display", "flex")
+                            .fadeIn(200);
+
+                    });
+
+                    return;
+                }
                 if (res.status) {
 
                     $('.popup-sub-text').hide();
 
                     // SUCCESS UI
-                    $(".custom-admission-box form").html(`
+                    // $(".custom-admission-box form").html(`
 
-                        <div class="text-center py-4">
+                    //     <div class="text-center py-4">
 
-                            <div style="font-size:60px;color:#16a34a;">
-                                <i class="bi bi-check-circle-fill"></i>
-                            </div>
+                    //         <div style="font-size:60px;color:#16a34a;">
+                    //             <i class="bi bi-check-circle-fill"></i>
+                    //         </div>
 
-                            <h3 class="mt-3 mb-2">
-                                Application Submitted
-                            </h3>
+                    //         <h3 class="mt-3 mb-2">
+                    //             Registered Successfully
+                    //         </h3>
 
-                            <p class="text-muted mb-3">
-                                Redirecting to secure payment gateway...
-                            </p>
+                    //         <p class="text-muted mb-3">
+                    //             Redirecting to secure payment gateway...
+                    //         </p>
 
-                            <div class="spinner-border text-danger"></div>
+                    //         <div class="spinner-border text-danger"></div>
 
-                        </div>
+                    //     </div>
 
-                    `);
+                    // `);
 
                     // =========================
                     // INITIATE PAYMENT
@@ -1354,17 +1339,76 @@ ADMISSION POPUP MODAL
                                 window.location.href = paymentRes.payment_url;
 
                             } else {
+                                let application_id = paymentRes.application.id;
 
-                                $('.popup-otp-error').html(`
+                                $(".custom-admission-error-box .content").html(`
 
-                                    <div class="alert alert-danger mt-3">
+                                    <div class="text-center py-3">
 
-                                        Payment initiation failed.
-                                        Please try again.
+                                        <div style="
+                                            width:80px;
+                                            height:80px;
+                                            margin:auto;
+                                            border-radius:50%;
+                                            background:#fee2e2;
+                                            display:flex;
+                                            align-items:center;
+                                            justify-content:center;
+                                            font-size:40px;
+                                            color:#dc2626;
+                                        ">
+                                            <i class="bi bi-x-circle-fill"></i>
+                                        </div>
+
+                                        <h3 class="mt-4 mb-2 fw-bold text-danger">
+                                            Payment Failed
+                                        </h3>
+
+                                        <p class="text-muted mb-4" style="font-size:14px; line-height:1.6;">
+                                            Unable to initiate payment gateway at the moment.
+                                            Please try again after some time.
+                                        </p>
+
+                                        <button
+                                            type="button"
+                                            id="retryApplicationBtn"
+                                            class="popup-submit-btn"
+                                            onclick="retryPopupApplication()"
+                                            style="
+                                                max-width:220px;
+                                                margin:10px auto;
+                                            "
+                                        >
+                                            Retry Application
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            id="cancelBtn"
+                                            class="popup-submit-btn danger"
+                                            onclick="cancelApplication(${application_id})"
+                                            style="
+                                                max-width:220px;
+                                                margin:10px auto;
+                                            "
+                                        >
+                                            Pay Later
+                                        </button>
 
                                     </div>
 
                                 `);
+
+                                $("#admissionPopup").fadeOut(200, function() {
+
+                                    $("#admissionErrorPopup")
+                                        .hide()
+                                        .css("display", "flex")
+                                        .fadeIn(200);
+
+                                });
+
+                                return;
 
                             }
 
@@ -1400,9 +1444,9 @@ ADMISSION POPUP MODAL
 
             error: function(xhr) {
 
-                btn.prop("disabled", false);
+                btn.prop("disabled", true);
 
-                btn.html("SUBMIT APPLICATION");
+                // btn.html("SUBMIT APPLICATION");
 
                 $('.popup-otp-error').html(`
                     <div class="alert alert-danger py-2 px-3 mt-2 mb-0">
@@ -1414,5 +1458,154 @@ ADMISSION POPUP MODAL
 
         });
 
+    }
+
+
+    function cancelApplication(id) {
+        window.location.reload();
+    }
+</script>
+
+
+<script>
+    /*
+    |--------------------------------------------------------------------------
+    | ENABLE CHECKBOXES ONLY WHEN FORM COMPLETE
+    |--------------------------------------------------------------------------
+    */
+
+    function updatePopupCheckboxState() {
+
+        let name = $("#popupName").val().trim();
+        let email = $("#popupEmail").val().trim();
+        let phone = $("#popupPhone").val().trim();
+        let course = $("#popupCourse").val();
+
+        let enableCheckboxes = (
+            name !== '' &&
+            email !== '' &&
+            isPopupEmailValid(email) &&
+            isPopupPhoneValid(phone) &&
+            course !== ''
+        );
+
+        let checkboxes = $('#admissionPopup form input[type="checkbox"]');
+
+        checkboxes.prop('disabled', !enableCheckboxes);
+
+        $('.popup-checkbox-wrap').toggleClass(
+            'opacity-50',
+            !enableCheckboxes
+        );
+
+        if (!enableCheckboxes) {
+            checkboxes.prop('checked', false);
+        }
+
+        updatePopupSubmitButton();
+    }
+
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | ENABLE SUBMIT ONLY IF ALL CHECKBOXES CHECKED
+    |--------------------------------------------------------------------------
+    */
+
+    function updatePopupSubmitButton() {
+
+        let consentChecked = $("#popupConsent").is(":checked");
+
+        let name = $("#popupName").val().trim();
+        let email = $("#popupEmail").val().trim();
+        let phone = $("#popupPhone").val().trim();
+        let course = $("#popupCourse").val();
+
+        let isValid = (
+            // name !== '' &&
+            // isPopupEmailValid(email) &&
+            // isPopupPhoneValid(phone) &&
+            // course !== '' &&
+            consentChecked
+        );
+
+        let btn = $('#popup-submit-btn');
+
+        btn.prop('disabled', !isValid);
+
+        btn.toggleClass('disabled', !isValid);
+    }
+
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | ON CHECKBOX CHANGE
+    |--------------------------------------------------------------------------
+    */
+
+    $(document).on(
+        'change',
+        '#admissionPopup form input[type="checkbox"]',
+        function() {
+
+            updatePopupSubmitButton();
+        }
+    );
+
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | ON INPUT CHANGE
+    |--------------------------------------------------------------------------
+    */
+
+    $("#popupName, #popupEmail, #popupPhone, #popupCourse").on(
+        "input change",
+        function() {
+
+            // updatePopupCheckboxState();
+            updatePopupSendOtpButtonState();
+        }
+    );
+
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | RESET OTP IF USER EDITS DETAILS
+    |--------------------------------------------------------------------------
+    */
+
+    function resetPopupOtpVerification() {
+
+        popupOtpVerified = false;
+
+        clearInterval(popupOtpTimer);
+
+        $("#popupOtpSection").hide();
+
+        $("#popupOtp").val('');
+
+        $("#popupResendOtpBtn")
+            .hide()
+            .prop("disabled", true)
+            .html("RESEND OTP");
+
+        $("#popupSendOtpBtn")
+            .show()
+            .removeClass("disabled")
+            .html("SEND OTP");
+
+        updatePopupSendOtpButtonState();
+
+        $("#popupCourse").prop("disabled", true);
+
+        $(".popup-otp-error").html('');
+
+        // DISABLE CHECKBOXES AGAIN
+        updatePopupCheckboxState();
     }
 </script>

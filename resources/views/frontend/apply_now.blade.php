@@ -27,8 +27,8 @@
 
     .header-text-section {
         display: flex;
-        align-items: center;   
-        flex-direction: column;  
+        align-items: center;
+        flex-direction: column;
     }
 
     @media screen and (max-width:476px) {
@@ -57,21 +57,12 @@
             padding: 15px;
         }
 
-        #sendOtpBtn {
-            padding: 12px !important;
-            font-size: 8px !important;
-        }
+
     }
 
-    .send-otp.disabled {
-        color: #a51c30 !important;
-        ;
-        background-color: #fff !important;
-        border: 1px solid #a51c30 !important;
-        cursor: not-allowed !important;
-    }
 
-    /* ── Document Upload Section (Post-Login) ── */
+
+    /* â”€â”€ Document Upload Section (Post-Login) â”€â”€ */
     .doc-upload-section {
         background: #fff;
         border: 1px solid #e5e7eb;
@@ -132,7 +123,7 @@
         cursor: not-allowed;
     }
 
-    /* ── Payment button in dashboard ── */
+    /* â”€â”€ Payment button in dashboard â”€â”€ */
     .pay-now-btn {
         background: #a51c30;
         color: #fff;
@@ -155,7 +146,7 @@
         cursor: not-allowed;
     }
 
-    /* ── Duplicate warning ── */
+    /* â”€â”€ Duplicate warning â”€â”€ */
     .duplicate-warning {
         background: #fff3cd;
         border: 1px solid #ffc107;
@@ -301,6 +292,85 @@
         background-color: #fee2e2;
     }
 
+    .input-field.has-error .input-icon-group {
+        border-color: #dc2626;
+    }
+
+    .apply-user-not-found-popup {
+        position: fixed;
+        inset: 0;
+        z-index: 999999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(0, 0, 0, .58);
+    }
+
+    .apply-user-not-found-box {
+        position: relative;
+        width: 100%;
+        max-width: 390px;
+        background: #fff;
+        border-radius: 4px;
+        padding: 38px 28px 34px;
+        text-align: center;
+        box-shadow: 0 18px 60px rgba(0, 0, 0, .25);
+    }
+
+    .apply-user-not-found-close {
+        position: absolute;
+        top: 0px;
+        right: 0px;
+        border: 0;
+        background: transparent !important;
+        color: #000 !important;
+        font-size: 34px !important;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .apply-user-not-found-icon {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 18px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e4b400;
+        color: #fff;
+        font-size: 34px;
+        font-weight: 700;
+    }
+
+    .apply-user-not-found-box h4 {
+        margin: 0 0 12px;
+        color: #111;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .apply-user-not-found-box p {
+        margin: 0 0 22px;
+        color: #222;
+        font-size: 12px;
+        line-height: 1.55;
+    }
+
+    .apply-user-not-found-box .register-btn {
+        min-width: 210px;
+        height: 42px;
+        border: 0;
+        background: var(--e-global-color-primary);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        border-radius: 2px;
+        cursor: pointer;
+        box-shadow: 0 6px 14px rgba(20, 87, 217, .25);
+    }
+
     .header-section {
         display: flex;
         justify-content: center;
@@ -347,6 +417,107 @@
 
 
 
+<style>
+    .payment-error-popup {
+
+        position: fixed;
+
+        inset: 0;
+
+        background: rgba(0, 0, 0, .6);
+
+        display: none;
+
+        align-items: center;
+
+        justify-content: center;
+
+        z-index: 999999;
+    }
+
+    .payment-error-box {
+
+        width: 100%;
+
+        max-width: 420px;
+
+        background: #fff;
+
+        border-radius: 16px;
+
+        padding: 30px 25px;
+
+        text-align: center;
+
+        animation: popupFade .3s ease;
+    }
+
+    .payment-error-icon {
+
+        font-size: 70px;
+
+        color: #dc2626;
+
+        margin-bottom: 15px;
+    }
+
+    .payment-error-box h3 {
+
+        margin-bottom: 10px;
+
+        font-size: 24px;
+
+        font-weight: 700;
+    }
+
+    .payment-error-box p {
+
+        color: #666;
+
+        margin-bottom: 25px;
+
+        line-height: 1.6;
+    }
+
+    .payment-error-actions {
+
+        display: flex;
+
+        gap: 12px;
+    }
+
+    .payment-error-actions button {
+
+        flex: 1;
+
+        height: 50px;
+
+        border: none;
+
+        border-radius: 10px;
+
+        font-size: 16px;
+
+        font-weight: 600;
+
+        cursor: pointer;
+    }
+
+    .retry-btn {
+
+        background: #dc2626;
+
+        color: #fff;
+    }
+
+    .cancel-btn {
+
+        background: #f3f4f6;
+
+        color: #111;
+    }
+</style>
+
 @section('main_content')
     <div data-elementor-type="wp-post" data-elementor-id="436" class="elementor elementor-436 elementor-304">
         <section class="container-lg" style="padding: 40px 10px">
@@ -373,7 +544,7 @@
                 </div>
 
                 @if (!session('applicant_logged_in'))
-                    <!-- TAB TOGGLE — session hai toh LOGIN tab active -->
+                    <!-- TAB TOGGLE - session hai toh LOGIN tab active -->
                     <div class="tab-toggle-wrapper">
                         <button class="tab-toggle-btn {{ session('applicant_logged_in') ? '' : 'active' }}" id="tabRegister"
                             onclick="switchTab('register')">REGISTER</button>
@@ -424,24 +595,24 @@
                             </div>
                             <div class="info-row">
                                 <span class="label">Full Name</span>
-                                <span class="value" id="d_name">—</span>
+                                <span class="value" id="d_name">-</span>
                             </div>
                             <div class="info-row">
                                 <span class="label">Email</span>
-                                <span class="value" id="d_email">—</span>
+                                <span class="value" id="d_email">-</span>
                             </div>
                             <div class="info-row">
                                 <span class="label">Mobile</span>
-                                <span class="value" id="d_mobile">—</span>
+                                <span class="value" id="d_mobile">-</span>
                             </div>
-                            <div class="info-row">
+                            {{-- <div class="info-row">
                                 <span class="label">State</span>
-                                <span class="value" id="d_state">—</span>
+                                <span class="value" id="d_state">-</span>
                             </div>
                             <div class="info-row">
                                 <span class="label">City</span>
-                                <span class="value" id="d_city">—</span>
-                            </div>
+                                <span class="value" id="d_city">-</span>
+                            </div> --}}
                         </div>
 
                         {{-- Course & Application Details --}}
@@ -451,15 +622,15 @@
                             </div>
                             <div class="info-row">
                                 <span class="label">Course</span>
-                                <span class="value" id="d_discipline">—</span>
+                                <span class="value" id="d_discipline">-</span>
                             </div>
                             <div class="info-row">
                                 <span class="label">App. Status</span>
-                                <span class="value" id="d_status">—</span>
+                                <span class="value" id="d_status">-</span>
                             </div>
                             <div class="info-row">
                                 <span class="label">Applied On</span>
-                                <span class="value" id="d_created_at">—</span>
+                                <span class="value" id="d_created_at">-</span>
                             </div>
                         </div>
 
@@ -687,18 +858,18 @@
                             </div>
                             <div class="info-row">
                                 <span class="label">Payment Status</span>
-                                <span class="value" id="d_payment_status">—</span>
+                                <span class="value" id="d_payment_status">-</span>
                             </div>
                             <div class="info-row">
                                 <span class="label">Amount</span>
-                                <span class="value" id="d_fees_amount">—</span>
+                                <span class="value" id="d_fees_amount">-</span>
                             </div>
                             <div class="info-row">
                                 <span class="label">Transaction ID</span>
-                                <span class="value" id="d_transaction_id">—</span>
+                                <span class="value" id="d_transaction_id">-</span>
                             </div>
 
-                            {{-- FEATURE 6: Pay Now button — sirf tab show ho jab payment pending ho --}}
+                            {{-- FEATURE 6: Pay Now button - sirf tab show ho jab payment pending ho --}}
                             <div id="payNowWrapper" style="display:none;">
                                 <button type="button" class="pay-now-btn" id="payNowBtn" data-application-id=""
                                     onclick="initiatePayment()">
@@ -734,7 +905,7 @@
                             font-size:14px; color:#15803d;">
                                 <i class="fa-solid fa-circle-check" style="font-size:24px; flex-shrink:0;"></i>
                                 <div>
-                                    <strong style="font-size:16px;">🎉 Payment Successful!</strong>
+                                    <strong style="font-size:16px;"> Payment Successful!</strong>
                                     <div style="font-size:13px; margin-top:4px;">
                                         Your application fee has been received. A confirmation email has been sent to your
                                         registered email.
@@ -744,7 +915,7 @@
                                     </div>
                                 </div>
                                 <span onclick="this.parentElement.style.display='none'"
-                                    style="margin-left:auto; cursor:pointer; font-size:22px; line-height:1;">×</span>
+                                    style="margin-left:auto; cursor:pointer; font-size:22px; line-height:1;">&times;</span>
                             </div>
                         @endif
 
@@ -813,14 +984,26 @@
 
                         <!-- PHONE LOGIN -->
                         <div id="phoneLoginBox">
-
                             <div class="input-field">
-                                <input type="text" id="loginPhone" {{-- maxlength="10"  --}}
-                                    placeholder="Enter Email or mobile Number"
-                                    oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)">
+                                <input type="tel" id="loginPhone" placeholder="Enter mobile Number">
                             </div>
-
                         </div>
+
+                        <script>
+                            const phoneInput = document.getElementById('loginPhone');
+
+                            phoneInput.addEventListener('input', function() {
+                                // Remove everything except numbers
+                                this.value = this.value.replace(/[^0-9]/g, '');
+                            });
+
+                            // Prevent special characters while typing
+                            phoneInput.addEventListener('keypress', function(e) {
+                                if (!/[0-9]/.test(e.key)) {
+                                    e.preventDefault();
+                                }
+                            });
+                        </script>
 
 
                         <!-- EMAIL LOGIN -->
@@ -944,98 +1127,35 @@
                                     <small class="email-error text-danger"></small>
                                 </div>
 
-                                <!-- PHONE + SEND OTP -->
-                                <div class="row g-2 align-items-center mb-2">
-
-                                    <!-- PHONE -->
-                                    <div class="col-8 col-sm-9">
-
-                                        <div class="input-field form-item mb-0">
-
-                                            <div class="input-icon-group">
-
-                                                <div class="icon">
-                                                    <i class="fa-solid fa-phone"></i>
-                                                </div>
-
-                                                <input type="tel" id="phone" name="phone" required
-                                                    autocomplete="new-password" placeholder="Mobile Number*">
-                                            </div>
-                                            <small class="phone-error text-danger"></small>
-
-                                        </div>
-
+                                <!-- PHONE -->
+                                <div class="input-field form-item">
+                                    <div class="input-icon-group">
+                                        <div class="icon"><i class="fa-solid fa-phone"></i></div>
+                                        <input type="tel" id="phone" name="phone" required
+                                            autocomplete="new-password" inputmode="numeric"
+                                            pattern="[6-9][0-9]{9}" maxlength="10" placeholder="Mobile Number*">
                                     </div>
-
-                                    <!-- SEND OTP -->
-                                    <div class="col-4 col-sm-3">
-
-                                        <button type="button" id="sendOtpBtn" class="btn-primary-custom send-otp w-100"
-                                            onclick="sendOtp()">
-
-                                            <span class="btn-text">Send OTP</span>
-
-                                            <span class="btn-loader" style="display:none;">
-                                                <i class="fa fa-spinner fa-spin"></i>
-                                            </span>
-
-                                        </button>
-
-                                    </div>
-
+                                    <small class="phone-error text-danger"></small>
                                 </div>
 
-                                <!-- OTP SECTION -->
-                                <div id="otpSection" style="display:none;">
-
-                                    <div class="row g-2 align-items-center mb-2">
-
-                                        <!-- OTP INPUT -->
-                                        <div class="col-8 col-sm-9">
-
-                                            <div class="input-field form-item mb-0">
-
-                                                <div class="input-icon-group">
-
-                                                    <div class="icon">
-                                                        <i class="fa-solid fa-key"></i>
-                                                    </div>
-
-                                                    <input type="text" maxlength="6" id="otp" name="otp"
-                                                        placeholder="Enter OTP" autocomplete="one-time-code"
-                                                        inputmode="numeric"
-                                                        oninput="this.value=this.value.replace(/[^0-9]/g,'')">
-
-                                                </div>
-
-                                            </div>
-
-                                        </div>
-
-                                        <!-- VERIFY OTP -->
-                                        <div class="col-4 col-sm-3">
-
-                                            <button type="button" id="verifyOtpBtn" class="btn-primary-custom w-100"
-                                                onclick="verifyOTP()">
-
-                                                <span class="btn-text">Verify</span>
-
-                                                <span class="btn-loader" style="display:none;">
-                                                    <i class="fa fa-spinner fa-spin"></i>
-                                                </span>
-
-                                            </button>
-
-                                        </div>
-
-                                    </div>
-
-                                    <!-- TIMER -->
-                                    <small id="otpTimer" class="text-muted d-block mb-2">
-                                        Resend OTP in 60s
-                                    </small>
-
-                                </div>
+                                <script>
+                                    const phoneInputApply = document.getElementById('phone');
+                                    phoneInputApply.addEventListener('input', function() {
+                                        let value = this.value.replace(/\D/g, '');
+                                        while (value.length > 0 && value[0] === '0') {
+                                            value = value.substring(1);
+                                        }
+                                        if (value.length > 0) {
+                                            let firstDigit = parseInt(value.charAt(0));
+                                            if (firstDigit >= 0 && firstDigit <= 5) {
+                                                value = value.substring(1);
+                                            }
+                                        }
+                                        value = value.slice(0, 10);
+                                        this.value = value;
+                                        setApplyFieldError('phone', '');
+                                    });
+                                </script>
 
                                 <?php
                                 $states = \App\Models\State::all();
@@ -1068,10 +1188,9 @@
 
                                 <div class="form-group mb-2">
                                     <div class="custom-select">
-                                        @php $courses = \App\Models\Course::all(); @endphp
-                                        <select id="course" name="discipline"
-                                            onchange="updateFeeAmount(this); updateCourseInfo(this)">
-                                            <option value="">--Select Programme--</option>
+                                        @php $courses = \App\Models\Course::orderBy('order_number', 'asc')->get(); @endphp
+                                        <select id="course" name="discipline" onchange="updateFeeAmount(this);">
+                                            <option value="">Select Programme</option>
                                             @foreach ($courses as $course)
                                                 <option value="{{ $course->short_name }}"
                                                     data-fullname="{{ $course->name }}"
@@ -1099,15 +1218,13 @@
                                             btn.disabled = !this.checked;
                                             btn.classList.toggle('disabled', !this.checked);"
                                         style="margin-top:4px; width:16px; height:16px;">
-
+                                    @php
+                                        $applyCheckboxFallback = 'I hereby authorize {{CHECKBOX_NAME}} to contact me via email, sms and WhatsApp and I confirm that I have read and understood the <a class="fw-bold" href="{{PRIVACY_POLICY_URL}}">privacy policy</a> and agree that this consent overrides my NDNC registration. I know that registration cum processing charges are ₹500.';
+                                        $applyCheckboxContent = \App\Models\CheckboxContent::getContent('apply_page', $applyCheckboxFallback);
+                                    @endphp
                                     <label for="apply_now_checkbox"
-                                        style="font-size:11px; line-height:1.5; cursor:pointer;">
-
-                                        I hereby authorize SITASRM Institute of Management and Technology to contact me via
-                                        Email, SMS and WhatsApp and I confirm that I have read and understood the <a
-                                            href="{{ route('privacy-policy') }}" class="text-danger">Privacy Policy</a>
-                                        and agree that this consent overrides my NDNC registration.
-
+                                        style="font-size:11px; line-height:1.5; cursor:pointer; text-transform:unset;">
+                                        {!! $applyCheckboxContent !!}
                                     </label>
 
                                 </div>
@@ -1120,154 +1237,89 @@
                                         onclick="submitAdmission()">
 
                                         <span class="btn-text">
-                                            Submit Application
+                                            Register Now
                                         </span>
 
                                         <span class="btn-loader" style="display:none;">
                                             <i class="fa fa-spinner fa-spin"></i>
                                             Submitting...
                                         </span>
-
                                     </button>
 
                                 </div>
                             </div>
-                            {{-- <div class="form-step active">
-                            </div> --}}
-
-                            <!-- ================= STEP 2 ================= -->
-                            {{-- <div class="form-step">
-                                <div class="step-card">
-                                    <h4 class="step-title">Verify OTP</h4>
-                                    <p>Please enter the OTP sent to your registered mobile number and email.</p>
-                                    <div class="input-field">
-                                        <div class="input-icon-group">
-                                            <div class="icon"><i class="fa-solid fa-key"></i></div>
-                                            <input type="text" maxlength="6" required name="otp" id="otp"
-                                                placeholder="Enter OTP" autocomplete="one-time-code" inputmode="numeric"
-                                                oninput="this.value = this.value.replace(/[^0-9]/g,'')">
-                                        </div>
-                                    </div>
-
-                                    <div class="d-flex align-items-center flex-wrap">
-                                        <button type="button" class="btn-primary-custom" id="loginVerifyBtn"
-                                            onclick="verifyOTP()">
-                                            <span class="btn-text">Verify OTP</span>
-                                            <span class="btn-loader" style="display:none;"><i
-                                                    class="fa fa-spinner fa-spin"></i>
-                                                Verifying...</span>
-                                        </button>&nbsp;
-                                        <button type="button" id="resendBtn"
-                                            class="btn btn-primary-custom resend-btn disabled" disabled
-                                            onclick="resendOTP()"><span class="btn-text">Resend OTP</span></button>
-                                    </div>
-                                    <div class="counter mb-2" id="otpTimer">Resend OTP in 60s</div>
-                                    <div id="loginMessage2"></div>
-
-                                    <div class="form-buttons" style="margin-top:12px;text-align:right">
-                                        <span class="fw-bold" onclick="prev()" style="cursor:pointer;"><i
-                                                class="fa fa-arrow-left" aria-hidden="true"></i>Back</span>
-
-                                    </div>
-                                </div>
-                            </div> --}}
-
-                            <!-- ================= STEP 3 ================= -->
-                            {{-- <div class="form-step">
-                                <div class="step-card">
-                                    <h4 class="step-title">Application Details</h4>
-
-                                    <div class="form-group mb-3">
-                                        <label>Select State <span class="red-ast">*</span></label>
-                                        <div class="input-icon-group">
-                                            <div class="icon"><i class="fa-solid fa-map"></i></div>
-                                            <select id="state" name="state" required onchange="getCities(this)">
-                                                <option value="">Select State</option>
-                                                @foreach ($states as $state)
-                                                    <option value="{{ $state->state }}" data-id="{{ $state->id }}">
-                                                        {{ $state->state }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group mb-3">
-                                        <label>Select City <span class="red-ast">*</span></label>
-                                        <div class="input-icon-group">
-                                            <div class="icon"><i class="fa-solid fa-location-dot"></i></div>
-                                            <select id="city" name="city" class="city" required>
-                                                <option value="">Select City</option>
-                                            </select>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group mb-4">
-                                        <label>Program / Course <span class="red-ast">*</span></label>
-                                        <div class="custom-select">
-                                            @php $courses = \App\Models\Course::all(); @endphp
-                                            <select id="course" name="discipline"
-                                                onchange="updateFeeAmount(this); updateCourseInfo(this)">
-                                                <option value="">--Select Course--</option>
-                                                @foreach ($courses as $course)
-                                                    <option value="{{ $course->short_name }}"
-                                                        data-fullname="{{ $course->name }}"
-                                                        data-tagline="with Dual Specializations"
-                                                        data-specs="Finance, Marketing, HRM, Business Analytics, Strategy & Consulting Areas">
-                                                        {{ $course->name }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-
-                                        <div class="course-info-card" id="courseInfoCard">
-                                            <div class="card-header-custom">
-                                                <h4 class="text-white" id="courseFullName"></h4>
-                                                <p id="courseTagline"></p>
-                                            </div>
-                                            <div class="card-body-specs" id="courseSpecs"></div>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-buttons">
-                                        <button type="button" class="btn btn-secondary-custom prev" onclick="prev()">
-                                            Back
-                                        </button>
-                                        <button id="submit-btn" type="button"
-                                            class="btn btn-primary-custom saveApplication" onclick="submitAdmission()">
-                                            <span class="btn-text">Submit Application</span>
-                                            <span class="btn-loader" style="display:none;">
-                                                <i class="fa fa-spinner fa-spin"></i> Submitting...
-                                            </span>
-                                        </button>
-                                        <button type="button" id="reset-btn" onclick="resetForm()"
-                                            style="float:right; margin-top:8px;" class="btn btn-secondary-custom p-3">
-                                            <i class="fa-solid fa-rotate-left"></i> Reset
-                                        </button>
-                                    </div>
-                                </div>
-                            </div> --}}
-
-                            <!-- ================= STEP 4 SUCCESS ================= -->
-                            {{-- <div class="form-step">
-                                <div id="successCard">
-                                    <div class="success-card">
-                                        <div class="success-icon">
-                                            <i class="fa-solid fa-circle-check"></i>
-                                        </div>
-                                        <h3>Application Submitted Successfully</h3>
-                                        <p>
-                                            Thank you for applying.
-                                            Our admission team will review your application and contact you soon.
-                                        </p>
-                                    </div>
-                                    <button type="reset" class="btn btn-primary-custom ok-btn"
-                                        onclick="reload()">Done</button>
-                                </div>
-                            </div> --}}
                         </form>
+
                     </div>
                 </div>
             </div><!-- end registerSection -->
+
+            <div id="paymentErrorPopup" class="payment-error-popup">
+
+                <div class="payment-error-box">
+
+                    <div class="payment-error-icon">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </div>
+
+                    <h3>
+                        Payment Initialization Failed
+                    </h3>
+
+                    <p>
+                        Unable to connect with payment gateway.
+                        Please try again.
+                    </p>
+
+                    <div class="payment-error-actions">
+
+                        <button type="button" id="retryPaymentBtn" class="retry-btn" onclick="retryPayment()">
+
+                            Retry
+
+                        </button>
+
+                        <button type="button" id="cancelBtn" class="cancel-btn" onclick="cancelPayment()">
+
+                            Pay Later
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="userNotFoundPopup" class="apply-user-not-found-popup">
+                <div class="apply-user-not-found-box">
+                    <button type="button" class="apply-user-not-found-close" onclick="closeUserNotFoundPopup()">
+                        &times;
+                    </button>
+                    <div class="apply-user-not-found-icon">i</div>
+                    <h4>User not found</h4>
+                    <p>Your are not registered with <b class="fw-bold">{{ env('CHECKBOX_NAME') }}</b>. Please register
+                        yourself.</p>
+                    <button type="button" class="register-btn" onclick="goToRegisterFromUserNotFound()">
+                        Register
+                    </button>
+                </div>
+            </div>
+
+            <div id="userFoundPopup" class="apply-user-not-found-popup">
+                <div class="apply-user-not-found-box">
+                    <button type="button" class="apply-user-not-found-close" onclick="closeUserFoundPopup()">
+                        &times;
+                    </button>
+                    <div class="apply-user-not-found-icon">i</div>
+                    <h4>Registered Already</h4>
+                    <p>Your are registered with <b class="fw-bold">{{ env('CHECKBOX_NAME') }}</b>. Please login
+                        yourself.</p>
+                    <button type="button" class="register-btn" onclick="goToLoginFromUserFound()">
+                        Login
+                    </button>
+                </div>
+            </div>
         </section>
     </div>
 
@@ -1280,11 +1332,6 @@
         let step = 0;
         const steps = document.querySelectorAll(".form-step");
         const indicators = document.querySelectorAll(".step");
-
-        // =========================================================================
-        // OTP VERIFIED FLAG — ye track karta hai ki OTP verify hua ya nahi
-        // =========================================================================
-        let otpVerified = false;
 
         // =========================================================================
         // FEATURE 2 & 3: localStorage helpers
@@ -1429,33 +1476,9 @@
         }
 
         // =========================================================================
-        // OTP TIMER (Register form)
+        // OTP TIMER (Register form) — REMOVED (no OTP in register flow)
         // =========================================================================
-
         let otpTimerInterval;
-
-        function startOtpTimer() {
-            let timeLeft = 60;
-            const timerEl = document.getElementById("otpTimer");
-            const resendBtn = document.getElementById("resendBtn");
-            if (resendBtn) {
-                resendBtn.disabled = true;
-                resendBtn.classList.add("disabled");
-            }
-            if (timerEl) timerEl.innerText = `Resend OTP in ${timeLeft}s`;
-            otpTimerInterval = setInterval(() => {
-                timeLeft--;
-                if (timerEl) timerEl.innerText = `Resend OTP in ${timeLeft}s`;
-                if (timeLeft <= 0) {
-                    clearInterval(otpTimerInterval);
-                    if (timerEl) timerEl.innerText = "You can resend OTP now";
-                    if (resendBtn) {
-                        resendBtn.disabled = false;
-                        resendBtn.classList.remove("disabled");
-                    }
-                }
-            }, 1000);
-        }
 
         // =========================================================================
         // STEP NAVIGATION
@@ -1463,7 +1486,7 @@
 
         function showStep(i) {
             steps.forEach(s => s.classList.remove("active"));
-            steps[i].classList.add("active");
+            // steps[i].classList.add("active");
             indicators.forEach(s => s.classList.remove("active"));
             if (indicators[i]) indicators[i].classList.add("active");
         }
@@ -1482,7 +1505,6 @@
                     scrollTopPage();
                 }
             }
-            if (step === 1) startOtpTimer();
         }
 
         function prev() {
@@ -1567,6 +1589,113 @@
             return isValid;
         }
 
+        function isApplyNameValid(name = $("#name").val()) {
+            return String(name).trim().length > 0;
+        }
+
+        function isApplyEmailValid(email = $("#email").val()) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email).trim());
+        }
+
+        function isApplyPhoneValid(phone = $("#phone").val()) {
+            return /^[6-9][0-9]{9}$/.test(String(phone).trim());
+        }
+
+        function setApplyFieldError(fieldId, message = '') {
+            const field = $('#' + fieldId);
+            const errorTarget = {
+                name: '.name-error',
+                email: '.email-error',
+                phone: '.phone-error'
+            } [fieldId];
+
+            field.closest('.input-field').toggleClass('has-error', Boolean(message));
+
+            if (errorTarget) {
+                $(errorTarget).text(message);
+            }
+        }
+
+        function getApplyFieldError(fieldId, options = {}) {
+            const showRequired = options.showRequired !== false;
+            const value = $('#' + fieldId).val().trim();
+
+            if (fieldId === 'name' && !isApplyNameValid(value)) {
+                return showRequired ? 'Name is required' : '';
+            }
+
+            if (fieldId === 'email') {
+                if (!value) {
+                    return showRequired ? 'Email is required' : '';
+                }
+
+                if (!isApplyEmailValid(value)) {
+                    return 'Enter valid email address';
+                }
+            }
+
+            if (fieldId === 'phone') {
+                if (!value) {
+                    return showRequired ? 'Mobile number is required' : '';
+                }
+
+                if (!isApplyPhoneValid(value)) {
+                    return 'Enter valid 10 digit mobile number';
+                }
+            }
+
+            return '';
+        }
+
+        function scrollAndFocusApplyField(fieldId) {
+            const field = $('#' + fieldId);
+
+            if (!field.length) return;
+
+            $('html, body').animate({
+                scrollTop: field.closest('.input-field').offset().top - 120
+            }, 350);
+
+            setTimeout(() => field.trigger('focus'), 380);
+        }
+
+        function validateApplyContactFields(options = {}) {
+            const showErrors = Boolean(options.showErrors);
+            const focusInvalid = Boolean(options.focusInvalid);
+            const showRequired = options.showRequired !== false;
+            const errors = {};
+
+            ['name', 'email', 'phone'].forEach(function(fieldId) {
+                const error = getApplyFieldError(fieldId, {
+                    showRequired
+                });
+
+                if (error) {
+                    errors[fieldId] = error;
+                }
+            });
+
+            if (showErrors) {
+                ['name', 'email', 'phone'].forEach(function(fieldId) {
+                    setApplyFieldError(fieldId, errors[fieldId] || '');
+                });
+            }
+
+            const firstInvalid = Object.keys(errors)[0];
+
+            if (focusInvalid && firstInvalid) {
+                scrollAndFocusApplyField(firstInvalid);
+            }
+
+            return {
+                isValid: !firstInvalid,
+                firstInvalid,
+                errors
+            };
+        }
+
+
+
         function showError(input, message) {
             input.addClass("input-error");
             let error = `<div class="error-msg">${message}</div>`;
@@ -1578,256 +1707,114 @@
             $(this).closest(".input-field, .form-group, .file-upload-group").find(".error-msg").remove();
         });
 
+        $('#name, #email, #phone').on('input', function() {
+            setApplyFieldError(this.id, '');
+        });
+
+        $('#email, #phone').on('blur', function() {
+            setApplyFieldError(this.id, getApplyFieldError(this.id, {
+                showRequired: false
+            }));
+        });
+
+        $('#name').on('blur', function() {
+            setApplyFieldError('name', '');
+        });
+
+
         // =========================================================================
-        // SEND OTP — Step 1
+        // SEND OTP - Step 1
         // Lock karo: state/city/course/submit sirf OTP verify ke baad enable honge
         // =========================================================================
 
-        function lockFormFields(lock) {
-            // State, city, course, submit button — OTP verify se pehle disabled
-            // $('#state, #city, #course').prop('disabled', lock);
-            $('#course').prop('disabled', lock);
-            // $('#submit-btn').prop('disabled', lock).toggleClass('disabled', lock);
-            if (lock) {
-                $('#apply_now_checkbox').prop('disabled', true);
-            } else {
-                $('#apply_now_checkbox').prop('disabled', false);
-            }
-        }
 
-        // Page load pe lock karo
-        $(document).ready(function() {
-            lockFormFields(true);
-        });
 
-        function sendOtp(resend = false) {
 
-            let name = $("#name").val().trim();
-            let email = $("#email").val().trim();
-            let phone = $("#phone").val().trim();
 
-            // Validations
-            if (!name) {
-                $('.name-error').text('This field is required');
-                return;
-            } else {
-                $('.name-error').text('');
-            }
+        let retry = false;
 
-            if (!email) {
-                $('.email-error').text('This field is required');
-                return;
-            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                $('.email-error').text('Invalid email address');
-                return;
-            } else {
-                $('.email-error').text('');
-            }
+        function retryPayment() {
 
-            if (!phone) {
-                $('.phone-error').text('This field is required');
-                return;
-            } else if (phone.length < 10) {
-                $('.phone-error').text('Invalid Phone Number');
-                return;
-            } else if (!/^[7-9]/.test(phone)) {
-                $('.phone-error').text('Phone number must start with 7, 8, or 9');
-                return;
-            } else {
-                $('.phone-error').text('');
-            }
+            let btn = $("#retryPaymentBtn");
 
-            let btn = $("#sendOtpBtn");
             btn.prop("disabled", true);
-            btn.find(".btn-text").hide();
-            btn.find(".btn-loader").show();
 
-            $.ajax({
-                url: "{{ route('send-apply-otp-new') }}",
-                type: 'POST',
-                headers: {
-                    "X-CSRF-TOKEN": "{{ csrf_token() }}"
-                },
-                data: {
-                    name,
-                    email,
-                    phone,
-                    resend
-                },
-                success: function(response) {
-                    btn.prop("disabled", false);
-                    btn.find(".btn-text").show();
-                    btn.find(".btn-loader").hide();
+            btn.html(`
 
-                    if (response.is_duplicate == true) {
-                        $('.error-message').text(response.message);
-                        $('.form-item').addClass('form-error');
-                        return;
-                    } else {
-                        $('.form-item').removeClass('form-error');
-                    }
+            <span class="spinner-border spinner-border-sm"></span>
 
-                    if (response.status) {
-                        if (response.entry_id) lsSave(response.entry_id, 1);
+            Retrying...
 
-                        $("#otpMessage").html(`
-                    <div class="alert-success-custom alert-box">
-                        <span>OTP sent successfully to your email and mobile number.</span>
-                        <span class="alert-close" onclick="closeAlert(this)">
-                            <i class="fa-solid fa-xmark"></i>
-                        </span>
-                    </div>`);
+        `);
 
-                        setTimeout(function() {
-                            let alertBox = $("#otpMessage .alert-box");
-                            if (alertBox.length) alertBox.fadeOut(300, function() {
-                                $(this).remove();
-                            });
-                        }, 3000);
+            retry = true;
 
-                        // OTP section show karo, timer start karo
-                        $("#otpSection").slideDown();
-                        startOtpTimer();
+            /*
+            |---------------------------------------------------
+            | TRY AGAIN
+            |---------------------------------------------------
+            */
 
-                        // Fields abhi bhi locked rahenge — sirf verify ke baad unlock
-                        lockFormFields(true);
+            submitAdmission();
 
-                        // OTP field pe focus
-                        setTimeout(() => $('#otp').focus(), 400);
-                    }
-                },
-                error: function() {
-                    btn.prop("disabled", false);
-                    btn.find(".btn-text").show();
-                    btn.find(".btn-loader").hide();
-                    alert("Something went wrong");
-                }
-            });
+            btn.prop("disabled", false);
+
+            btn.html(`
+            Retry
+
+        `);
         }
 
-        function resendOTP() {
-            let btn = $("#resendBtn");
-            btn.prop("disabled", true).addClass("disabled");
-            sendOtp(true);
-            startOtpTimer();
+        function cancelPayment() {
+
+            let id = $("#cancelBtn").attr("data-id");
+
+            // if (!confirm('Are you sure you want to cancel this application?')) {
+            //     return;
+            // }
+
+            // $.ajax({
+
+            //     type: 'POST',
+
+            //     url: "{{ route('application-cancel') }}",
+
+            //     headers: {
+            //         'X-CSRF-TOKEN': "{{ csrf_token() }}"
+            //     },
+
+            //     data: {
+            //         id: id
+            //     },
+
+            //     success: function(res) {
+
+            //         if (res.status) {
+
+            //             alert(res.message || 'Application cancelled successfully');
+
+            //             window.location.reload();
+
+            //         } else {
+
+            //             alert(res.message || 'Unable to cancel application');
+
+            //         }
+
+            //     },
+
+            //     error: function(xhr) {
+
+            //         alert('Something went wrong. Please try again.');
+
+            //         console.log(xhr.responseText);
+
+            //     }
+
+            // });
+            window.location.reload();
+
         }
-
-        // =========================================================================
-        // VERIFY OTP — FIX: sahi button ID, otpVerified flag set karo, fields unlock
-        // =========================================================================
-
-        function verifyOTP() {
-            let otp = $('#otp').val().trim();
-            let name = $("#name").val().trim();
-            let email = $("#email").val().trim();
-            let phone = $("#phone").val().trim();
-
-            if (!otp) {
-                $("#otpMessage").html(`
-            <div class="alert-danger-custom alert-box">
-                <span>Please enter OTP.</span>
-                <span class="alert-close" onclick="closeAlert(this)">
-                    <i class="fa-solid fa-xmark"></i>
-                </span>
-            </div>`);
-                return;
-            }
-
-            // FIX: sahi ID — verifyOtpBtn (pehle galat tha: verify-otp-btn)
-            let btn = $("#verifyOtpBtn");
-            btn.prop("disabled", true);
-            btn.find(".btn-text").hide();
-            btn.find(".btn-loader").show();
-
-            $.ajax({
-                url: "{{ route('verify-apply-otp-new') }}",
-                type: 'POST',
-                headers: {
-                    "X-CSRF-TOKEN": "{{ csrf_token() }}"
-                },
-                data: {
-                    otp,
-                    name,
-                    email,
-                    phone
-                },
-                success: function(response) {
-                    btn.prop("disabled", false);
-                    btn.find(".btn-text").show();
-                    btn.find(".btn-loader").hide();
-
-                    if (response.status) {
-                        if (response.entry_id) lsSave(response.entry_id, 2);
-
-                        // ✅ OTP verified flag set karo
-                        otpVerified = true;
-
-                        // ✅ Fields unlock karo
-                        lockFormFields(false);
-
-                        // Checkbox pe focus (user ko guide karo)
-                        // setTimeout(() => {
-                        //     $('#state').focus();
-                        //     // Smooth scroll to fields
-                        //     $('html, body').animate({
-                        //         scrollTop: $('#state').offset().top - 100
-                        //     }, 400);
-                        // }, 200);
-
-                        // OTP section hide, success message
-                        $("#otpSection").slideUp();
-                        // Send OTP button ko "Verified" dikha do
-                        $("#sendOtpBtn")
-                            .prop("disabled", true)
-                            .html(
-                                '<i class="fa-solid fa-circle-check" style="color:#fff"></i> <span style="color:#fff">OTP Verified</span>'
-                            );
-
-                        $("#otpMessage").html(`
-                    <div class="alert-success-custom alert-box">
-                        <span>OTP Verified Successfully. Please fill in course details below.</span>
-                        <span class="alert-close" onclick="closeAlert(this)">
-                            <i class="fa-solid fa-xmark"></i>
-                        </span>
-                    </div>`);
-
-                        setTimeout(function() {
-                            let alertBox = $("#otpMessage .alert-box");
-                            if (alertBox.length) alertBox.fadeOut(300, function() {
-                                $(this).remove();
-                            });
-                        }, 4000);
-
-                    } else {
-                        // Wrong OTP
-                        $("#otpMessage").html(`
-                    <div class="alert-danger-custom alert-box">
-                        <span>${response.message || 'Invalid OTP. Please try again.'}</span>
-                        <span class="alert-close" onclick="closeAlert(this)">
-                            <i class="fa-solid fa-xmark"></i>
-                        </span>
-                    </div>`);
-
-                        setTimeout(function() {
-                            let alertBox = $("#otpMessage .alert-box");
-                            if (alertBox.length) alertBox.fadeOut(300, function() {
-                                $(this).remove();
-                            });
-                        }, 3000);
-                    }
-                },
-                error: function() {
-                    btn.prop("disabled", false);
-                    btn.find(".btn-text").show();
-                    btn.find(".btn-loader").hide();
-                    alert("Something went wrong");
-                }
-            });
-        }
-
-        // =========================================================================
-        // SUBMIT ADMISSION — FIX: OTP verify check + auto-login flow sahi hai
-        // =========================================================================
 
         function submitAdmission() {
 
@@ -1835,34 +1822,20 @@
             // OTP VERIFIED CHECK
             // =========================================
 
-            if (!otpVerified) {
+            if (retry == false) {
+                const contactValidation = validateApplyContactFields({
+                    showErrors: true,
+                    focusInvalid: true
+                });
 
-                $("#otpMessage").html(`
+                if (!contactValidation.isValid) {
+                        return;
+                }
 
-                    <div class="alert-danger-custom alert-box">
-
-                        <span>
-                            Please verify your OTP first before submitting the application.
-                        </span>
-
-                        <span class="alert-close" onclick="closeAlert(this)">
-                            <i class="fa-solid fa-xmark"></i>
-                        </span>
-
-                    </div>
-
-                `);
-
-                $('html, body').animate({
-                    scrollTop: $('#otpSection').offset().top - 100
-                }, 400);
-
-                return;
+                // =========================================
+                // FORM DATA
+                // =========================================
             }
-
-            // =========================================
-            // FORM DATA
-            // =========================================
 
             let form = document.getElementById("admissionForm");
 
@@ -1904,46 +1877,44 @@
 
                 success: function(res) {
 
-                    btn.prop("disabled", false);
+                    // btn.prop("disabled", false);
 
-                    btn.find(".btn-text").show();
+                    // btn.find(".btn-text").show();
 
-                    btn.find(".btn-loader").hide();
+                    // btn.find(".btn-loader").hide();
 
                     // =========================================
-                    // APPLICATION SUCCESS
+                    // PAYMENT INIT FAILED
+                    // =========================================
+
+                    if (res.payment_status === false) {
+
+                        let application_id = res.application.id;
+
+                        // CLEAR FORM
+                        // form.reset();
+
+                        otpVerified = false;
+
+                        // SHOW CENTER POPUP
+                        $("#paymentErrorPopup").hide()
+                            .css("display", "flex").fadeIn();
+
+                        // STORE APP ID
+                        $("#retryPaymentBtn")
+                            .attr("data-id", application_id);
+
+                        $("#cancelBtn")
+                            .attr("data-id", application_id);
+
+                        return;
+                    }
+
+                    // =========================================
+                    // SUCCESS
                     // =========================================
 
                     if (res.status) {
-
-                        lsSave(res.id, 3);
-
-                        $("#lead_id").val(res.id);
-
-                        // SUCCESS MESSAGE
-                        $("#otpMessage").html(`
-
-                            <div class="alert-success-custom alert-box">
-
-                                <span>
-                                    Application submitted successfully.
-                                    Redirecting to secure payment gateway...
-                                </span>
-
-                                <span class="alert-close"
-                                    onclick="closeAlert(this)">
-
-                                    <i class="fa-solid fa-xmark"></i>
-
-                                </span>
-
-                            </div>
-
-                        `);
-
-                        // =========================================
-                        // PAYMENT INITIATE
-                        // =========================================
 
                         $.ajax({
 
@@ -1961,82 +1932,41 @@
 
                             success: function(paymentRes) {
 
-                                // PAYMENT SUCCESS
                                 if (paymentRes.status) {
 
                                     // REDIRECT TO PHONEPE
                                     window.location.href = paymentRes.payment_url;
 
-                                } else {
-
-                                    $("#otpMessage").html(`
-
-                                        <div class="alert-danger-custom alert-box">
-
-                                            <span>
-                                                ${paymentRes.message || 'Payment initiation failed'}
-                                            </span>
-
-                                            <span class="alert-close"
-                                                onclick="closeAlert(this)">
-                                                <i class="fa-solid fa-xmark"></i>
-                                            </span>
-
-                                        </div>
-
-                                    `);
-
                                 }
-
                             },
-
-                            error: function() {
-
-                                $("#otpMessage").html(`
-
-                                    <div class="alert-danger-custom alert-box">
-                                        <span>
-                                            Unable to initiate payment.
-                                            Please try again.
-                                        </span>
-                                        <span class="alert-close"
-                                            onclick="closeAlert(this)">
-
-                                            <i class="fa-solid fa-xmark"></i>
-                                        </span>
-                                    </div>
-
-                                `);
-                            }
-
                         });
 
                     } else {
 
                         $("#otpMessage").html(`
 
-                    <div class="alert-danger-custom alert-box">
+                            <div class="alert-danger-custom alert-box">
 
-                        <span>
-                            ${res.message || 'Something went wrong'}
-                        </span>
+                                <span>
+                                    ${res.message || 'Something went wrong'}
+                                </span>
 
-                        <span class="alert-close"
-                            onclick="closeAlert(this)">
+                                <span class="alert-close"
+                                    onclick="closeAlert(this)">
 
-                            <i class="fa-solid fa-xmark"></i>
+                                    <i class="fa-solid fa-xmark"></i>
 
-                        </span>
+                                </span>
 
-                    </div>
+                            </div>
 
-                `);
+                        `);
 
                     }
 
                 },
 
-                error: function() {
+                error: function(xhr) {
 
                     btn.prop("disabled", false);
 
@@ -2082,18 +2012,10 @@
         function reload() {
             document.getElementById("admissionForm").reset();
             step = 0;
-            otpVerified = false;
-            showStep(step);
+// showStep(step);
             $(".error-msg").remove();
             $(".input-error").removeClass("input-error");
             $("#otpMessage").html("");
-            lockFormFields(true);
-            // Send OTP button reset
-            $("#sendOtpBtn")
-                .prop("disabled", false)
-                .html(
-                    '<span class="btn-text">Send OTP</span><span class="btn-loader" style="display:none;"><i class="fa fa-spinner fa-spin"></i></span>'
-                );
             lsClear();
         }
 
@@ -2110,8 +2032,7 @@
                 complete: function() {
                     lsClear();
                     document.getElementById('admissionForm').reset();
-                    clearInterval(otpTimerInterval);
-                    otpVerified = false;
+clearInterval(otpTimerInterval);
                     step = 0;
                     showStep(step);
                     scrollTopPage();
@@ -2120,14 +2041,7 @@
                     $("#otpMessage").html("");
                     $("#duplicateWarning").hide();
                     $("#courseInfoCard").removeClass("visible");
-                    $("#otpSection").hide();
-                    lockFormFields(true);
                     $('#apply_now_checkbox').prop('checked', false);
-                    $("#sendOtpBtn")
-                        .prop("disabled", false)
-                        .html(
-                            '<span class="btn-text">Send OTP</span><span class="btn-loader" style="display:none;"><i class="fa fa-spinner fa-spin"></i></span>'
-                        );
                     btn.prop('disabled', false).html('<i class="fa-solid fa-rotate-left"></i> Reset');
                 }
             });
@@ -2175,15 +2089,106 @@
 
         let loginOtpTimerInterval;
 
-        function loginSendOtp() {
-            let identity = currentLoginType === 'phone' ?
-                $('#loginPhone').val().trim() :
-                $('#loginEmail').val().trim();
+        function inferLoginIdentityType(identity) {
+            const value = String(identity).trim();
 
-            let btn = $('#loginSendOtpBtn');
-            btn.prop('disabled', true);
+            if (/^[6-9][0-9]{9}$/.test(value)) {
+                return 'phone';
+            }
+
+            if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                return 'email';
+            }
+
+            return '';
+        }
+
+        function showLoginMessage(message) {
+            $('#loginMessage').html(`
+                <div class="alert-danger-custom alert-box" style="margin-top:10px;">
+                    <span>${message}</span>
+                </div>`);
+        }
+
+        function isUserNotFoundResponse(response) {
+            const message = String(response?.message || '').toLowerCase();
+
+            return response?.user_not_found === true ||
+                response?.is_registered === false ||
+                message.includes('user not found') ||
+                message.includes('not found') ||
+                message.includes('not registered');
+        }
+
+        function showUserNotFoundPopup() {
+            $('#loginMessage').html('');
+            $('#userNotFoundPopup').css('display', 'flex').hide().fadeIn(180);
+        }
+
+        function showUserFoundPopup() {
+            $('#loginMessage').html('');
+            $('#userFoundPopup').css('display', 'flex').hide().fadeIn(180);
+        }
+
+        function closeUserNotFoundPopup() {
+            $('#userNotFoundPopup').fadeOut(160);
+        }
+
+        function closeUserFoundPopup() {
+            $('#userFoundPopup').fadeOut(160);
+        }
+
+        function goToRegisterFromUserNotFound() {
+            closeUserNotFoundPopup();
+            switchTab('register');
+            setTimeout(function() {
+                $('#name').trigger('focus');
+            }, 220);
+        }
+
+        function goToLoginFromUserFound() {
+            closeUserFoundPopup();
+            switchTab('login');
+        }
+
+        function loginSendOtp() {
+            let identity = $('#loginPhone').val().trim();
+            let loginType = inferLoginIdentityType(identity);
+
+            if (!identity) {
+                showLoginMessage('Please enter  mobile number.');
+                $('#loginPhone').trigger('focus');
+                return;
+            }
+
+            if (!loginType) {
+                showLoginMessage('Enter a valid 10 digit mobile number.');
+                $('#loginPhone').trigger('focus');
+                return;
+            }
+
+            currentLoginType = loginType;
+
+            let btn = $('#loginSendOtpBtn');            
+
+            $('#loginEmailDisplay').text(identity);
+            btn.prop('disabled', false);
+
+
             btn.find('.btn-text').hide();
             btn.find('.btn-loader').show();
+
+
+            setTimeout(() => {
+                btn.find('.btn-loader').hide();
+                btn.find('.btn-text').show();
+
+                $('#loginEmailStep').hide();
+                $('#loginOtpStep').addClass('active').show();
+            loginStartOtpTimer();
+            }, 500);
+
+            
 
             $.ajax({
                 url: "{{ route('send-login-otp') }}",
@@ -2192,33 +2197,26 @@
                     "X-CSRF-TOKEN": "{{ csrf_token() }}"
                 },
                 data: {
-                    type: currentLoginType,
+                    type: loginType,
                     identity
                 },
                 success: function(response) {
-                    $('#loginEmailDisplay').text(identity);
-                    btn.prop('disabled', false);
-                    btn.find('.btn-text').show();
-                    btn.find('.btn-loader').hide();
-                    if (response.status) {
-                        $('#loginEmailStep').hide();
-                        $('#loginOtpStep').addClass('active').show();
-                        loginStartOtpTimer();
-                    } else {
-                        $('#loginMessage').html(`
-                    <div class="alert-danger-custom alert-box" style="margin-top:10px;">
-                        <span>${response.message}</span>
-                    </div>`);
+                    
+
+                    if (!response.status) {                    
+                        if (isUserNotFoundResponse(response)) {
+                            showUserNotFoundPopup();
+                            return;
+                        }
+    
+                        showLoginMessage(response.message || 'Unable to send OTP.');
                     }
                 },
                 error: function() {
                     btn.prop('disabled', false);
                     btn.find('.btn-text').show();
                     btn.find('.btn-loader').hide();
-                    $('#loginMessage').html(`
-                <div class="alert-danger-custom alert-box" style="margin-top:10px;">
-                    <span>Something went wrong.</span>
-                </div>`);
+                    showLoginMessage('Something went wrong.');
                 }
             });
         }
@@ -2260,9 +2258,8 @@
 
         function loginVerifyOtp() {
             let otp = $('#loginOtp').val().trim();
-            let identity = currentLoginType === 'phone' ?
-                $('#loginPhone').val().trim() :
-                $('#loginEmail').val().trim();
+            let identity = $('#loginPhone').val().trim();
+            let loginType = inferLoginIdentityType(identity) || currentLoginType;
 
             if (otp.length < 4) {
                 $('#loginMessage2').html(`
@@ -2287,7 +2284,7 @@
                     "X-CSRF-TOKEN": "{{ csrf_token() }}"
                 },
                 data: {
-                    type: currentLoginType,
+                    type: loginType,
                     identity,
                     otp
                 },
@@ -2348,14 +2345,14 @@
             let e = response.entry || {};
             $('#loginUserName').text(e.username || response.name || 'User');
             $('#loginUserEmail').text(e.email || '');
-            $('#d_name').text(e.username || '—');
-            $('#d_email').text(e.email || '—');
-            $('#d_mobile').text(e.mobile_number || '—');
-            $('#d_state').text(e.state || '—');
-            $('#d_city').text(e.city || '—');
-            $('#d_discipline').text(e.discipline || '—');
+            $('#d_name').text(e.username || '-');
+            $('#d_email').text(e.email || '-');
+            $('#d_mobile').text(e.mobile_number || '-');
+            // $('#d_state').text(e.state || '-');
+            // $('#d_city').text(e.city || '-');
+            $('#d_discipline').text(e.discipline || '-');
             let statusVal = parseInt(e.status);
-            let statusText = statusVal === 1 ? 'Approved' : statusVal === 0 ? 'Under Review' : '—';
+            let statusText = statusVal === 1 ? 'Approved' : statusVal === 0 ? 'Under Review' : '-';
             $('#d_status').html(`<span class="pay-badge ${statusVal === 1 ? 'success' : 'pending'}">${statusText}</span>`);
             if (e.created_at) {
                 let d = new Date(e.created_at);
@@ -2365,7 +2362,7 @@
                     year: 'numeric'
                 }));
             } else {
-                $('#d_created_at').text('—');
+                $('#d_created_at').text('-');
             }
             let payStatus = (e.payment_status || 'pending').toLowerCase();
             let payBadgeClass = {
@@ -2375,8 +2372,14 @@
                 failed: 'failed'
             } [payStatus] || 'pending';
             $('#d_payment_status').html(`<span class="pay-badge ${payBadgeClass}">${e.payment_status || 'Pending'}</span>`);
-            $('#d_fees_amount').text(e.fees_amount ? '₹ ' + parseFloat(e.fees_amount).toLocaleString('en-IN') : '—');
-          
+           $('#d_fees_amount').text(
+                e.fees_amount
+                    ? '₹' + parseFloat(e.fees_amount).toLocaleString('en-IN', {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    })
+                    : '-'
+            );
             $('#appStatusBanner').hide();
             if (payStatus === 'success' || payStatus === 'completed') {
 
@@ -2391,7 +2394,7 @@
                 $('#docUploadSection').show();
             } else {
 
-                $('#d_transaction_id').text('—');
+                $('#d_transaction_id').text('-');
                 $('#appStatusBanner').show();
                 $('#appStatusBanner').removeClass('submitted').addClass('pending-pay');
                 $('#appStatusTitle').html('Payment Pending');
@@ -2690,18 +2693,17 @@
                                 showStep(step);
                                 scrollTopPage();
 
-                                $("#otpMessage").html(`
-                                    <div class="alert-danger-custom alert-box">
-                                        <span>⚠️ Your Payment Failed. Please review and retry.</span>
-                                        <span class="alert-close" onclick="closeAlert(this)">
-                                            <i class="fa-solid fa-xmark"></i>
-                                        </span>
-                                    </div>`);
+                                // $("#otpMessage").html(`
+                            //     <div class="alert-danger-custom alert-box">
+                            //         <span>âš ï¸ Your Payment Failed. Please review and retry.</span>
+                            //         <span class="alert-close" onclick="closeAlert(this)">
+                            //             <i class="fa-solid fa-xmark"></i>
+                            //         </span>
+                            //     </div>`);
 
                                 $.post("{{ route('clear-retry-session') }}", {
                                     _token: "{{ csrf_token() }}"
                                 });
-
                             }
                         },
                         error: function() {
@@ -2755,13 +2757,13 @@
 
                 // Sirf tab resume karo jab koi step progress ho aur step 4 (success) na ho
                 if (savedId && savedStep > 0 && savedStep < 3) {
-                    // User ne pehle kuch fill kiya tha — usi step se start karo
+                    // User ne pehle kuch fill kiya tha - usi step se start karo
                     step = 1;
                     showStep(step);
 
                     // Note: Name/email/phone fields blank honge (browser refresh ke baad)
                     // Isliye sirf step show karo, data user ko refill karna hoga
-                    // (Alternatively: session se data fill karo — but that requires login)
+                    // (Alternatively: session se data fill karo - but that requires login)
                 }
             });
         </script>

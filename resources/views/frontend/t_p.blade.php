@@ -21,7 +21,7 @@
         {{-- <p style="font-family: Arial, Helvetica, sans-serif; margin: 30px 0 50px 0;">HOME > <span class="text-primary">ADMISSIONS</span></p> --}}
         <div class="row d-flex flex-column-reverse flex-lg-row">
             <div class="col-lg-12 main" style="font-family:Arial, Helvetica, sans-serif;">
-                <h2 class="text-light" style="margin:20px 0; font-weight:100; line-height:1.6;">Training and Placement Cell</h2>                                
+                <h2 style="margin:20px 0; font-weight:100; line-height:1.6;">Training and Placement Cell</h2>                                
                 <br>
                 <h5>Bridging Academia and Industry for Career Success</h5>
                 <br>
@@ -112,7 +112,7 @@
                         });
                     });
                 </script>
-                <div class="content">                                    
+                {{-- <div class="content">                                    
                     <div class="row">
                         <div class=" col-lg-7 col-md-6 col-sm-12 d-flex align-items-center justify-content-center" style="flex-direction: column;">                       
                             <div class="elementor-element elementor-element-2772079 elementor-invisible elementor-widget elementor-widget-heading"
@@ -129,7 +129,7 @@
                             <img src="{{asset('images/recruiters_logo.jpg')}}" alt="images" width="100%" height="100%">
                         </div>
                     </div>                                   
-                </div>                
+                </div>                 --}}
                 <div class="content">
                     <h4>Contact Training & Placement</h4>
                     <p>For inquiries regarding internships, placements, or industry collaborations, please contact: +91-9560-990-539, +91-9560-550-691</p>                    

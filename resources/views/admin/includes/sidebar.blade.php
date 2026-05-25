@@ -133,13 +133,22 @@
                         class="nav-item nav-item-submenu {{ request()->routeIs('admin.pages.feestructure', 'admin.pages.scholarship', 'admin.pages.applynow') ? 'nav-item-expanded' : '' }}">
 
                         <a href="javascript:void(0)"
-                            class="nav-link {{ request()->routeIs('admin.pages.feestructure', 'admin.pages.scholarship', 'admin.pages.applynow') ? 'active' : '' }}">
+                            class="nav-link {{ request()->routeIs('admin.pages.home', 'admin.pages.feestructure', 'admin.pages.scholarship', 'admin.pages.applynow', 'admin.pages.terms', 'admin.pages.privacy', 'admin.pages.refund') ? 'active' : '' }}">
                             <i class="fas fa-file-alt"></i>
                             <span>Manage Pages</span>
                         </a>
 
                         <ul
-                            class="nav-group-sub {{ request()->routeIs('admin.pages.feestructure', 'admin.pages.scholarship', 'admin.pages.applynow') ? 'nav-group-sub-expanded' : 'collapse' }}">
+                            class="nav-group-sub {{ request()->routeIs('admin.pages.home','admin.pages.feestructure', 'admin.pages.scholarship', 'admin.pages.applynow', 'admin.pages.terms', 'admin.pages.privacy', 'admin.pages.refund') ? 'nav-group-sub-expanded' : 'collapse' }}">
+
+                            <li class="nav-item">
+                                <a href="{{ route('admin.pages.home') }}"
+                                    class="nav-link {{ request()->routeIs('admin.pages.home') ? 'active' : '' }}">
+                                    <i class="fas fa-home"></i>
+                                    <span>Home</span>
+                                </a>
+                            </li>
+
 
                             <li class="nav-item">
                                 <a href="{{ route('admin.pages.feestructure') }}"
@@ -162,6 +171,44 @@
                                     class="nav-link {{ request()->routeIs('admin.pages.applynow') ? 'active' : '' }}">
                                     <i class="fas fa-file-signature"></i>
                                     <span>Apply Now</span>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a href="{{ route('admin.pages.terms') }}"
+                                    class="nav-link {{ request()->routeIs('admin.pages.terms') ? 'active' : '' }}">
+
+                                    <i class="fas fa-file-contract"></i>
+
+                                    <span>Terms and Conditions</span>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a href="{{ route('admin.pages.privacy') }}"
+                                    class="nav-link {{ request()->routeIs('admin.pages.privacy') ? 'active' : '' }}">
+
+                                    <i class="fas fa-user-shield"></i>
+
+                                    <span>Privacy Policy</span>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a href="{{ route('admin.pages.refund') }}"
+                                    class="nav-link {{ request()->routeIs('admin.pages.refund') ? 'active' : '' }}">
+
+                                    <i class="fas fa-undo-alt"></i>
+
+                                    <span>Refund Policy</span>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a href="{{ route('admin.pages.checkboxes') }}"
+                                    class="nav-link {{ request()->routeIs('admin.pages.checkboxes') ? 'active' : '' }}">
+                                    <i class="fas fa-check-square"></i>
+                                    <span>Check Boxes</span>
                                 </a>
                             </li>
 

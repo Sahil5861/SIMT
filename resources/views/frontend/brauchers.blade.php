@@ -256,7 +256,7 @@
                                 style="margin: 0; width: 16px; height: 16px;" onchange="toggleDownloadBtn(this)">
                             <label for="brouser-check"
                                 style="margin-bottom: 0; font-size: 11px; user-select:none; cursor: pointer; text-transform:none">
-                                I hereby authorize SITASRM Institute of Management and Technology to contact me via email/SMS/WhatsApp/Social Media messages and Google Ads.
+                                I hereby authorize {{ env('COLLEGE_NAME') }} to contact me via email/SMS/WhatsApp/Social Media messages and Google Ads.
                                 <br>
                                 I agree that I have read and understood the Privacy Policy. 
                                 <br>

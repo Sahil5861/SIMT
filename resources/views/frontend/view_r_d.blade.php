@@ -10,7 +10,7 @@
     {{-- here it is --}}      
     <section class="banner" style="background: url('../images/r&d_image2.png') no-repeat center center / cover;">
         <div class="banner-content" style="max-width: 800px;">
-            <h2 class="text-light" style="">Research & Development (R&D) Cell | SITASRM Institute</h2>            
+            <h2 class="text-light" style="">R&D Cell: Centre for Innovation & Research Excellence</h2>            
             <p>Looking for more than just a degree in management or technology? Come be part of the transformation Innovation & Research Cell, where curiosity meets creation and ambition leads to impact.</p>
         </div>
     </section>

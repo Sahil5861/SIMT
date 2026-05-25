@@ -174,7 +174,7 @@
                     <h4>A. College Timings</h4>                   
                     {{-- <li>Our academic day runs from 9:40 a.m. to 4:40 p.m.</li>
                     <li>To minimize disruptions, students are expected to arrive by 9:40 a.m. and are not permitted to leave before 4:40 p.m.</li> --}}
-                    <li>For convenient commuting, we provide bus service with various boarding points.</li>                                      
+                    <li>For convenient commuting, we provide a bus service with various boarding points.</li>                                      
                 </div>
                       
                 {{-- <div class="content"> 
@@ -188,15 +188,15 @@
             
                 <div class="content">
                     <h4>B. Academic Activity and Support</h4>
-                    <li>Students must wear their Identity Cards at all times while on campus</li>
-                    <li>Every student is assigned a faculty co-ordinator who provides guidance on academic and other related matters. Students are encouraged to approach their faculty co-ordinator for assistance.</li>
+                    <li>Students must wear their identity cards at all times while on campus.</li>
+                    <li>Every student is assigned a faculty coordinator  who provides guidance on academic and other related matters. Students are encouraged to approach their faculty coordinator  for assistance.</li>
                     <li>We conduct two internal assessments per semester, and results are shared with parents via SMS and WhatsApp</li>
-                    <li>Parents are encouraged to actively monitor their child's academic progress and communicate with the student’s counselor.  </li>
+                    <li>Parents are encouraged to actively monitor their ward's academic progress and communicate with the student’s counselor.  </li>
                     <li>Special coaching classes are regularly held for students who need additional academic support.  </li>
                     <li>Regular attendance in theory and laboratory classes is mandatory.  </li>
                     <li>Students must obtain prior permission for any leave of absence. Parents will be notified of absences via SMS and WhatsApp.  </li>
-                    <li>All leave requests, medical certificates, and permissions for academic and hostel-related matters should be addressed to the HOD/Director</li>
-                    <li>Requests for bonafide certificates, expenditure certificates, Government scholarship forms, and book bank applications should be addressed to the Director.  </li>
+                    <li>All leave requests, medical certificates, and permissions for academic and hostel-related matters should be addressed to the HOD/Director.</li>
+                    <li>Requests for bonafide certificates, expenditure certificates, Government scholarship forms, and book bank applications should be addressed to the Director.</li>
                 </div>
 
                 <div class="content">
@@ -255,17 +255,17 @@
                     <li>Eating and drinking are not permitted in any examination room. </li>
                     <li>Personal belongings should be put away and all mobile phones and other electronic devices should be turned off. </li>
                     <li>In the event of a fire, students should take their personal belongings, their exam, and booklets and meet in the location announced at the beginning of the exam. Students should not leave the exam site or the emergency meeting location with any exam materials, nor should they discuss the exam with other students during the emergency procedures. </li>
-                    <li>A student who is present for an student who is present for any part of an examination is never entitled to a makeup exam. </li>
+                    <li>A student who attends any part of an examination cannot request another examination.</li>
                     <li>For violation of the examination rules or dishonesty in an examination, a student may be required to withdraw from the College. Students who fail to obey instructions are liable to disciplinary act.</li>
 
                     <p><strong>LATE ARRIVAL TO EXAMINATION:</strong></p>
 
-                    <li>A student who is late for an exam may be refused admission and reported as absent. Students who are late for a final exam should report directly to the exam room. No one will be admitted to an examination more than 30 minutes after the start of the exam. Ordinarily, latecomers will not be allowed to make up lost time.</li>
+                    <li>A student who is late for an exam may be refused admission and reported as absent. Students who are late for a final exam should report directly to the exam room. No one will be admitted to an examination more than 30 minutes after the start of the exam. Latecomers will generally not be allowed additional time.</li>
                 </div>
 
                 <div class="content">
                     <h4>F. Technology Use</h4>
-                    <li>We recognizes the importance of technology in modern education, the use of cell phones during class hours is strictly prohibited to minimize distractions and maintain a focused learning environment</li>
+                    <li>We recognize the importance of technology in modern education, the use of cell phones during class hours is strictly prohibited to minimize distractions and maintain a focused learning environment</li>
                     <li>Students are expected to use college computer and internet resources responsibly and ethically, adhering to all institutional policies regarding online behavior.</li>
                     <li>Any misuse of technology, including but not limited to cyberbullying, unauthorized access to systems, or distribution of inappropriate content, will result in disciplinary action.</li>
                 </div>
@@ -274,11 +274,11 @@
                     <h4>G. General Conduct and Discipline</h4>
                     <li>Students are expected to conduct themselves with respect and courtesy towards faculty, staff, and fellow students at all times.</li>
                     <li>Any form of disruptive behavior, including but not limited to shouting, loitering in unauthorized areas, or causing disturbances in classrooms or the library, is strictly prohibited.</li>
-                    <li>We maintains a zero-tolerance policy towards ragging. Any student involved in ragging will face severe disciplinary action, including the possibility of expulsion and legal consequences.  </li>
+                    <li>We maintain a zero-tolerance policy towards ragging. Any student involved in ragging will face severe disciplinary action, including the possibility of expulsion and legal consequences.  </li>
                     <li>Students are responsible for maintaining cleanliness of the campus and its facilities. Littering, vandalism, or damage to college property will not be tolerated.</li>
                     <li>Violation of any of these rules and regulations may result in disciplinary action, the severity of which will be determined by the institution based on the nature of the offense.</li>
 
-                    <li>We prohibits unauthorized recording of any kind; this includes audio, video, or photographic recording. Any recording or attempt to record, inside the classroom or elsewhere, requires prior consent from all those being recorded. Secretly recording any conversation is not permitted, whether in person, over the phone, or by any other medium. We believe that these guidelines will help in maintaining a disciplined and ethically progressive academic community. </li>
+                    <li>We prohibit unauthorized recording of any kind; this includes audio, video, or photographic recording. Any recording or attempt to record, inside the classroom or elsewhere, requires prior consent from all those being recorded. Secretly recording any conversation is not permitted, whether in person, over the phone, or by any other medium. We believe that these guidelines will help in maintaining a disciplined and ethically progressive academic community. </li>
                     <li>To safeguard the integrity of we resources, the College relies on its students to use them with care, appropriately, and as authorized; to respect the rights of others who also have access; and to observe the rules granting access to, and use of, those resources. Failure to abide by the rules governing use of College resources ordinarily will result in disciplinary action.</li>
                     <li>Physical Violence:  We strives to maintain a safe and secure environment for all members of the community and thus does not tolerate physical violence or threats of physical violence used by or against the members of the community. Students are expected to avoid all physical conflicts, confrontations, and altercations unless their own safety or that of another is at extreme jeopardy. Failure to do so will ordinarily result in disciplinary action, including, but not limited to, requirement to withdraw from the College. </li>
 

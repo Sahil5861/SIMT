@@ -199,116 +199,12 @@
             </div>
         </div>
         <div class="container">
-            <div class="row py-4">
-                <div class="col-lg-9 col-sm-12">
-                    <div class="row">
-                        @if ($blogs->isNotEmpty())
-                            @foreach ($blogs as $blog)
-                                <div class="col-lg-6 p-2">
-                                    <a href="{{ route('blogs.details', $blog->seo_url) }}" class="text-decoration-none">
-
-                                        <div class="card blog-card border-0"
-                                            style="border-radius: 0; box-shadow:.1rem .1rem 8px rgba(0, 0, 0, 0.5)">
-
-                                            <!-- Image Section -->
-                                            <div class="blog-image-wrapper">
-                                                <img src="{{ $blog->image }}" alt="blog image">
-                                            </div>
-                                            <div class="card-body">
-
-                                                <!-- Date Badge (Optional - Top Right) -->
-                                                <div class="blog-date-badge">
-                                                    {{ $blog->created_at->format('d') }}
-                                                    <span>{{ $blog->created_at->format('M Y') }}</span>
-                                                </div>
-
-                                                <div style="padding-right: 100px">
-                                                    <h4 class="blog-title">
-                                                        {{ $blog->blog_title }}
-                                                    </h4>
-                                                    {{-- <p class="blog-desc">
-                                                        {!! Str::limit(strip_tags($blog->meta_description), 150) !!}
-                                                    </p> --}}
-                                                </div>
-
-                                                <a href="{{ route('blogs.details', $blog->seo_url) }}"
-                                                    class="color-primary">Read
-                                                    More <i class="bi bi-arrow-right"></i></a href="">
-
-                                            </div>
-                                        </div>
-
-                                    </a>
-                                </div>
-                            @endforeach
-                        @endif
+            <div class="row p-4" style="margin-top: 50px;">                                
+                <div class="col-lg-12">
+                    <div id="ajax-content">
+                        @include('frontend.components.blog-list')
                     </div>
-                </div>
-
-                <!-- SIDEBAR -->
-                <div class="col-lg-3 col-sm-12">
-
-                    <div class="blog-sticky-sidebar">
-
-                        <!-- SEARCH -->
-                        <div class="sidebar-card mb-2">
-
-                            <h4 class="sidebar-title">
-                                Search
-                            </h4>
-
-                            <form>
-
-                                <div class="search-box">
-
-                                    <input type="text" placeholder="Search here">
-
-                                    <button type="submit">
-
-                                        <i class="fas fa-search"></i>
-
-                                    </button>
-
-                                </div>
-
-                            </form>
-
-                        </div>
-
-
-
-                        <!-- POPULAR POSTS -->
-                        <div class="sidebar-card">
-
-                            <h4 class="sidebar-title">
-                                Popular Posts
-                            </h4>
-
-                            <div class="popular-posts">
-
-                                @foreach ($recent_blogs as $blog)
-                                    <a href="{{ route('blogs.details', $blog->seo_url) }}" class="popular-post-item">
-
-                                        <img src="{{ asset($blog->image) }}" alt="{{ $blog->blog_title }}">
-
-                                        <span>
-                                            {{ $blog->blog_title }}
-                                        </span>
-
-                                    </a>
-                                @endforeach
-
-                            </div>
-
-                        </div>
-
-                    </div>
-                </div>
-
-
-                <div class="d-flex justify-content-center mt-4">
-                    {{ $blogs->links('frontend.components.custom-pagination') }}
-                </div>
+                </div>            
             </div>
         </div>
     @endsection

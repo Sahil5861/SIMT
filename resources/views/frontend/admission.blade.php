@@ -13,6 +13,8 @@
         margin-bottom: 20px
     }
 
+    
+
 
     .btn-primary-custom {
         background: #b11226 !important;
@@ -59,7 +61,21 @@
         style="background-color: #fff;">
         {{-- here it is --}}
 
-        <div class="banner" style="background: url('../images/admission_banner3.png') no-repeat center center / cover;"></div>
+        <div class="banner" style="background: url('../images/admission_banner3.png') no-repeat center center / cover;">
+            <div class="banner-content">
+                <h1>
+                    Admissions {{ date('Y') }} – PGDM Programs
+                </h1>
+
+                <h4>
+                    Shape Future Business Leaders with Industry-Driven Learning.
+                </h4>
+
+                <p>
+                    Gain expertise in management, analytics, leadership, and real-world business strategy with our career-focused PGDM programs.
+                </p>
+            </div>
+        </div>
         <section class="container-lg p-4">
             {{-- <p style="font-family: Arial, Helvetica, sans-serif; margin: 30px 0 50px 0;">HOME > <span class="text-primary">ADMISSIONS</span></p> --}}
             <div class="row d-flex flex-column-reverse flex-lg-row">
@@ -282,11 +298,21 @@
                         });
                     </script>                  
                     
-                    <div class="content">
+                    {{-- <div class="content">
                         <h2>Admissions Details</h2>
                         <li style="margin:20px 0;"><strong>Visit Our Website</strong>: <a href="http://www.simt.net.in/"
                                 target="_blank">www.simt.net.in</a></li>
-                        {{-- <li style="margin:20px 0;"><strong>Call Us</strong>: +91-9560201536, 9560990539, 9560339929</li> --}}
+                        <li style="margin:20px 0;"><strong>Call Us</strong>: +91-9560201536, 9560990539, 9560339929</li>
+                    </div> --}}
+
+                    <div class="content">
+                        <h2>Admissions Details</h2>
+                        <li style="margin:20px 0;"><strong>Now Open</strong>: Admissions for the {{ date('Y') }}-{{ date('y', strtotime('+1 year')) }} batch are currently open.</li>
+                        <li style="margin:20px 0;"><strong>Contact Us</strong>: For inquiries, reach out at <a
+                                href="mailto:admissions@simt.net.in">admissions@simt.net.in</a>.</li>
+                        <li style="margin:20px 0;"><strong>Visit Our Website</strong>: <a href="http://www.simt.net.in/"
+                                target="_blank">www.simt.net.in</a></li>
+                        <li style="margin:20px 0;"><strong>Call Us</strong>: <a href="tel:9085686868">9085-68-68-68</a> | <a href="tel:9217676022">921-76-76-022</a> | <a href="tel:9217676035">921-76-76-035</a></li>
                     </div>
 
 

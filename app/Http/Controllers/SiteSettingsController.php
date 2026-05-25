@@ -47,11 +47,15 @@ class SiteSettingsController extends Controller
             $logoPath = $setting->site_logo ?? null;
         }
 
+        // dd($request->all());exit;
+
         // ✅ Create or Update
         $data = [
             // 'email' => $request->email,
             // 'address' => $request->address,
             'site_logo' => $logoPath,
+            'marquee_text' => $request->marquee_text,
+            'show_marqueee' => $request->show_marqueee == '1' ? 1 : 0, 
         ];
 
         if ($setting) {

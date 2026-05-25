@@ -120,17 +120,9 @@
                             <tr>
                                 
                                 <!-- LOGO -->
-                                <td width="130" style="vertical-align: middle; text-align:right;">
-                                    <img src="{{ public_path('images/simt_logo.svg') }}" style="max-width:70px;">
+                                <td width="130" style="vertical-align: middle; text-align:center;">
+                                    <img src="{{ public_path('images/simt.svg') }}" style="max-width:270px;">
                                 </td>
-
-                                <!-- TEXT -->
-                                <td style="vertical-align: middle; text-align:left; padding-left:10px;">
-                                    <div class="title">SITASRM</div>
-                                    <div class="subtitle">Institute of Management And Technology</div>
-                                    <div class="small">(A Premier Management Institute in Delhi NCR for PGDM)</div>
-                                </td>
-
                             </tr>
                         </table>
 
@@ -143,7 +135,7 @@
             </div>
 
             <!-- TITLE -->
-            <div class="section">Registration Fee Receipt</div>
+            <div class="section">Receipt</div>
 
             <!-- INFO -->
             <table class="no-border">
@@ -151,7 +143,7 @@
                     <td width="50%">
                         <table class="no-border">
                             <tr>
-                                <td>Application ID</td>
+                                <td>Registration ID</td>
                                 <td>: {{ $data->application_id }}</td>
                             </tr>
                             <tr>
@@ -176,7 +168,7 @@
                                 <td>: {{ $data->receipt_date ?? '' }}</td>
                             </tr>
                             <tr>
-                                <td>Semester</td>
+                                <td>Batch</td>
                                 <td>: {{ $data->session }}</td>
                             </tr>
                             {{-- <tr><td>Academic Session</td><td>: {{ date('Y') }}-{{ date('Y')+1 }}</td></tr> --}}
@@ -196,7 +188,7 @@
                 </tr>
                 <tr>
                     <td>1</td>
-                    <td>Admission Fee Payment</td>
+                    <td>Registration Cum Processing Charges</td>
                     <td>&#8377; {{ $data->amount }}</td>
                 </tr>
             </table>
@@ -229,10 +221,10 @@
     <div class="note">
         <b>Note :</b>
         <ol>
-            <li>This is computer generated fee receipt, does not need any seal &amp; signature.</li>
-            <li>This can be used for income tax exemption purposes for tuition fee paid.</li>
-            <li>It is to be shown at the time of allotment of hostel room.</li>
-            <li>This receipt is subject to realization of payment.</li>
+            <li>Kindly preserve this receipt for future reference and admission-related processes.</li>            
+            <li>Fees once paid are non-transferable and subject to institute refund policies.</li>
+            <li>In case of any discrepancy, please contact the accounts/admission department immediately</li>
+            <li>The institute reserves the right to verify payment records at any stage.</li>
         </ol>
     </div>
 

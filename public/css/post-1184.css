@@ -898,7 +898,8 @@ body.rtl .elementor-1184 .elementor-element.elementor-element-c3ea21a {
 
 .elementor-1184 .elementor-element.elementor-element-7466030:not(.elementor-motion-effects-element-type-background),
 .elementor-1184 .elementor-element.elementor-element-7466030>.elementor-motion-effects-container>.elementor-motion-effects-layer {
-    background-image: url("https://tebewebe.online/edupreme/wp-content/uploads/sites/63/2023/11/maths-teacher-teaching-students-at-school.jpg");
+    /* background-image: url("https://tebewebe.online/edupreme/wp-content/uploads/sites/63/2023/11/maths-teacher-teaching-students-at-school.jpg"); */
+    background-image: url('../images/about_48.webp');
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
